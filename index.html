@@ -50,7 +50,17 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 </style>
 <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
-</head><body>
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#2f4bd8">
+<meta name="mobile-web-app-capable" content="yes">
+
+<!-- iPhone / iPad向け -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="アプリ短縮名">
+<link rel="apple-touch-icon" href="./icon-192.png">
+</head>
+ <body>
 <header class="hd"><h1>間取り採寸ノート for 消防設備</h1><button id="info" aria-label="情報(取扱説明書・面積・免責事項)">ⓘ</button></header>
 <div class="nt">ご使用にあたって、取扱説明書と免責事項をご確認ください。Made by LUCAS＆LAWS</div>
 <div class="dlg" id="dlg"><div class="dbox">
@@ -1304,4 +1314,14 @@ function kPick(title,list){return new Promise(res=>{KD.innerHTML=`<p><b>${title}
 $("bx").onclick=exportXlsx;$("bp").onclick=exportPdf;
 {const b=document.createElement("button");b.id="bk";b.textContent="系統図";b.onclick=kShow;$("bx").before(b)}
 </script>
-</body></html>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker
+      .register("./service-worker.js")
+      .catch(error => console.error("PWA登録失敗:", error));
+  });
+}
+</script>
+ </body>
+</html>

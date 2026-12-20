@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "アプリ正式名称",
-  "short_name": "アプリ短縮名",
-  "description": "アプリの説明文",
+  "name": "間取り採寸ノートfor消防設備",
+  "short_name": "現調CAD",
+  "description": "5F建て以下の小規模施設用簡易CAD(平面図、系統図)",
   "lang": "ja",
   "start_url": "./",
   "scope": "./",

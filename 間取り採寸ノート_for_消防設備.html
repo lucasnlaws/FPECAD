@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>間取り採寸ノート for 消防設備</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f6f7f9;--sf:#fff;--tx:#1d2330;--mu:#667085;--bd:#d0d5dd;--ac:#d92d20;--rm:#eaf2ff;--rs:#c7dcff;--cl:#667085;--bm:#b54708}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171c;--sf:#1e232b;--tx:#eceff4;--mu:#9aa4b2;--bd:#3a414c;--ac:#f97066;--rm:#1f2d45;--rs:#2c4770;--cl:#98a2b3;--bm:#f79009}}
+:root[data-theme="dark"]{--bg:#14171c;--sf:#1e232b;--tx:#eceff4;--mu:#9aa4b2;--bd:#3a414c;--ac:#f97066;--rm:#1f2d45;--rs:#2c4770;--cl:#98a2b3;--bm:#f79009}
+*{box-sizing:inherit}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 "Meiryo UI",Meiryo,sans-serif}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px 0}
+.hd h1{font-size:17px;margin:0}
+#info{border-radius:50%;width:36px;height:36px;padding:0;font-size:20px;line-height:1}
+.nt{padding:2px 10px 8px;font-size:12px;color:var(--mu)}
+.dlg{display:none;position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.5);overflow:auto;padding:max(12px,env(safe-area-inset-top,0px)) 12px max(12px,env(safe-area-inset-bottom,0px))}
+.dbox{max-width:720px;margin:0 auto;background:var(--sf);color:var(--tx);border-radius:12px;padding:0 14px 14px}
+.dh{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--sf);padding:10px 0}
+.dbox h2{font-size:15px;margin:14px 0 6px;padding-bottom:2px;border-bottom:1px solid var(--bd)}
+.sedbox select{font:inherit;max-width:60vw;padding:6px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--tx)}.sedbox button:disabled{opacity:.4}.sedbox #se_list button{padding:4px 8px}
+.dbox ul{margin:4px 0;padding-left:1.3em}.dbox li{margin:3px 0}
+.dbox ul.fl{list-style:none;padding-left:0}.dbox li.fd{margin:4px 0;border:1px solid var(--bd);border-radius:8px;background:var(--bg)}
+.dbox li.fd summary{cursor:pointer;padding:9px 12px;font-weight:bold;list-style:none;display:flex;align-items:center;gap:8px}.dbox li.fd summary::-webkit-details-marker{display:none}
+.dbox li.fd summary::before{content:"▶";font-size:.75em;color:var(--mu);transition:transform .15s}.dbox li.fd details[open] summary::before{transform:rotate(90deg)}
+.dbox li.fd .fb{padding:2px 12px 12px;line-height:1.6}.dbox .fa{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 8px}
+.top{position:relative}
+.menu{max-height:62vh;overflow-y:auto;position:absolute;left:8px;top:100%;z-index:20;display:none;flex-direction:column;gap:4px;min-width:230px;padding:6px;background:var(--sf);border:1px solid var(--bd);border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.menu button{text-align:left;border-color:transparent;padding:10px 12px}
+.bar{display:flex;gap:6px;overflow-x:auto;padding:8px;background:var(--sf);border-bottom:1px solid var(--bd)}
+button{font:inherit;color:var(--tx);background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;white-space:nowrap}
+button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+button.fl{font-weight:bold}
+button.zb{font-weight:bold}
+textarea.nm{font:inherit;line-height:1.4;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:6px 1.8em 6px 6px;width:12em;resize:none;overflow:hidden;display:block}
+.ib textarea{padding-right:1.8em}
+button:disabled{opacity:.4}
+#cv{width:100%;height:52vh;background:var(--sf);touch-action:none;display:block}
+.pn{padding:10px;display:grid;gap:8px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+input{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:6px;width:5.5em}
+input.nm{width:9em}input.pj{width:14em}input[type=checkbox]{width:auto}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--bd);padding:4px;text-align:left}
+.mu{color:var(--mu);font-size:12px}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.ib{position:relative;display:inline-flex;align-items:center}
+.ib input{padding-right:1.5em}
+.cx{position:absolute;right:3px;border:none;background:transparent;color:var(--mu);padding:0 4px;font-size:15px;line-height:1;border-radius:50%}
+.jd{border:1px solid var(--bd);border-radius:8px;padding:8px;background:var(--sf);font-size:13px}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+</head><body>
+<header class="hd"><h1>間取り採寸ノート for 消防設備</h1><button id="info" aria-label="情報(取扱説明書・面積・免責事項)">ⓘ</button></header>
+<div class="nt">ご使用にあたって、取扱説明書と免責事項をご確認ください。Made by LUCAS＆LAWS</div>
+<div class="dlg" id="dlg"><div class="dbox">
+<div class="dh"><b>情報</b><button id="dx">閉じる ×</button></div>
+<h2>取扱説明書</h2>
+<div class="fa"><button id="fdo">すべて開く</button><button id="fdc">すべて閉じる</button><span class="mu">項目名をタップすると開きます</span></div>
+<ul class="fl">
+<li class="fd"><details><summary>階の切り替え</summary><div class="fb">左上の「階: 1F」を押して、1F〜5Fから選びます(最大5階まで)。重ね表示(薄い点線)は、1階では2階、2階以上では1つ下の階が表示されます。データのない上の階は、Excel・PDFには出力されません。メニュー(部屋・躯体・建具・消防設備・注記・編集)を押すと項目の一覧が開きます。</div></details></li>
+<li class="fd"><details><summary>表示の拡大・縮小・移動</summary><div class="fb">上部の「＋」「－」で拡大・縮小し、その右の「全体」で図全体を表示します(約25%〜400%)。作図できる範囲は約60m×40m(2,400㎡)で、最初は左上の約16m×10mが表示されます。大きな建物は、「－」で縮小して全体を見ながら、画面を動かして作図してください。画面移動は、何もない所をドラッグするか、「✋移動」を押してドラッグします(「✋移動」中は部屋などを動かさずに画面だけ動きます。もう一度押すと元のモードに戻ります)。図全体が見えるように表示したいときは、「編集」→「全体表示」を選びます(今の階の図がすべて収まる大きさに自動で調整されます)。</div></details></li>
+<li class="fd"><details><summary>戻す・進む</summary><div class="fb">「編集」メニューの「↩ 戻す」で直前の操作(移動・寸法変更・追加・削除など)を取り消し、「↪ 進む」でやり直します(取り消せる操作がないときは、薄く表示されて押せません)。最大40回までさかのぼれ、変更した階に自動で切り替わります。物件名の入力や、拡大・縮小・画面移動は対象外です。ブラウザを閉じる・再読み込みすると履歴は消えます。</div></details></li>
+<li class="fd"><details><summary>移動の刻み</summary><div class="fb">上部の「刻み(mm)」の「10」「50」「100」で、ドラッグ移動・頂点の移動・配置位置の刻みを切り替えます(初期値は100mm)。細かく合わせたいときは10mmや50mmにしてください。辺の長さや各欄の数値は、刻みに関係なく1mm単位で入力できます。</div></details></li>
+<li class="fd"><details><summary>角の吸着</summary><div class="fb">部屋をドラッグしたとき、また頂点(○)をドラッグしたときに、他の部屋の角の近くまで来ると、角どうしがぴったり重なるよう吸着します(緑の輪が出ます)。上部の「角吸着」ボタンで、入/切を切り替えられます(初期値は入)。</div></details></li>
+<li class="fd"><details><summary>開口</summary><div class="fb">「建具」メニューの「開口(扉なし)」は、壁に扉のない出入口(開口部)を作ります。幅・高さなどは他の建具と同じように入力でき、集計は「扉・開口(計)」に含まれます。Excelの平面図シートには、置いた扉・窓・開口の一覧表(種別・接する室・幅×高・面積)も出力されます。</div></details></li>
+<li class="fd"><details><summary>出窓</summary><div class="fb">「建具」メニューの「出窓を配置」で、壁から外に張り出した窓を置けます。幅・高さ・下端高に加えて「奥行」(初期値450mm)を入力できます。張り出す向きが逆のときは「出っ張る向きを反転」を押してください。無窓階判定では、窓と同じ扱い(幅×高さを開口面積とします)です。集計は「窓(出窓含む)」に含まれます。</div></details></li>
+<li class="fd"><details><summary>消防設備の図記号</summary><div class="fb">「消防設備」メニューには、自動火災報知設備(感知器・受信機・総合盤など)、非常警報・音響、非常放送(スピーカー・増幅器)、誘導灯・照明、消火(消火器・送水口など)、スプリンクラー、盤・ボックスの図記号が、絵つきで並んでいます。選んで画面をタップすると置けます(続けて置けます。終わるときは「編集」→「選択・移動」)。置いた記号を選ぶと、編集欄で、向き(90°ずつ・角度指定)、色、大きさ、記号ごとの設定(誘導灯の矢印、区域番号など)を変えられます。記号の標準の色は、消火器が赤、ほかは黒です(編集欄の「色」で変えられます)。ExcelとPDFでは、記号の名前と個数が出て、感知器・誘導灯・消火器・発信機は概要シートの各列に集計されます。</div></details></li>
+<li class="fd"><details><summary>配線</summary><div class="fb">「配線」メニューで芯数(2C・3C・4C・5C・6C・芯数なし)を選び、始点の記号をタップ、折れ点にしたい所の空白をタップ(何か所でも可)、終点の別の記号をタップすると、配線が引かれます。芯数ぶんの斜線が、線の途中に付きます(線の標準の色は黒です)。折れ点なしで、斜めの2点をつなぐと、直角に曲がる配線になります。配線を選ぶと、芯数・点線・ラベル(例: HP1.2-2C)・色の変更、折れ点の追加と移動ができます。記号につないだ端は、記号を動かすと追従します。Excelには、「配線」シートと、概要シートの「配線集計」(芯数ごとの本数と合計長さ)が出ます。長さは、スケッチ上の経路の長さです。</div></details></li>
+<li class="fd"><details><summary>凡例</summary><div class="fb">「注記」メニューの「凡例を配置」で、置きたい位置(部屋の横など)をタップすると、その階に置いた記号と配線の一覧(記号の絵・名称・個数、配線の芯数と合計の長さ)が、凡例として表示されます。記号や配線を増やすと、自動で更新されます。選ぶと、タイトルの変更、個数の表示、配線の表示、全階の記号をまとめて表示、枠線、大きさの変更ができ、ドラッグで動かせます。図面の一部なので、ExcelとPDFの平面図にも、そのまま出力されます。</div></details></li>
+<li class="fd"><details><summary>記号エディタ</summary><div class="fb">記号を自分で作る・直すための画面です。「消防設備」メニューの先頭の「記号エディタ(作成・編集)」、画面下の「記号エディタ」、または、置いた記号の編集欄の「この記号を編集」から開きます。線・四角・円・折れ線・文字を、方眼の上に描き、図形ごとに、塗り(白・塗りつぶし・なし)・線の太さ・位置の微調整・複製・前面/背面・削除ができます。「既存の記号から作る」で、標準の記号や読み込んだ記号を読み出して、形を変えられます(標準の記号は、コピーを編集して、自分用の記号として保存します)。保存した記号は、「消防設備」メニューの「読み込んだ記号」に並び、データ保存(.json)にも含まれます。「この記号を書き出し」で1つの記号を、画面下の「記号を書き出し」で、すべての記号を、JSONファイルにでき、「記号を読込」で、別の端末や物件に取り込めます。置いてある記号を「保存(上書き)」すると、置いてある同じ記号にも反映されます。置いてある記号は、削除できません。</div></details></li>
+<li class="fd"><details><summary>記号の読み込み</summary><div class="fb">画面下の「記号を読込 (.json)」で、ほかのアプリで作った記号の定義(usymDefs)を取り込めます。取り込んだ記号は、「消防設備」メニューの「読み込んだ記号」に並び、データ保存(.json)にも含まれます。</div></details></li>
+<li class="fd"><details><summary>連続配置</summary><div class="fb">部屋・柱・梁・階段・扉・窓・感知器・外壁線・コメントなどの配置モードは続けて使えます。柱と階段はタップで、梁はドラッグで長さを指定して(タップだけなら標準の長さ4000mm)置きます。終わるときは「編集」→「選択・移動」を選びます。</div></details></li>
+<li class="fd"><details><summary>警戒区域</summary><div class="fb">部屋または階段を選ぶと、編集欄に「警戒区域」の番号欄が出ます。番号を入れる(または「＋新しい区域」)と、画面上部の「警戒区域」ボタンがオンになり、区域ごとに部屋が色分けされて、番号のバッジが付きます。階段・EVシャフトなどは、居室・廊下とは別の番号にします。画面下に、警戒区域の一覧(面積・最長辺・感知器の数・判定の目安)が出ます。判定は、600㎡(見通せる場合は1,000㎡)・一辺50m(光電式分離型は100m)・2以上の階にわたらないこと、などを目安にしています。Excelの概要シート・部屋一覧、PDFにも出力されます。「警戒区域」ボタンで、色分けの表示を入/切できます。他の階へ複製した部屋・階段には、警戒区域の番号は引き継がれません。</div></details></li>
+<li class="fd"><details><summary>部屋の分割</summary><div class="fb">「部屋」メニューの「部屋を分割」を選び、分割線の2点を同じ部屋の頂点または壁の上でタップします(1点目は橙の印で表示されます)。部屋が2つに分かれます(2つ目の名前は「○○(分割)」)。続けて何度でも分割でき、終わるときは「編集」→「選択・移動」を選びます。分割線が部屋の中を通らない場合や、隣り合う点は指定できません。分けた部屋に、それぞれ警戒区域の番号を付けられます。</div></details></li>
+<li class="fd"><details><summary>階段</summary><div class="fb">「躯体」メニューから、直線・L字・U字・らせんの階段を置けます(タップで配置)。置いたあとも、編集欄の「形」で切り替えられます。L字は「縦の長さ(踊り場含む)」と「横の長さ」、U字は「長さ(踊り場含む)」、らせんは「外径」を入力します。曲がる向き(らせんは回る向き)は「左右反転」、向きは「90°回転」で変えます。階段の矢印の先は、切断線(ジグザグの線)で表示されます。切断線が不要なときは、編集欄の「切断線を表示」のチェックを外すと、閉じた形になります。段数は、踊り場を除いて、各段に割り振られます。</div></details></li>
+<li class="fd"><details><summary>文字の大きさ</summary><div class="fb">上部の「文字 100% ▼」から、図の文字(部屋名・面積、辺の寸法、設備アイコン、コメント、警戒区域の番号)の大きさを、まとめて変えられます(50%〜300%、「＋10%」「－10%」で細かく調整)。個別に変えるときは、部屋・設備・コメントを選び、編集欄の「○○の文字」で、「－」「＋」(10%ずつ)または数字(30〜500%)を入れます。部屋は、「名前・面積」と「辺の寸法」を別々に変えられます。個別の大きさは、まとめて変えた大きさにかけ算されます(例: まとめて150%、個別200%なら300%)。複数選択のときは、編集欄の「選択中の文字サイズ」で、選んだ項目をまとめて変えられます。設備アイコンは、文字といっしょに丸も大きくなります。操作パネルや一覧の文字は対象外です(ブラウザの拡大で調整してください)。</div></details></li>
+<li class="fd"><details><summary>同じ階での複製</summary><div class="fb">建具(扉・窓など)・柱・梁・階段・外壁線・部屋・設備・コメントなど、選んだ項目の編集欄にある「複製(少しずらして置く)」を押すと、同じ階に、同じ設定のコピーが置かれます(「編集」メニューの「選択中の項目を複製」、パソコンの Ctrl+D でも同じです)。コピーは選ばれた状態になるので、そのままドラッグで動かせます。扉・窓だけを選んだときは、壁に沿って、幅の分だけずらして置かれます。複数選択でも使え、記号と配線をいっしょに選んだ場合は、配線も新しい記号につながったコピーになります。部屋・階段をコピーしたときは、警戒区域の番号は引き継がれません。</div></details></li>
+<li class="fd"><details><summary>他の階へ複製</summary><div class="fb">部屋・柱・扉・設備などを選ぶと(複数選択でも可)、編集欄の下に「他の階へ複製: 2F 3F …」のボタンが出ます。押すと、同じ位置にコピーされます。階全体を複製したいときは、「複数選択」の「この階をすべて選択」を押してから複製します。複製したものは、元に戻すで取り消せます。</div></details></li>
+<li class="fd"><details><summary>新規作成</summary><div class="fb">画面下の「新規作成」を押すと、ボタンが「もう一度押すと全データを消去」に変わります。続けてもう一度押すと、全階のデータが消えて新しい物件になります(4秒以内に押さないと取り消されます)。消してしまったときは「編集」→「戻す」で戻せます(物件名は戻りません)。必要なら先に「データ保存 (.json)」をしてください。</div></details></li>
+<li class="fd"><details><summary>複数選択</summary><div class="fb">「編集」→「複数選択」を選び、項目をタップで追加/解除、空白部分のドラッグで範囲選択します。選択した項目をドラッグするとまとめて移動でき、「選択項目を削除」でまとめて削除できます。</div></details></li>
+<li class="fd"><details><summary>部屋</summary><div class="fb">「部屋」メニューの「長方形の部屋を配置」を選び、画面をドラッグして大きさを指定します(タップだけなら標準サイズ4000×3000mm)。続けて何室でも置けます。「L字の部屋を配置」はタップで置きます。終わるときは「編集」→「選択・移動」を選びます。置いた部屋はドラッグで移動します。選択すると頂点(○)が出るので、ドラッグで形を変えられます。「頂点を追加」は壁をタップ、「頂点を削除」は○をタップします。辺の長さ(mm)は実測値を入力します。「角度を保つ」にチェックがあると、直角など他の辺の角度が保たれます(同じ向きの辺が連動して変わります)。チェックを外すと角度は自由になり、変更した辺の先の頂点だけが動きます。頂点(○)のドラッグでも同じです。</div></details></li>
+<li class="fd"><details><summary>部屋名・面積の表示</summary><div class="fb">部屋名の欄は改行できます(例: 「会議室」+改行で、面積が次の行に表示されます)。部屋を選ぶと、名前と面積のまわりに点線の枠が出ます。この枠をドラッグすると、部屋の中で表示位置を動かせます(部屋の外には出せません)。部屋そのものを動かすときは、枠の外をドラッグします。位置は、部屋を選んで「名前・面積の位置を戻す」で元に戻せます。</div></details></li>
+<li class="fd"><details><summary>部屋の回転</summary><div class="fb">部屋を選ぶと、編集欄に「回転」があります。「↺ 左90°」「↻ 右90°」で90°ずつ、「角度」に数字(右回りが+、左回りが−)を入れて「回転」を押すと、その角度だけ回せます。部屋の外形の中心を軸に回り、辺の長さは変わりません。「中の物も一緒に」にチェックがあると、部屋の中や壁の上にある扉・窓・柱・梁・設備・階段・コメントもいっしょに回ります(外壁線は回りません)。任意の角度では、階段と柱の向きは変わりません。</div></details></li>
+<li class="fd"><details><summary>天井高</summary><div class="fb">部屋の「天井高」欄を空欄にすると「入力なし」になります(ベランダなど天井のない場所向け)。入力なしの部屋は、梁下高が表示されず、一覧・Excelの天井高も空欄になります。</div></details></li>
+<li class="fd"><details><summary>延床面積に算入しない部屋</summary><div class="fb">バルコニーなどは、部屋を選んで「延床面積に算入しない」にチェックします。</div></details></li>
+<li class="fd"><details><summary>柱・梁・階段・外壁線</summary><div class="fb">柱の初期値は120mmです。外壁線は柱の角などに吸着して連続で引けます(外壁線の寸法の表示はありません)。柱・階段・コメントは、スケッチ内には表示されますが、ExcelとPDFの一覧には出力されません(梁は、Excelの概要シートとPDFの一覧に出力されます)。梁は下がり(mm)を入力すると、部屋の天井高から梁下高を表示します。</div></details></li>
+<li class="fd"><details><summary>建具</summary><div class="fb">扉(片開き・両開き・親子・片折れ・両折れ)・引き戸(片引き・引き違い・引き分け・引き込み)・窓を壁の近くでタップすると壁に吸着します。片引き・引き込みは「引く方向を反転」で向きを変えられます。開き戸・折れ戸は「開き方向を反転」、片開き・親子・片折れは「左右を反転」で吊元側を変えられます。窓は幅・高さ・下端高を入力し、「外壁に面する」「空地に面する」「開放・破壊で出入可」を現地で確認してチェックすると、無窓階判定(目安)に算入されます。</div></details></li>
+<li class="fd"><details><summary>消防設備・コメント</summary><div class="fb">感知器・誘導灯・消火器・発信機の記号を配置できます。コメントは自由に複数配置し、文章を編集できます。</div></details></li>
+<li class="fd"><details><summary>入力欄</summary><div class="fb">各欄の右端の「×」で、その欄の内容を消去できます。</div></details></li>
+<li class="fd"><details><summary>出力</summary><div class="fb">「Excel出力」「PDF出力」で保存します。Excelはフォントに Meiryo UI を指定しています(Windows以外では別のフォントで表示されます)。PDFは画面を画像化して作るため、文字の選択やコピーはできません。</div></details></li>
+<li class="fd"><details><summary>データの保存</summary><div class="fb">入力内容はこの端末のブラウザに自動保存されます。ブラウザのデータ消去や端末の変更で消えることがあるため、調査後は「データ保存 (.json)」でファイルに残し、Excel/PDFでも控えを残してください。</div></details></li>
+<li class="fd"><details><summary>データの読込(再編集)</summary><div class="fb">「データ読込 (.json)」で、保存した.jsonファイルを選ぶと、全階の内容が読み込まれて、続きから編集できます。読み込むと今の内容は置き換わりますが、「編集」→「戻す」で読み込み前の状態に戻せます(ブラウザを閉じると履歴は消えるため、必要なら先に「データ保存」をしてください)。このアプリで保存した.jsonだけを読み込めます。</div></details></li>
+</ul>
+<h2>面積</h2>
+<ul>
+<li>部屋の面積は、頂点の座標から多角形の面積として計算します。</li>
+<li>階の床面積は、「延床面積に算入しない」にした部屋を除いた部屋面積の合計です。</li>
+<li>延床面積は、全階の床面積の合計です。部屋として入力していない部分(廊下、階段室など)は含まれません。</li>
+<li>無窓階判定(目安)の床面積にも、上の床面積(不算入を除く)を使います。</li>
+<li>建築基準法や消防法令上の面積の算定方法とは異なる場合があります。</li>
+</ul>
+<div id="areaBox"></div>
+<h2>作成・監修</h2>
+<div>作成：K4S4G1　監修：LUCAS&amp;LAWS</div>
+<h2>免責事項</h2>
+<ul>
+<li>本アプリは、現地調査の記録と概算の補助を目的としています。面積・無窓階判定などの計算結果は目安であり、法令への適合や、消防用設備等の設置要否・設置基準への適合を保証するものではありません。</li>
+<li>判定・届出・設計は、最新の法令や所轄の消防本部の運用基準を確認のうえ、資格を有する方が行ってください。</li>
+<li>入力内容の誤り、端末・ブラウザの不具合、データの消失などによって生じた損害について、作成者および監修者は責任を負いません。</li>
+</ul>
+<div class="mu" style="margin-top:10px">Made by LUCAS＆LAWS</div>
+</div></div>
+<div class="top"><div class="bar" id="bar"></div><div class="menu" id="menu"></div></div>
+<svg id="cv" viewBox="0 0 16000 10000"></svg>
+<div class="pn">
+ <details id="zk"><summary>図面基本情報</summary><div class="row">物件名<input class="pj" id="pn" placeholder="例: ○○ビル"></div><div id="zf"></div></details>
+ <div class="row" id="edit"></div>
+ <table><thead><tr><th>部屋</th><th>面積</th><th>天井高</th></tr></thead><tbody id="tb"></tbody></table>
+ <div class="mu" id="sum"></div>
+ <div class="jd" id="jd"></div>
+ <div class="jd" id="zt"></div>
+ <div class="row"><button id="bn">新規作成</button><button id="bx">Excel出力 (.xlsx)</button><button id="bp">PDF出力</button><button id="bj">データ保存 (.json)</button><button id="bl">データ読込 (.json)</button><button id="bu">記号を読込 (.json)</button><button id="bse">記号エディタ</button><button id="bsx">記号を書き出し (.json)</button><input type="file" id="uf" accept=".json,application/json" hidden><input type="file" id="jf" accept=".json,application/json" hidden><span class="mu" id="st"></span></div>
+ <div class="mu">操作: 頂点(○)のドラッグで壁の形を変更 / 「部屋」メニューの「頂点を追加」で壁をタップして頂点を増やす / 辺の長さは実測値を入力(「角度を保つ」にチェックがあると直角など他の辺の角度は保たれ、同じ向きの隣り合う辺の長さが連動して変わります。チェックを外すと角度は自由になり、変更した辺の先の頂点だけが動きます。頂点(○)のドラッグでも同じで、チェックがあると頂点につながる2辺の向きが保たれます。縮めすぎて辺が潰れる場合は変更できません) / 外壁線は「躯体」メニューから(柱の角に吸着して連続で引ける・終了は他のモードを選ぶ) / コメントは「注記」メニューから / 扉・引き戸・窓は壁の近くをタップで配置(窓の「外壁に面する」等の条件欄で無窓階判定)(自動で壁に吸着、扉は開き方向を反転可) / 「＋」「－」で拡大縮小、空白部分のドラッグまたは「✋移動」で画面移動 / 「編集」メニューの「戻す」「進む」で操作を取り消し・やり直し / 部屋や頂点をドラッグすると他の部屋の角に吸着(「角吸着」で入/切) / 「刻み(mm)」で移動の刻みを変更 / 部屋を選ぶと出る点線枠のドラッグで部屋名・面積の位置を移動(部屋名は改行可) / 薄い点線は別の階の部屋</div>
+</div>
+<div class="dlg" id="sed"><div class="dbox sedbox">
+<div class="dh"><b>記号エディタ</b><button id="se_x">閉じる ×</button></div>
+<div class="row" style="margin:8px 0">名前 <input id="se_nm" style="width:13em" placeholder="例: 自作 非常用コンセント"> <span class="mu" id="se_id"></span></div>
+<div class="row">既存の記号から作る <select id="se_src"></select><button id="se_load">読み出す</button><button id="se_new">一から描く(新規)</button></div>
+<div class="row" id="se_tools" style="margin-top:6px"></div>
+<div class="row">刻み <select id="se_snap"><option value="0.05" selected>0.05(標準)</option><option value="0.025">0.025(細かい)</option><option value="0.1">0.1(粗い)</option><option value="0">なし</option></select><button id="se_undo">戻す</button><button id="se_fin" hidden>折れ線を確定(開く)</button><button id="se_fin2" hidden>閉じて確定</button></div>
+<svg id="se_cv" viewBox="-1.5 -1.5 3 3" style="width:100%;max-width:460px;aspect-ratio:1;touch-action:none;background:var(--sf);border:1px solid var(--bd);border-radius:8px;display:block;margin:8px auto;user-select:none"></svg>
+<div id="se_pr" style="margin-top:6px"></div>
+<div id="se_list" class="row" style="margin-top:6px"></div>
+<div class="row" style="margin-top:8px"><button id="se_save">保存(上書き)</button><button id="se_saveas">新しい記号として保存</button><button id="se_exp">この記号を書き出し (.json)</button><button id="se_del">この記号を削除</button></div>
+<div class="mu" id="se_msg" style="margin-top:6px"></div>
+<h2>使い方</h2><ul><li>上のボタンで図形を選び、方眼をドラッグ(線・四角・円)またはタップ(折れ線・文字)して描きます。折れ線は、点をタップして並べ、「確定」を押します。</li><li>「選択・移動」で図形をタップすると、ドラッグで動かせ、白い○(端点)をドラッグすると形を変えられます。塗り・線の太さ・文字は、下の欄で変えます。</li><li>「既存の記号から作る」で、標準の記号や、読み込んだ記号を読み出して、編集できます。標準の記号は、コピーを編集して、自分用の記号として保存します。</li><li>方眼の中心が、置くときの基準点です。点線の四角が、記号の標準の大きさ(約500mm)です。</li><li>保存した記号は、「消防設備」メニューの「読み込んだ記号」に並びます。置いたあとに記号を編集して「保存(上書き)」すると、置いてある同じ記号にも反映されます。</li></ul>
+</div></div>
+<script>
+const FN=["1F","2F","3F","4F","5F"],FONT="Meiryo UI",NM={kan:"感知器",yud:"誘導灯",syo:"消火器",hat:"発信機",hyd:"屋内消火栓",spk:"スプリンクラーヘッド",rcv:"自火報受信機",bel:"地区音響装置(ベル)",spe:"非常放送スピーカー",smk:"排煙口",esc:"避難器具",cns:"非常コンセント",out:"連結送水管放水口"},NMO={door:"片開き戸",dbl:"両開き戸",oya:"親子戸",fold1:"片折れ戸",fold2:"両折れ戸",open:"開口(扉なし)",bay:"出窓",slide:"片引き戸",hik:"引き違い戸",wake:"引き分け戸",komi:"引き込み戸",win:"窓"},SL=["slide","hik","wake","komi"],WN=["win","bay"],SW=["door","dbl","oya","fold1","fold2","open"],DIR=["上","右","下","左"],D={door:{w:900,h:2000,sill:0,ext:false,spc:false,brk:true},open:{w:900,h:2000,sill:0,ext:false,spc:false,brk:true},dbl:{w:1600,h:2000,sill:0,ext:false,spc:false,brk:true},oya:{w:1200,h:2000,sill:0,ext:false,spc:false,brk:true},fold1:{w:900,h:2000,sill:0,ext:false,spc:false,brk:true},fold2:{w:1600,h:2000,sill:0,ext:false,spc:false,brk:true},slide:{w:1800,h:2000,sill:0,ext:false,spc:false,brk:true},hik:{w:1800,h:2000,sill:0,ext:false,spc:false,brk:true},wake:{w:1800,h:2000,sill:0,ext:false,spc:false,brk:true},komi:{w:900,h:2000,sill:0,ext:false,spc:false,brk:true},win:{w:1600,h:1200,sill:900,ext:true,spc:false,brk:true},bay:{w:1800,h:1100,sill:600,d:450,ext:true,spc:false,brk:true}};
+const T=[["sel","選択・移動"],["kan","感知器"],["yud","誘導灯"],["syo","消火器"],["hat","発信機"],["door","扉"],["slide","引き戸"],["win","窓"],["vadd","頂点追加"],["vdel","頂点削除"]];
+const C={kan:"#d92d20",yud:"#12b76a",syo:"#f79009",hat:"#7a5af8",hyd:"#c01048",spk:"#0e9384",rcv:"#344054",bel:"#dd2590",spe:"#6941c6",smk:"#475467",esc:"#1570ef",cns:"#b54708",out:"#087443"},L={kan:"感",yud:"誘",syo:"消",hat:"発",hyd:"栓",spk:"ス",rcv:"受",bel:"音",spe:"放",smk:"排",esc:"避",cns:"コ",out:"送"};
+const LIGHT={bd:"#d0d5dd",tx:"#1d2330",mu:"#667085",rm:"#eaf2ff",rs:"#c7dcff",sf:"#ffffff",ac:"#d92d20",cl:"#667085",bm:"#b54708",bg:"#f6f7f9"};
+/* ===== 消防用設備等の図記号(標準的な形を、このアプリ用に描き起こしたもの) ===== */
+const SYM_RED="#e0102a",SQ=Math.SQRT1_2,Q3=Math.sqrt(3)/2,SYM_S=500;
+const SYM_BLACK="#1d2330",SYM_COLORS=[["","標準(消火器は赤・ほかは黒)",SYM_BLACK],["#e0102a","赤",SYM_RED],["#1c2430","黒","#1c2430"],["#1a5fb4","青","#1a5fb4"],["#2f6b4f","緑","#2f6b4f"],["#e8590c","橙","#e8590c"],["#7b3fa0","紫","#7b3fa0"]];
+const P={rect:(x1,y1,x2,y2,f)=>({k:"rect",x1,y1,x2,y2,f:f===undefined?"#fff":f}),line:(x1,y1,x2,y2)=>({k:"line",x1,y1,x2,y2}),
+ circ:(x,y,r,f)=>({k:"circle",x,y,r,f:f===undefined?"#fff":f}),path:(d,f,w)=>({k:"path",d,f:f===undefined?"none":f,w}),text:(x,y,s,fs)=>({k:"text",x,y,s,fs})};
+const attP=o=>o&&o.att?[P.circ(.5*1.27*Math.cos(.54),.5*1.27*Math.sin(.54),.5*.31,"c")]:[];
+function lampArrows(o,span,off,hx,hy){const both=o&&(o.arw==="w"||o.arw==="w1");let d="";
+ for(const sg of[-1,1]){if(o&&(((o.arw==="r"||o.arw==="w1")&&sg===1)||(o.arw==="l"&&sg===-1)))continue;const yy=sg*off;
+  d+=`M ${-span/2} ${yy} L ${span/2} ${yy} M ${-span/2} ${yy} L ${-span/2+hx} ${yy+sg*hy} `+(both?`M ${span/2} ${yy} L ${span/2-hx} ${yy+sg*hy} `:"")}
+ return d?[P.path(d,"none")]:[]}
+const lampCore=(r)=>{const d=r*SQ;return[P.circ(0,0,r),P.path(`M 0 0 L ${-d} ${-d} A ${r} ${r} 0 0 1 ${d} ${-d} Z`,"c"),P.path(`M 0 0 L ${d} ${d} A ${r} ${r} 0 0 1 ${-d} ${d} Z`,"c"),P.line(-d,-d,d,d),P.line(-d,d,d,-d)]};
+const jushinP=(x0,bw,bh)=>{const y0=-bh/2;return`M ${x0} ${y0} L ${x0+bw} ${y0+bh} M ${x0} ${y0+bh} L ${x0+bw} ${y0} M ${x0} 0 L ${x0+bw} 0 M ${x0+bw/2} ${y0} L ${x0+bw/2} ${y0+bh}`};
+const rendouP=(x0,bw,bh,op)=>{const y0=-bh/2;return`M ${x0} 0 L ${x0+bw} 0 M ${x0} 0 L ${x0+bw} ${y0}`+(op?` M ${x0} ${y0+bh} L ${x0+bw} 0`:"")};
+const legP=(x0,y0,ux,uy)=>{const ex=x0+ux*.34,ey=y0+uy*.34,k=.12;return[P.line(x0,y0,ex,ey),P.line(ex-uy*k,ey+ux*k,ex+uy*k,ey-ux*k)]};
+const circTxt=(t,r,fs)=>()=>[P.circ(0,0,r),P.text(0,.01,t,fs)];
+const SY=[
+ {t:"smoke",g:"自動火災報知設備",nm:"煙(光電式 2種)",ds:"光電式スポット型感知器 2種",gr:"kan",w:1,h:1,p:()=>[P.rect(-.5,-.5,.5,.5),P.line(-.5,-.28,.5,-.28),P.text(0,.12,"S",.66)]},
+ {t:"smoke3",g:"自動火災報知設備",nm:"煙(光電式 3種)",ds:"光電式スポット型感知器 3種",gr:"kan",w:.86,h:.86,p:()=>[P.circ(0,0,.43),P.text(0,.01,"S",.78)]},
+ {t:"sadou",g:"自動火災報知設備",nm:"熱 差動式",ds:"差動式スポット型感知器",gr:"kan",w:1,h:.68,p:()=>{const y0=-.34,y1=-.162;return[P.path(`M -.5 ${y0} L .5 ${y0} L .5 ${y1} A .5 .5 0 0 1 -.5 ${y1} Z`,"#fff"),P.line(-.5,y1,.5,y1)]}},
+ {t:"sadoub",g:"自動火災報知設備",nm:"熱 差動式(防水)",ds:"差動式スポット型感知器 防水型",gr:"kan",w:1,h:1,p:()=>{const y0=-.34,y1=-.162;return[P.path(`M -.5 ${y0} L .5 ${y0} L .5 ${y1} A .5 .5 0 0 1 -.5 ${y1} Z`,"#fff"),P.line(-.5,y1,.5,y1),P.line(0,y1,0,y1+.5)]}},
+ {t:"teion",g:"自動火災報知設備",nm:"熱 定温式(防水)",ds:"定温式スポット型感知器 防水型",gr:"kan",w:1,h:.81,p:()=>[P.path("M -.5 -.31 L .5 -.31 A .5 .5 0 0 1 -.5 -.31 Z","#fff"),P.line(0,-.31,0,.19)]},
+ {t:"teitoku",g:"自動火災報知設備",nm:"熱 定温式(特種)",ds:"定温式スポット型感知器 特種",gr:"kan",w:1.22,h:.72,p:()=>[P.path("M -.5 -.31 L .5 -.31 A .5 .5 0 0 1 -.5 -.31 Z","#fff"),P.circ(.47,.22,.138)]},
+ {t:"gas",g:"自動火災報知設備",nm:"ガス漏れ検知器",ds:"ガス漏れ検知器",gr:"other",w:.79,h:.94,p:()=>[P.rect(-.395,-.47,.395,.47),P.line(-.395,-.337,.395,-.337),P.text(0,.06,"G",.73)]},
+ {t:"hatsu",g:"自動火災報知設備",nm:"発信機",ds:"発信機(P型)",gr:"hat",w:.86,h:.86,p:circTxt("P",.43,.62)},
+ {t:"jushin",g:"自動火災報知設備",nm:"受信機",ds:"受信機",gr:"other",w:1.33,h:.44,p:o=>{const bw=1.33,bh=.44,y0=-bh/2;return o&&o.fuku?[P.rect(-bw,y0,bw,y0+bh),P.path(jushinP(-bw,bw,bh)+" "+rendouP(0,bw,bh,false)+` M 0 ${y0} L 0 ${y0+bh}`,"none")]:[P.rect(-bw/2,y0,bw/2,y0+bh),P.path(jushinP(-bw/2,bw,bh),"none")]}},
+ {t:"rendou",g:"自動火災報知設備",nm:"連動制御器",ds:"連動制御器",gr:"other",w:1.33,h:.44,p:o=>{const bw=1.33,bh=.44;return[P.rect(-bw/2,-bh/2,bw/2,bh/2),P.path(rendouP(-bw/2,bw,bh,!o||o.op!==false),"none")]}},
+ {t:"sougou",g:"自動火災報知設備",nm:"総合盤",ds:"総合盤",gr:"other",w:.72,h:2,p:()=>{const w=.72,r=.29;return[P.rect(-w/2,-1,w/2,1),P.circ(0,-.62,r),P.text(0,-.62,"P",r*1.3),P.circ(0,0,r),P.path(`M 0 ${-r} A ${r} ${r} 0 0 1 0 ${r} Z`,"c"),P.circ(0,.62,r),P.text(0,.62,"B",r*1.3)]}},
+ {t:"jibell",g:"非常警報・音響",nm:"地区音響装置(ベル)",ds:"地区音響装置(ベル)",gr:"other",w:.86,h:.86,p:circTxt("B",.43,.62)},
+ {t:"hk_ittai",g:"非常警報・音響",nm:"ベル・表示灯・発信機",ds:"ベル・表示灯・発信機(一体型)",gr:"other",w:2.58,h:.86,p:()=>[P.rect(-1.29,-.43,1.29,.43),P.circ(-.86,0,.43,"none"),P.circ(0,0,.43,"none"),P.circ(.86,0,.43,"none"),P.text(0,.01,"B",.62),P.text(.86,.01,"F",.62)]},
+ {t:"hk_kidou",g:"非常警報・音響",nm:"起動装置(F)",ds:"非常警報設備 起動装置",gr:"other",w:.86,h:.86,p:circTxt("F",.43,.62)},
+ {t:"hk_bell",g:"非常警報・音響",nm:"非常ベル(B)",ds:"非常ベル",gr:"other",w:.86,h:.86,p:circTxt("B",.43,.62)},
+ {t:"hk_lamp",g:"非常警報・音響",nm:"表示灯",ds:"表示灯",gr:"other",w:.86,h:.86,p:()=>{const r=.43,xc=-r*.4,yh=r*Math.sqrt(1-.16);return[P.circ(0,0,r),P.path(`M ${xc} ${-yh} A ${r} ${r} 0 0 0 ${xc} ${yh} Z`,"c")]}},
+ {t:"hk_ep",g:"非常警報・音響",nm:"電源(EP)",ds:"電源(EP)",gr:"other",w:1.6,h:.8,p:()=>[P.rect(-.8,-.4,.8,.4),P.text(0,.01,"EP",.46)]},
+ {t:"hk_tel",g:"非常警報・音響",nm:"電話(ET)",ds:"電話(ET)",gr:"other",w:.86,h:.86,p:circTxt("ET",.43,.5)},
+ {t:"hk_siren",g:"非常警報・音響",nm:"サイレン",ds:"サイレン",gr:"other",w:1.1,h:.86,p:()=>{const r=.11,ax=-.55+2*r,rx=.55;return[P.circ(-.55+r,0,r),P.path(`M ${ax} 0 L ${rx} -.43 L ${rx} .43 Z`,"#fff")]}},
+ {t:"hk_zone",g:"非常警報・音響",nm:"区域番号(三角)",ds:"区域番号(三角)",gr:"other",w:1.15,h:1,p:o=>{const no=String(o&&o.zn!=null?o.zn:"");return[P.path("M 0 -.5 L .577 .5 L -.577 .5 Z","#fff")].concat(no?[P.text(0,.17,no,Math.min(.42,.75/Math.max(1,no.length)))]:[])}},
+ {t:"sp",g:"非常放送",nm:"スピーカー(埋込)",ds:"スピーカー 埋込",gr:"other",w:1,h:1,p:o=>[P.circ(0,0,.5),P.path(`M 0 ${-.5} L ${.5*Q3} ${.25} L ${-.5*Q3} ${.25} Z`,"none")].concat(attP(o))},
+ {t:"spr",g:"非常放送",nm:"スピーカー(露出)",ds:"スピーカー 露出",gr:"other",w:1,h:1,p:o=>[P.circ(0,0,.5),P.path(`M 0 ${-.5} L ${.5*Q3} ${.25} L ${-.5*Q3} ${.25} Z`,"c")].concat(attP(o))},
+ {t:"spw",g:"非常放送",nm:"スピーカー(壁掛)",ds:"スピーカー 壁掛",gr:"other",w:1.5,h:1,p:o=>{const h=.5,q=h*Q3,ax=-h,bx=h/2;let ht="";for(const sg of[-1,1]){const ex=bx,ey=sg*q,ux=ex-ax,uy=ey,L=Math.hypot(ux,uy),nx=-sg*uy/L,ny=sg*ux/L;for(let k=1;k<=5;k++){const t=k/6,px=ax+ux*t,py=uy*t,b=px*nx+py*ny,dd=-b+Math.sqrt(Math.max(0,b*b-(px*px+py*py-h*h)));ht+=`M ${px} ${py} L ${px+nx*dd} ${py+ny*dd} `}}
+  return[P.circ(0,0,h),P.path(ht,"none",.5),P.path(`M ${ax} 0 L ${bx} ${-q} L ${bx} ${q} Z`,"none")].concat(attP(o))}},
+ {t:"amp",g:"非常放送",nm:"増幅器",ds:"増幅器(AMP)",gr:"other",w:1.7,h:.9,p:()=>[P.rect(-.85,-.45,.85,.45),P.text(0,.02,"AMP",.6)]},
+ {t:"att",g:"非常放送",nm:"アッテネータ",ds:"アッテネータ",gr:"other",w:1.2,h:1.2,p:()=>{const L=.9*SQ,hx=L,hy=-L,a=.38,b1=[hx-a*Math.cos(Math.PI/4-.45),hy+a*Math.sin(Math.PI/4-.45)],b2=[hx-a*Math.cos(Math.PI/4+.45),hy+a*Math.sin(Math.PI/4+.45)];return[P.circ(0,0,.3),P.path(`M ${-L} ${L} L ${hx} ${hy} M ${b1[0]} ${b1[1]} L ${hx} ${hy} L ${b2[0]} ${b2[1]}`,"none")]}},
+ {t:"hinan",g:"誘導灯・照明",nm:"避難口誘導灯",ds:"避難口誘導灯",gr:"yud",w:1.9,h:.86,p:o=>{const u=1/11.667,r=4.1*u,bw=6.8*u,bh=4*u;return[P.rect(-r-bw,-bh/2,-r,bh/2),P.rect(r,-bh/2,r+bw,bh/2)].concat(lampCore(r),o&&o.arw?lampArrows(o,22.4*u,5.57*u,4.96*u,2.75*u):[])}},
+ {t:"tsuuro",g:"誘導灯・照明",nm:"通路誘導灯",ds:"通路誘導灯",gr:"yud",w:1.92,h:.8,p:o=>{const u=1/11.667,r=4.28*u,bw=22.4*u,bh=4.43*u;return[P.rect(-bw/2,-bh/2,bw/2,bh/2)].concat(lampCore(r),lampArrows(o,bw,5.57*u,4.96*u,2.75*u))}},
+ {t:"shomei",g:"誘導灯・照明",nm:"非常用照明",ds:"非常用の照明装置",gr:"other",w:.8,h:.8,p:()=>[P.circ(0,0,.4,"c")]},
+ {t:"syouka",g:"消火",nm:"消火器",ds:"消火器",gr:"syo",w:1,h:1,p:()=>[P.circ(0,0,.5),P.text(0,0,"消",.62)]},
+ {t:"idou",g:"消火",nm:"移動式粉末消火設備",ds:"移動式粉末消火設備",gr:"syo",w:1.3,h:1,p:()=>[P.rect(-.65,-.5,.65,.5),P.text(0,0,"移粉",.5)]},
+ {t:"hojo",g:"消火",nm:"補助散水栓",ds:"補助散水栓",gr:"other",w:2.4,h:.7,p:()=>[P.rect(-1.15,-.3,.65,.3),P.line(-1.15,.3,.65,-.3),P.text(.95,0,"補",.6)]},
+ {t:"sousui",g:"消火",nm:"送水口(双口)",ds:"送水口(双口)",gr:"other",w:1.1,h:1.3,p:()=>{const b=.33,r=.47;return[P.path(`M ${-r} ${b} A ${r} ${r} 0 0 1 ${r} ${b} Z`,"#fff"),P.line(-.5,b,.5,b)].concat(legP(-r*SQ,b-r*SQ,-SQ,-SQ),legP(r*SQ,b-r*SQ,SQ,-SQ))}},
+ {t:"sousui_j",g:"消火",nm:"送水口(双口・地上)",ds:"送水口(双口・地上)",gr:"other",w:1.1,h:1.3,p:()=>{const c0=-.095,r=.5;return[P.circ(0,c0,r)].concat(legP(-r*SQ,c0+r*SQ,-SQ,SQ),legP(r*SQ,c0+r*SQ,SQ,SQ))}},
+ {t:"sph",g:"スプリンクラー",nm:"ヘッド(閉鎖型)",ds:"スプリンクラーヘッド(閉鎖型)",gr:"other",w:.5,h:.5,p:()=>[P.circ(0,0,.25)]},
+ {t:"sph_kaiho",g:"スプリンクラー",nm:"ヘッド(開放型)",ds:"スプリンクラーヘッド(開放型)",gr:"other",w:.8,h:.8,p:()=>{const r=.25,d=r*SQ;return[P.circ(0,0,r),P.line(-d,d,d,-d)]}},
+ {t:"sph_yosado",g:"スプリンクラー",nm:"ヘッド(予作動式)",ds:"スプリンクラーヘッド(予作動式)",gr:"other",w:.8,h:.8,p:()=>{const r=.25,d=r*1.35*SQ;return[P.circ(0,0,r),P.line(-d,d,d,-d)]}},
+ {t:"ryusui",g:"スプリンクラー",nm:"流水検知装置",ds:"流水検知装置",gr:"other",w:1,h:1,p:()=>{const p=.39;return[P.circ(0,0,.5),P.path(`M 0 ${-p} L ${p*.866} ${p/2} L ${-p*.866} ${p/2} Z`,"none")]}},
+ {t:"seigyo",g:"スプリンクラー",nm:"制御弁",ds:"制御弁",gr:"other",w:1,h:.6,p:()=>[P.path("M -.5 -.3 L .5 .3 L .5 -.3 L -.5 .3 Z","#fff")]},
+ {t:"tk_down",g:"スプリンクラー",nm:"立管(下り)",ds:"立管(下り)",gr:"other",w:1,h:1,p:()=>{const r=.18,e=r*SQ;return[P.circ(0,0,r),P.line(-e,e,-.5,.5)]}},
+ {t:"tk_thru",g:"スプリンクラー",nm:"立管(貫通)",ds:"立管(貫通)",gr:"other",w:1,h:1,p:()=>[P.circ(0,0,.18),P.line(-.5,.5,.5,-.5)]},
+ {t:"tk_up",g:"スプリンクラー",nm:"立管(上り)",ds:"立管(上り)",gr:"other",w:1,h:1,p:()=>{const r=.18,e=r*SQ;return[P.circ(0,0,r),P.line(e,-e,.5,-.5)]}},
+ {t:"bunden",g:"盤・ボックス・その他",nm:"分電盤",ds:"分電盤",gr:"other",w:1.6,h:.8,p:()=>[P.rect(-.8,-.4,.8,.4),P.path("M -.8 .4 L .8 .4 L .8 -.4 Z","c")]},
+ {t:"tanshi",g:"盤・ボックス・その他",nm:"端子盤",ds:"端子盤",gr:"other",w:1.6,h:1,p:()=>[P.rect(-.8,-.5,.8,.5),P.line(-.48,0,.48,0)]},
+ {t:"cut",g:"盤・ボックス・その他",nm:"カットリレー",ds:"カットリレー",gr:"other",w:1,h:1,p:()=>[P.rect(-.5,-.5,.5,.5),P.text(0,0,"C",.66)]},
+ {t:"jbox",g:"盤・ボックス・その他",nm:"ジョイントボックス",ds:"ジョイントボックス",gr:"other",w:.5,h:.5,p:()=>[P.rect(-.25,-.25,.25,.25)]},
+ {t:"pbox",g:"盤・ボックス・その他",nm:"プルボックス",ds:"プルボックス",gr:"other",w:1,h:1,p:()=>[P.rect(-.5,-.5,.5,.5),P.line(-.5,-.5,.5,.5),P.line(-.5,.5,.5,-.5)]},
+ {t:"box",g:"盤・ボックス・その他",nm:"ボックス",ds:"ボックス",gr:"other",w:1,h:1,p:()=>[P.rect(-.5,-.5,.5,.5)]},
+ {t:"zone",g:"盤・ボックス・その他",nm:"区域番号(丸)",ds:"区域番号(丸)",gr:"other",w:1,h:1,p:o=>{const no=String(o&&o.zn!=null?o.zn:"");return[P.circ(0,0,.5)].concat(no?[P.text(0,0,no,.5*Math.min(.95,1.6/Math.max(1,no.length)))]:[])}},
+ {t:"tachiage",g:"盤・ボックス・その他",nm:"立上り",ds:"立上り(配線の立上り)",gr:"other",w:1.84,h:1.84,p:()=>{const ox=-.75,oy=.75,L=2.36*SQ,tx=ox+L,ty=oy-L,bx=tx-.77*SQ,by=ty+.77*SQ,e=.175*SQ;return[P.path(`M ${ox} ${oy} L ${tx} ${ty} L ${bx-e} ${by-e} L ${bx+e} ${by+e}`,"none"),P.circ(ox,oy,.17)]}}
+];
+const SYBY={};SY.forEach(d=>{SYBY[d.t]=d;NM[d.t]=d.ds});
+const SYMCAT=["自動火災報知設備","非常警報・音響","非常放送","誘導灯・照明","消火","スプリンクラー","盤・ボックス・その他"];
+const USYM0={"smvt577vt":{nm:"煙感知器(無線式)",w:2,h:1.333,parts:[{k:"rect",x1:-.5,y1:-.5,x2:.5,y2:.5,c:"#e0102a",w:1,f:"#fff"},{k:"line",x1:-.5,y1:-.28,x2:.5,y2:-.28,c:"#e0102a",w:1},{k:"text",x:0,y:.12,s:"S",fs:.66,c:"#e0102a"},{k:"poly",pts:[[.5,-.28],[.8333,-.2917],[.8333,-.5],[.6667,-.6667],[1,-.6667],[.8333,-.5]],c:"#e0102a",w:1}]},
+ "smvt52qus":{nm:"熱 差動式感知器(無線式)",w:2,h:1.333,parts:[{k:"path",d:"M -0.5 -0.34 L 0.5 -0.34 L 0.5 -0.162 A 0.5 0.5 0 0 1 -0.5 -0.162 Z",c:"#e0102a",w:1,f:"#fff"},{k:"line",x1:-.5,y1:-.162,x2:.5,y2:-.162,c:"#e0102a",w:1},{k:"poly",pts:[[.5,-.162],[.8333,-.1667],[.8333,-.4583],[.6667,-.6667]],c:"#e0102a",w:1},{k:"line",x1:.8333,y1:-.4583,x2:1,y2:-.6667,c:"#e0102a",w:1},{k:"line",x1:1,y1:-.6667,x2:.6667,y2:-.6667,c:"#e0102a",w:1}]},
+ "smvt55oyj":{nm:"熱 定温式感知器(無線式)",w:2,h:1.333,parts:[{k:"path",d:"M -0.5 -0.31 L 0.5 -0.31 A 0.5 0.5 0 0 1 -0.5 -0.31 Z",c:"#e0102a",w:1,f:"#fff"},{k:"line",x1:0,y1:-.31,x2:0,y2:.19,c:"#e0102a",w:1},{k:"poly",pts:[[.5,-.2083],[.8333,-.2083],[.8333,-.5],[.6667,-.6667],[1,-.6667],[.8333,-.5]],c:"#e0102a",w:1}]},
+ "smvt5nnt2":{nm:"通路誘導灯(LED右)",w:1.92,h:1.417,parts:[{k:"circle",x:0,y:0,r:.3668,c:"#e0102a",w:1,f:"#fff"},{k:"path",d:"M 0 0 L -0.2594 -0.2594 A 0.3668 0.3668 0 0 1 0.2594 -0.2594 Z",c:"#e0102a",w:1,f:"#e0102a"},{k:"path",d:"M 0 0 L 0.2594 0.2594 A 0.3668 0.3668 0 0 1 -0.2594 0.2594 Z",c:"#e0102a",w:1,f:"#e0102a"},{k:"line",x1:-.2594,y1:-.2594,x2:.2594,y2:.2594,c:"#e0102a",w:1},{k:"line",x1:-.2594,y1:.2594,x2:.2594,y2:-.2594,c:"#e0102a",w:1},{k:"poly",pts:[[.9602,.4773],[.625,.2083]],c:"#e0102a",w:1},{k:"poly",pts:[[.96,.4817],[.625,.7083]],c:"#e0102a",w:1},{k:"poly",pts:[[.9602,.4773],[-.8333,.4583]],c:"#e0102a",w:1}]},
+ "smvt5llm6":{nm:"通路誘導灯(LED左)",w:1.92,h:1.426,parts:[{k:"path",d:"M -0.96 0.4817 L 0.96 0.4817 M -0.96 0.4817 L -0.5348 0.2459",c:"#e0102a",w:1},{k:"path",d:"M -0.96 0.4774 L 0.96 0.4774 M -0.96 0.4774 L -0.5348 0.7131",c:"#e0102a",w:1},{k:"circle",x:0,y:0,r:.3668,c:"#e0102a",w:1,f:"#fff"},{k:"path",d:"M 0 0 L -0.2594 -0.2594 A 0.3668 0.3668 0 0 1 0.2594 -0.2594 Z",c:"#e0102a",w:1,f:"#e0102a"},{k:"path",d:"M 0 0 L 0.2594 0.2594 A 0.3668 0.3668 0 0 1 -0.2594 0.2594 Z",c:"#e0102a",w:1,f:"#e0102a"},{k:"line",x1:-.2594,y1:-.2594,x2:.2594,y2:.2594,c:"#e0102a",w:1},{k:"line",x1:-.2594,y1:.2594,x2:.2594,y2:-.2594,c:"#e0102a",w:1}]}};
+const escX=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const okCol=c=>typeof c==="string"&&/^(#[0-9a-fA-F]{3,8}|none)$/.test(c);
+function scalePath(d,s,cx,cy){const T=String(d).match(/[A-Za-z]|-?\d*\.?\d+(?:e-?\d+)?/g)||[];let out="",cmd="",i=0;const num=()=>+T[i++];
+ const pt=()=>{const x=num(),y=num();return`${cx+x*s} ${cy+y*s}`};
+ while(i<T.length){if(/[A-Za-z]/.test(T[i]))cmd=T[i++];else if(!cmd)break;const U=cmd.toUpperCase(),rel=cmd!==U;
+  if(U==="Z"){out+="Z ";continue}
+  if(U==="M"||U==="L"||U==="T"){const x=num(),y=num();out+=`${cmd} ${rel?x*s:cx+x*s} ${rel?y*s:cy+y*s} `;if(cmd==="M")cmd="L";else if(cmd==="m")cmd="l"}
+  else if(U==="H"){const x=num();out+=`${cmd} ${rel?x*s:cx+x*s} `}
+  else if(U==="V"){const y=num();out+=`${cmd} ${rel?y*s:cy+y*s} `}
+  else if(U==="C"){out+=`${cmd} `;for(let k=0;k<3;k++){const x=num(),y=num();out+=`${rel?x*s:cx+x*s} ${rel?y*s:cy+y*s} `}}
+  else if(U==="S"||U==="Q"){out+=`${cmd} `;for(let k=0;k<2;k++){const x=num(),y=num();out+=`${rel?x*s:cx+x*s} ${rel?y*s:cy+y*s} `}}
+  else if(U==="A"){const rx=num(),ry=num(),rot=num(),la=num(),sw=num(),x=num(),y=num();out+=`${cmd} ${rx*s} ${ry*s} ${rot} ${la} ${sw} ${rel?x*s:cx+x*s} ${rel?y*s:cy+y*s} `}
+  else break}
+ return out.trim()}
+function partsSvg(parts,cx,cy,s,lw,col){const X=v=>cx+v*s,Y=v=>cy+v*s,S_=v=>v*s,C0=col||SYM_RED,out=[];
+ for(const p of parts){if(!p||typeof p!=="object")continue;const c=col||(okCol(p.c)?p.c:SYM_RED),w=(isFinite(p.w)&&p.w!=null?+p.w:1)*lw;
+  let f=p.f==null?"none":p.f;f=(f==="c"||f===SYM_RED)?C0:(okCol(f)?f:"none");
+  const st=`stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+  if(p.k==="line")out.push(`<line x1="${X(p.x1)}" y1="${Y(p.y1)}" x2="${X(p.x2)}" y2="${Y(p.y2)}" ${st}/>`);
+  else if(p.k==="circle")out.push(`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="${S_(p.r)}" fill="${f}" ${st}/>`);
+  else if(p.k==="rect")out.push(`<rect x="${X(Math.min(p.x1,p.x2))}" y="${Y(Math.min(p.y1,p.y2))}" width="${S_(Math.abs(p.x2-p.x1))}" height="${S_(Math.abs(p.y2-p.y1))}" fill="${f}" ${st}/>`);
+  else if(p.k==="poly"&&Array.isArray(p.pts)&&p.pts.length>1)out.push(`<path d="M ${p.pts.map(q=>`${X(q[0])} ${Y(q[1])}`).join(" L ")}${p.close?" Z":""}" fill="${p.close?f:"none"}" ${st}/>`);
+  else if(p.k==="path")out.push(`<path d="${scalePath(p.d,s,cx,cy)}" fill="${f}" ${st}/>`);
+  else if(p.k==="text")out.push(`<text x="${X(p.x)}" y="${Y(p.y)}" text-anchor="middle" dominant-baseline="central" font-size="${S_(p.fs||.5)}" fill="${c}" font-family="'Yu Gothic UI','Meiryo UI',sans-serif">${escX(p.s||"")}</text>`)}
+ return out.join("")}
+function symDef(t){if(SYBY[t])return SYBY[t];if(typeof t==="string"&&t.startsWith("u:")){const u=(S.usym||{})[t.slice(2)];if(u)return{t,nm:u.nm,ds:u.nm,w:u.w||1,h:u.h||1,gr:"other",p:()=>u.parts||[]}}return null}
+function symBoxU(m){const d=symDef(m.type);if(!d)return[1,1];let w=d.w,h=d.h;if(m.type==="hinan"&&m.arw)h=1.43;if(m.type==="jushin"&&m.fuku)w*=2;return[w,h]}
+function symName(t){const d=symDef(t);return d?d.ds||d.nm:(NM[t]||t)}
+function symAnchor(m){if(m.type!=="tachiage")return[m.x,m.y];const s=SYM_S*FSK(m),a=(m.r||0)*Math.PI/180,dx=-s*.75,dy=s*.75;return[m.x+dx*Math.cos(a)-dy*Math.sin(a),m.y+dx*Math.sin(a)+dy*Math.cos(a)]}
+function symDefColor(t){if(t==="syouka")return SYM_RED;if(typeof t==="string"&&t.startsWith("u:")&&/消火器/.test(((S.usym||{})[t.slice(2)]||{}).nm||""))return SYM_RED;return SYM_BLACK}
+function symSvg(m,cx,cy,s,lw,col){const d=symDef(m.type);if(!d)return"";return partsSvg(d.p(m),cx,cy,s,lw,col||m.c||symDefColor(m.type))}
+function thumbSvg(t){const d=symDef(t);if(!d)return"";const w=Math.max(d.w,.4)+.3,h=Math.max(d.h,.4)+.3,k=22/Math.max(w,h);return`<svg width="${(w*k).toFixed(1)}" height="${(h*k).toFixed(1)}" viewBox="${-w/2} ${-h/2} ${w} ${h}" style="vertical-align:middle;margin-right:6px">${partsSvg(d.p(null),0,0,1,.06,symDefColor(t))}</svg>`}
+const grp=t=>{if(t==="kan"||t==="yud"||t==="syo"||t==="hat")return t;const d=SYBY[t];if(d)return d.gr||"other";if(typeof t==="string"&&t.startsWith("u:")){const u=(S.usym||{})[t.slice(2)];if(u&&/感知器/.test(u.nm))return"kan";if(u&&/誘導灯/.test(u.nm))return"yud";if(u&&/消火器/.test(u.nm))return"syo"}return"other"};
+function regUsym(){Object.entries(S.usym||{}).forEach(([k,u])=>{NM["u:"+k]=u.nm})}
+function symMenuItems(sm){regUsym();const L=[["記号エディタ(作成・編集)",()=>openSymEd(),"ed"]];SYMCAT.forEach(g=>{L.push([g,null,"hd"]);SY.filter(d=>d.g===g).forEach(d=>L.push([d.nm,sm("y:"+d.t),"y:"+d.t]))});
+ const U=Object.entries(S.usym||{});if(U.length){L.push(["読み込んだ記号(ユーザー記号)",null,"hd"]);U.forEach(([k,u])=>L.push([u.nm,sm("y:u:"+k),"y:u:"+k]))}
+ L.push(["簡易アイコン(従来)",null,"hd"]);["hyd","smk","esc","cns","out"].forEach(k=>L.push([NM[k],sm(k),k]));return L}
+/* ===== 配線 ===== */
+const WIREM=["w0","w2","w3","w4","w5","w6"],WR=200;
+function wirePts(w,mk){mk=mk||S.marks;const P_=w.pts.map(q=>q.slice());const a=w.a&&mk.find(m=>m.id===w.a),b=w.b&&mk.find(m=>m.id===w.b);if(a)P_[0]=symAnchor(a);if(b)P_[P_.length-1]=symAnchor(b);return P_}
+function wireLen(w,mk){const Pp=wirePts(w,mk);let L=0;for(let i=1;i<Pp.length;i++)L+=Math.hypot(Pp[i][0]-Pp[i-1][0],Pp[i][1]-Pp[i-1][1]);return L}
+function roundD(Pp,R){let d=`M ${Pp[0][0]} ${Pp[0][1]}`;for(let i=1;i<Pp.length-1;i++){const a=Pp[i-1],b=Pp[i],c=Pp[i+1],l1=Math.hypot(b[0]-a[0],b[1]-a[1]),l2=Math.hypot(c[0]-b[0],c[1]-b[1]),r=Math.min(R,l1/2,l2/2);
+  if(r<1||l1<1||l2<1){d+=` L ${b[0]} ${b[1]}`;continue}const p1=[b[0]+(a[0]-b[0])*r/l1,b[1]+(a[1]-b[1])*r/l1],p2=[b[0]+(c[0]-b[0])*r/l2,b[1]+(c[1]-b[1])*r/l2];d+=` L ${p1[0]} ${p1[1]} Q ${b[0]} ${b[1]} ${p2[0]} ${p2[1]}`}
+ const e=Pp[Pp.length-1];return d+` L ${e[0]} ${e[1]}`}
+function wireTicks(Pp,core,k){if(!core||Pp.length<2)return"";let bi=0,bl=-1;for(let i=1;i<Pp.length;i++){const l=Math.hypot(Pp[i][0]-Pp[i-1][0],Pp[i][1]-Pp[i-1][1]);if(l>bl){bl=l;bi=i}}
+ const a=Pp[bi-1],b=Pp[bi],ux=(b[0]-a[0])/bl,uy=(b[1]-a[1])/bl,mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,gap=70*k,half=112*k;let sx,sy;
+ if(Math.abs(ux)<.01||Math.abs(uy)<.01){sx=SQ*half;sy=-SQ*half}else{const nx=-uy,ny=ux,vx=ux-nx,vy=uy-ny,vl=Math.hypot(vx,vy);sx=vx/vl*half;sy=vy/vl*half}
+ let d="";const o0=-(core-1)/2;for(let i=0;i<core;i++){const t=(o0+i)*gap,cx=mx+ux*t,cy=my+uy*t;d+=`M ${cx-sx} ${cy-sy} L ${cx+sx} ${cy+sy} `}return d}
+
+function cleanUsym(o){const r={};if(!o||typeof o!=="object")return r;Object.entries(o).forEach(([k,u])=>{if(!/^[\w-]{1,40}$/.test(k)||!u||!Array.isArray(u.parts))return;
+ const parts=u.parts.filter(q=>q&&typeof q==="object"&&["line","rect","circle","poly","path","text"].includes(q.k)).slice(0,200);if(!parts.length)return;
+ r[k]={nm:String(u.nm||k).slice(0,60),w:isFinite(u.w)&&u.w>0?+u.w:1,h:isFinite(u.h)&&u.h>0?+u.h:1,parts}});return r}
+const E=()=>({rooms:[],cols:[],beams:[],marks:[],ops:[],stairs:[],notes:[],walls:[],wires:[]});
+let S={fl:FN.map(()=>E()),cur:0,sel:null,mode:"sel",id:1,zoom:1,px:0,py:0,snap:100,cs:true,zv:false,fs:1,name:"",ghost:true,ws:null,multi:[],rooms:[],cols:[],beams:[],marks:[],ops:[],stairs:[],notes:[],walls:[],wires:[],usym:Object.assign({},USYM0),wf:null};
+function load(){const f=S.fl[S.cur];f.ops=f.ops||[];f.stairs=f.stairs||[];f.notes=f.notes||[];f.walls=f.walls||[];f.wires=f.wires||[];S.rooms=f.rooms;S.cols=f.cols;S.beams=f.beams;S.marks=f.marks;S.ops=f.ops;S.stairs=f.stairs;S.notes=f.notes;S.walls=f.walls;S.wires=f.wires}
+function sync(){S.wires=S.wires.filter(w=>(!w.a||S.marks.some(m=>m.id===w.a))&&(!w.b||S.marks.some(m=>m.id===w.b)));S.fl[S.cur]={kt:(S.fl[S.cur]||{}).kt,rooms:S.rooms,cols:S.cols,beams:S.beams,marks:S.marks,ops:S.ops,stairs:S.stairs,notes:S.notes,walls:S.walls,wires:S.wires}}
+try{let d=localStorage.getItem("surveyV3");
+ if(d){const j=JSON.parse(d);S.fl=j.fl;while(S.fl.length<FN.length)S.fl.push(E());S.cur=Math.min(j.cur||0,FN.length-1);S.id=j.id||1;S.zoom=j.zoom||1;S.px=j.px||0;S.py=j.py||0;S.snap=[10,50,100].includes(j.snap)?j.snap:100;S.cs=j.cs!==false;S.zv=!!j.zv;if(j.usym&&typeof j.usym==="object")S.usym=Object.assign({},USYM0,cleanUsym(j.usym));S.fs=(isFinite(j.fs)&&j.fs>0)?Math.min(5,Math.max(.3,+j.fs)):1;S.name=j.name||""}
+ else{d=localStorage.getItem("surveyV2");if(d){const j=JSON.parse(d);S.id=j.id;S.fl[0]={rooms:j.rooms,cols:j.cols,beams:j.beams,marks:j.marks}}}}catch(e){}
+load();
+const cv=document.getElementById("cv"),NS="http://www.w3.org/2000/svg",$=i=>document.getElementById(i);
+const sn=v=>{const u=S.snap||100;return Math.round(v/u)*u},hy=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+const hc=r=>!!r&&r.ceil>0;
+function rotRoom(o,deg,inc){const xs=o.pts.map(p=>p[0]),ys=o.pts.map(p=>p[1]),cx=Math.round((Math.min(...xs)+Math.max(...xs))/2),cy=Math.round((Math.min(...ys)+Math.max(...ys))/2);
+ const q=deg/90,exact=Math.abs(q-Math.round(q))<1e-9,k=exact?((Math.round(q)%4)+4)%4:-1,c=exact?[1,0,-1,0][k]:Math.cos(deg*Math.PI/180),sn_=exact?[0,1,0,-1][k]:Math.sin(deg*Math.PI/180);
+ const rp=(x,y)=>[Math.round(cx+(x-cx)*c-(y-cy)*sn_),Math.round(cy+(x-cx)*sn_+(y-cy)*c)];
+ const near=(x,y,th)=>pip([x,y],o.pts)||(th&&!!nearEdge([x,y],[o],th));
+ const mv=(a,th)=>{if(!near(a.x,a.y,th))return false;const n=rp(a.x,a.y);a.x=n[0];a.y=n[1];return true};
+ if(inc){S.wires.forEach(w=>{const Pp=wirePts(w);if(Pp.every(q=>near(q[0],q[1],300)))w.pts=Pp.map(q=>rp(q[0],q[1]))});S.cols.forEach(a=>{if(mv(a,200)&&exact&&k%2){const t=a.w;a.w=a.h;a.h=t}});S.marks.forEach(a=>{if(mv(a,0)&&symDef(a.type)){a.r=(((a.r||0)+deg)%360+360)%360;if(!a.r)delete a.r}});S.notes.forEach(a=>mv(a,0));
+  S.stairs.forEach(a=>{if(mv(a,0)&&exact)a.rot=((a.rot||0)+k)%4});
+  S.ops.forEach(a=>{if(mv(a,300)){const T=Math.PI*2;let v=(((a.ang||0)+deg*Math.PI/180)%T+T)%T;if(v<1e-9||T-v<1e-9)v=0;a.ang=v}});
+  S.beams.forEach(a=>{if(near(a.x1,a.y1,200)&&near(a.x2,a.y2,200)){const m=rp(a.x1,a.y1),n=rp(a.x2,a.y2);a.x1=m[0];a.y1=m[1];a.x2=n[0];a.y2=n[1]}})}
+ o.pts=o.pts.map(p=>rp(p[0],p[1]));
+ if(o.lx||o.ly){const lx=o.lx||0,ly=o.ly||0;o.lx=Math.round(lx*c-ly*sn_);o.ly=Math.round(lx*sn_+ly*c)}}
+const rn=r=>String(r&&r.name!=null?r.name:"").replace(/\s*\n\s*/g," ").trim();
+function labelBase(r){const n=r.pts.length,c=[r.pts.reduce((a,p)=>a+p[0],0)/n,r.pts.reduce((a,p)=>a+p[1],0)/n];if(pip(c,r.pts))return c;
+ const xs=r.pts.map(p=>p[0]),ys=r.pts.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);let best=null,bd=1e18;
+ for(let i=0;i<=40;i++)for(let j=0;j<=40;j++){const q=[x0+(x1-x0)*i/40,y0+(y1-y0)*j/40];if(pip(q,r.pts)){const d=Math.hypot(q[0]-c[0],q[1]-c[1]);if(d<bd){bd=d;best=q}}}return best||c}
+const area=r=>Math.abs(r.pts.reduce((s,p,i)=>{const q=r.pts[(i+1)%r.pts.length];return s+p[0]*q[1]-q[0]*p[1]},0))/2e6;
+function pip(p,poly){let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];
+ if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
+let UH=[],RH=[],HL=null,NOH=0;
+function updUR(){const u=$("ud"),r=$("rd");if(u)u.disabled=!UH.length;if(r)r.disabled=!RH.length}
+function restore(s,cur){S.fl=JSON.parse(s);S.cur=cur;load();S.sel=null;S.multi=[];S.ws=null;NOH=1;try{bar();draw()}finally{NOH=0}HL=JSON.stringify(S.fl);updUR()}
+function doUndo(){if(!UH.length)return;sync();const e=UH.pop();RH.push({s:JSON.stringify(S.fl),cur:e.cur});restore(e.s,e.cur)}
+function doRedo(){if(!RH.length)return;sync();const e=RH.pop();UH.push({s:JSON.stringify(S.fl),cur:e.cur});restore(e.s,e.cur)}
+function save(){try{sync();if(!NOH){const c=JSON.stringify(S.fl);if(HL!==null&&c!==HL){UH.push({s:HL,cur:S.cur});if(UH.length>40)UH.shift();RH.length=0}HL=c;updUR()}localStorage.setItem("surveyV3",JSON.stringify({fl:S.fl,cur:S.cur,id:S.id,zoom:S.zoom,px:S.px,py:S.py,snap:S.snap,cs:S.cs,zv:S.zv,fs:S.fs,usym:S.usym,name:S.name}))}catch(e){}}
+function cornerFind(cands,skipId){const c=cv.getScreenCTM(),th=S.cs?18/((c&&c.a)||.05):0;if(!th)return null;let best=null,bd=th;
+ S.rooms.forEach(r=>{if(r.id===skipId)return;r.pts.forEach(q=>cands.forEach((p,i)=>{const d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(d<bd){bd=d;best={i,q}}}))});return best}
+function pt(e){const p=cv.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(cv.getScreenCTM().inverse())}
+const WW=60000,WH=40000,NEWM=["nroom","nL","ncol","nbeam","nstair","nstairL","nstairU","nstairS"];
+function clampView(){const w=16000/S.zoom,h=10000/S.zoom;S.px=Math.round(Math.min(Math.max(S.px||0,-2000),Math.max(-2000,WW+2000-w)));S.py=Math.round(Math.min(Math.max(S.py||0,-2000),Math.max(-2000,WH+2000-h)))}
+const FSK=o=>(S.fs||1)*((o&&o.fs)||1);
+function setFs(v){S.fs=Math.min(5,Math.max(.3,Math.round(v*100)/100));save();draw()}
+function stepFs(o,k,dlt){const v=Math.round(Math.min(500,Math.max(30,(o[k]||1)*100+dlt)));if(v===100)delete o[k];else o[k]=v/100}
+function fsRow(label,key,o){return `<div class="row" style="width:100%;margin-top:4px">${label}の文字 <button id="f_${key}m">－</button>${num("f_"+key,Math.round((o[key]||1)*100),"%")}<button id="f_${key}p">＋</button><button id="f_${key}r">標準</button></div>`}
+function fsBind(o,key){const inp=$("f_"+key);if(!inp)return;const set=v=>{v=Math.round(Math.min(500,Math.max(30,v)));if(v===100)delete o[key];else o[key]=v/100;draw()};
+ inp.onchange=()=>set(+inp.value||100);$("f_"+key+"m").onclick=()=>set((o[key]||1)*100-10);$("f_"+key+"p").onclick=()=>set((o[key]||1)*100+10);$("f_"+key+"r").onclick=()=>set(100)}
+function fsMulti(){if(S.mode!=="multi"||!S.multi.length)return;const L=LST(),it=S.multi.map(m=>({t:m.t,o:L[m.t]&&L[m.t].find(x=>x.id===m.id)})).filter(x=>x.o&&["room","note","mark"].includes(x.t));if(!it.length)return;
+ const d=document.createElement("div");d.className="row";d.style.cssText="width:100%;margin-top:6px";d.appendChild(document.createTextNode(`選択中の文字サイズ(${it.length}件): `));
+ const stp=(lab,f)=>{const b=document.createElement("button");b.textContent=lab;b.onclick=()=>{it.forEach(x=>(x.t==="room"?["fs","ds"]:["fs"]).forEach(k=>f(x.o,k)));draw()};d.appendChild(b)};
+ stp("－10%",(o,k)=>stepFs(o,k,-10));stp("＋10%",(o,k)=>stepFs(o,k,10));stp("標準",(o,k)=>{delete o[k]});$("edit").appendChild(d)}
+const ZP=["#7f56d9","#0e9384","#e8590c","#1570ef","#dd2590","#66a80f","#b54708","#0891b2","#c01048","#475467"],zc=n=>ZP[((n||1)-1)%ZP.length];
+function zoneItems(){sync();const L=[];S.fl.forEach((f,i)=>{f.rooms.forEach(o=>{if(o.zone)L.push({fl:i,t:"room",o})});(f.stairs||[]).forEach(o=>{if(o.zone)L.push({fl:i,t:"stair",o})})});return L}
+function zoneData(){const items=zoneItems(),Z={};items.forEach(x=>{const n=x.o.zone;Z[n]=Z[n]||{no:n,fl:new Set(),rooms:[],area:0,kan:0,stairs:0,bb:{},stl:0}});
+ items.forEach(x=>{const z=Z[x.o.zone],f=S.fl[x.fl];z.fl.add(x.fl);
+  if(x.t==="room"){z.rooms.push(rn(x.o)||"(名称なし)");z.area+=area(x.o);const b=z.bb[x.fl]=z.bb[x.fl]||[1e18,1e18,-1e18,-1e18];x.o.pts.forEach(q=>{b[0]=Math.min(b[0],q[0]);b[1]=Math.min(b[1],q[1]);b[2]=Math.max(b[2],q[0]);b[3]=Math.max(b[3],q[1])});z.kan+=f.marks.filter(m=>grp(m.type)==="kan"&&pip([m.x,m.y],x.o.pts)).length}
+  else{z.stairs++;z.rooms.push("階段");z.area+=stairArea(x.o);const bx=stairBox(x.o);z.stl=Math.max(z.stl,bx[0],bx[1]);z.kan+=f.marks.filter(m=>grp(m.type)==="kan"&&stz(f,m)===x.o).length}});
+ return Object.values(Z).sort((a,b)=>a.no-b.no).map(z=>{const fls=[...z.fl].sort((a,b)=>a-b);let side=z.stl;Object.values(z.bb).forEach(b=>{side=Math.max(side,b[2]-b[0],b[3]-b[1])});side/=1000;
+  const rs=[];if(fls.length>1)rs.push(fls.length===2&&z.area<=500?"2階にわたる(500㎡以下なら例外あり)":"複数の階にわたる");
+  if(z.area>1000)rs.push("1,000㎡超");else if(z.area>600)rs.push("600㎡超(見通せる場合は1,000㎡まで)");
+  if(side>100)rs.push("一辺100m超");else if(side>50)rs.push("一辺50m超(光電式分離型は100mまで)");
+  if(z.stairs&&z.rooms.length>z.stairs)rs.push("階段・たて穴は居室・廊下と別の区域に");
+  return{no:z.no,floors:fls.map(i=>FN[i]).join("・"),fls,rooms:z.rooms.join("・"),area:z.area,side,kan:z.kan,reasons:rs,ok:!rs.length}})}
+function zoneLine(i){const L=zoneData().filter(z=>z.fls.includes(i));return L.length?"警戒区域(目安): "+L.map(z=>`${z.no}=${z.area.toFixed(0)}㎡${z.ok?"":"(要確認)"}`).join("  "):""}
+function zoneTbl(){const el_=$("zt");if(!el_)return;const L=zoneData();if(!L.length){el_.innerHTML="";return}
+ el_.innerHTML=`<b>警戒区域一覧(目安)</b><table style="margin-top:4px"><thead><tr><th>区域</th><th>階</th><th>部屋</th><th>面積</th><th>最長辺</th><th>感知器</th><th>判定</th></tr></thead><tbody>`+
+  L.map(z=>`<tr><td><span style="display:inline-block;min-width:1.6em;text-align:center;border-radius:1em;color:#fff;background:${zc(z.no)};padding:0 .4em">${z.no}</span></td><td>${z.floors}</td><td>${z.rooms}</td><td>${z.area.toFixed(1)}㎡</td><td>${z.side.toFixed(1)}m</td><td>${z.kan}</td><td style="color:${z.ok?"inherit":"#b42318"}">${z.ok?"OK":"要確認: "+z.reasons.join(" / ")}</td></tr>`).join("")+
+  `</tbody></table><div class="mu">面積は部屋(階段は幅×長さ)の合計、最長辺は外形の縦横の大きい方です。壁の中心線で算定するなど、運用は消防本部により異なります。目安としてご利用ください。</div>`}
+function zoneRow(){return `<div class="row" style="width:100%;margin-top:4px">警戒区域 ${num("zn","","")}<span id="zc"></span><span class="mu">(空欄=なし)</span></div>`}
+function zoneBind(o){const zi=$("zn");if(!zi)return;zi.value=o.zone||"";const used=[...new Set(zoneItems().map(x=>x.o.zone))].sort((a,b)=>a-b),mx=used.length?Math.max(...used):0;
+ const set=v=>{o.zone=v>0?Math.round(v):null;if(o.zone)S.zv=true;bar();draw()};zi.onchange=()=>set(+zi.value);const zc_=$("zc");
+ used.forEach(v=>{const b=document.createElement("button");b.textContent=String(v);if(v===o.zone)b.className="on";b.onclick=()=>set(v);zc_.appendChild(b)});
+ {const b=document.createElement("button");b.textContent="＋新しい区域("+(mx+1)+")";b.onclick=()=>set(mx+1);zc_.appendChild(b)}
+ if(o.zone){const b=document.createElement("button");b.textContent="なし";b.onclick=()=>set(0);zc_.appendChild(b)}}
+const segX=(a,b,c,d)=>{const o=(p,q,r)=>Math.sign((q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]));return o(a,b,c)*o(a,b,d)<0&&o(c,d,a)*o(c,d,b)<0};
+function splitFind(r,p,th){let best=null,bd=th*1.2;r.pts.forEach((q,i)=>{const d=Math.hypot(p.x-q[0],p.y-q[1]);if(d<bd){bd=d;best={v:i,pt:q.slice()}}});if(best)return best;bd=th;
+ r.pts.forEach((a,i)=>{const b=r.pts[(i+1)%r.pts.length],dx=b[0]-a[0],dy=b[1]-a[1],l2=dx*dx+dy*dy||1,u=Math.max(0,Math.min(1,((p.x-a[0])*dx+(p.y-a[1])*dy)/l2));
+  let x=a[0]+u*dx,y=a[1]+u*dy;const d=Math.hypot(p.x-x,p.y-y);if(d<bd){if(dy===0)x=sn(x);else if(dx===0)y=sn(y);x=Math.round(Math.min(Math.max(x,Math.min(a[0],b[0])),Math.max(a[0],b[0])));y=Math.round(Math.min(Math.max(y,Math.min(a[1],b[1])),Math.max(a[1],b[1])));
+   const ex=r.pts.findIndex(q=>q[0]===x&&q[1]===y);bd=d;best=ex>=0?{v:ex,pt:[x,y]}:{e:i,pt:[x,y],u:Math.hypot(x-a[0],y-a[1])/Math.sqrt(l2)}}});return best}
+function splitTap(p){const c=cv.getScreenCTM(),th=24/((c&&c.a)||.05);
+ if(!S.sp){let best=null,bd=1e18;S.rooms.forEach(r=>{const f=splitFind(r,p,th);if(f){const d=Math.hypot(p.x-f.pt[0],p.y-f.pt[1]);if(d<bd){bd=d;best={id:r.id,...f}}}});
+  if(!best){st("部屋の頂点か壁の近くをタップしてください");return}S.sp=best;st("1点目を決めました。同じ部屋の頂点か壁の上で、2点目をタップしてください");draw();return}
+ const r=S.rooms.find(x=>x.id===S.sp.id);if(!r){S.sp=null;draw();return}const B=splitFind(r,p,th);
+ if(!B){st("同じ部屋の頂点か壁の上をタップしてください");return}
+ const A=S.sp;if(A.pt[0]===B.pt[0]&&A.pt[1]===B.pt[1]){S.sp=null;st("1点目を取り消しました");draw();return}
+ const N0=r.pts.length,res=[];const ma=[A,B].map((m,k)=>({k,m}));let ia=-1,ib=-1;
+ for(let i=0;i<N0;i++){res.push(r.pts[i].slice());ma.forEach(({k,m})=>{if(m.v===i){if(k)ib=res.length-1;else ia=res.length-1}});
+  ma.filter(({m})=>m.e===i).sort((x,y)=>x.m.u-y.m.u).forEach(({k,m})=>{res.push(m.pt.slice());if(k)ib=res.length-1;else ia=res.length-1})}
+ const N=res.length,lo=Math.min(ia,ib),hi=Math.max(ia,ib);
+ if(ia<0||ib<0||ia===ib||hi-lo===1||(lo===0&&hi===N-1)){st("分割できません(隣り合う点・同じ辺の上の2点は指定できません)");S.sp=null;draw();return}
+ const a=res[ia],b=res[ib],mid=[(a[0]+b[0])/2,(a[1]+b[1])/2];let ok=pip(mid,res);
+ for(let i=0;i<N&&ok;i++){const u=res[i],v=res[(i+1)%N];if(segX(a,b,u,v))ok=false;const dx=v[0]-u[0],dy=v[1]-u[1],l2=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((mid[0]-u[0])*dx+(mid[1]-u[1])*dy)/l2));if(Math.hypot(mid[0]-u[0]-t*dx,mid[1]-u[1]-t*dy)<2)ok=false}
+ if(!ok){st("分割できません(分割線が部屋の中を通っていません)");S.sp=null;draw();return}
+ const P1=res.slice(lo,hi+1),P2=res.slice(hi).concat(res.slice(0,lo+1));
+ const n=JSON.parse(JSON.stringify(r));n.id=S.id++;n.pts=P2;n.name=(rn(r)||"部屋")+"(分割)";delete n.lx;delete n.ly;delete r.lx;delete r.ly;r.pts=P1;S.rooms.push(n);S.sel={t:"room",id:r.id};S.sp=null;
+ draw();st(`部屋を分割しました: ${area(r).toFixed(2)}㎡ + ${area(n).toFixed(2)}㎡。続けて分割できます(終了は編集→選択・移動)`)}
+cv.addEventListener("pointermove",e=>{if(S.mode==="split"&&S.sp){const l=$("spl"),q=pt(e);if(l){l.setAttribute("x2",q.x);l.setAttribute("y2",q.y)}}});
+const STN={s:"直線",L:"L字",U:"U字",S:"らせん"};
+const stairBox=a=>{const h=a.shape;if(h==="L")return[a.w+(a.len2||2000),a.len];if(h==="U")return[a.w*2,a.len];if(h==="S")return[a.w,a.w];return[a.w,a.len]};
+const stz=(f,m)=>(f.rooms||[]).some(r=>r.zone&&pip([m.x,m.y],r.pts))?null:(f.stairs||[]).find(a=>{if(!a.zone)return false;const h=Math.max(...stairBox(a))/2;
+ return(Math.abs(m.x-a.x)<=h&&Math.abs(m.y-a.y)<=h)||(f.rooms||[]).some(r=>!r.zone&&pip([m.x,m.y],r.pts)&&pip([a.x,a.y],r.pts))});
+const stairArea=a=>{const h=a.shape;if(h==="L")return(a.w*a.len+(a.len2||2000)*a.w)/1e6;if(h==="U")return a.w*2*a.len/1e6;if(h==="S")return Math.PI*(a.w/2)**2/1e6;return a.w*a.len/1e6};
+function zig(c,u,n,h,d){const g=Math.min(h*.25,150);return[[c[0]-u[0]*h-n[0]*d,c[1]-u[1]*h-n[1]*d],[c[0]-u[0]*g-n[0]*d,c[1]-u[1]*g-n[1]*d],[c[0]+u[0]*g+n[0]*d,c[1]+u[1]*g+n[1]*d],[c[0]+u[0]*h+n[0]*d,c[1]+u[1]*h+n[1]*d]]}
+function drawStair(a,g,s){const sh=a.shape||"s",d=170,cut=!a.nocut,fl=[],ol=[],ST=s?"var(--ac)":"var(--tx)",SW=s?50:30,poly=pts=>pts.map(q=>q.map(v=>Math.round(v)).join(",")).join(" ");
+ const F=pts=>fl.push(el("polygon",{points:poly(pts),fill:"var(--sf)","fill-opacity":.7,stroke:"none"},g));
+ const O=pts=>ol.push(el("polygon",{points:poly(pts),fill:"none",stroke:ST,"stroke-width":SW,"stroke-linejoin":"round"},g));
+ const T=(x1,y1,x2,y2)=>el("line",{x1,y1,x2,y2,stroke:"var(--tx)","stroke-width":15},g);
+ const ARW=(pts,tip,dv)=>{const base=[tip[0]-dv[0]*270,tip[1]-dv[1]*270],pv=[-dv[1],dv[0]];el("polyline",{points:poly(pts.concat([base])),fill:"none",stroke:"var(--ac)","stroke-width":30,"stroke-linejoin":"round"},g);
+  el("polygon",{points:poly([tip,[base[0]+pv[0]*150,base[1]+pv[1]*150],[base[0]-pv[0]*150,base[1]-pv[1]*150]]),fill:"var(--ac)"},g)};
+ if(sh==="s"){const hw=a.w/2,hl=a.len/2;
+  if(cut){const cy=-hl+200,Z=zig([0,cy],[1,0],[0,-1],hw,d),run=a.len-200-d,P=[[-hw,hl],[hw,hl],Z[3],Z[2],Z[1],Z[0]];F(P);O(P);for(let i=1;i<a.n;i++){const y=hl-run*i/a.n;T(-hw,y,hw,y)}ARW([[0,hl-150]],[0,Z[0][1]+80],[0,-1])}
+  else{const P=[[-hw,hl],[hw,hl],[hw,-hl],[-hw,-hl]];F(P);O(P);for(let i=1;i<a.n;i++){const y=hl-a.len*i/a.n;T(-hw,y,hw,y)}ARW([[0,hl-150]],[0,-hl+120],[0,-1])}}
+ else if(sh==="L"){const w=a.w,l2=a.len2||2000,hw2=(w+l2)/2,hl=a.len/2,L1=a.len-w;let P,L2,tipX;
+  if(cut){const c=[-hw2+200,-hl+w/2],Z=zig(c,[0,1],[-1,0],w/2,d);P=[[hw2-w,hl],[hw2,hl],[hw2,-hl],Z[0],Z[1],Z[2],Z[3],[hw2-w,-hl+w]];L2=l2-200-d;tipX=Z[0][0]+80}
+  else{P=[[hw2-w,hl],[hw2,hl],[hw2,-hl],[-hw2,-hl],[-hw2,-hl+w],[hw2-w,-hl+w]];L2=l2;tipX=-hw2+120}
+  F(P);O(P);T(hw2-w,-hl+w,hw2,-hl+w);T(hw2-w,-hl,hw2-w,-hl+w);
+  const n1=Math.max(1,Math.min(a.n-1,Math.round(a.n*L1/(L1+L2)))),n2=Math.max(1,a.n-n1);
+  for(let i=1;i<n1;i++){const y=hl-L1*i/n1;T(hw2-w,y,hw2,y)}for(let i=1;i<n2;i++){const x=hw2-w-L2*i/n2;T(x,-hl,x,-hl+w)}
+  ARW([[hw2-w/2,hl-150],[hw2-w/2,-hl+w/2]],[tipX,-hl+w/2],[-1,0])}
+ else if(sh==="U"){const w=a.w,hl=a.len/2,L1=a.len-w;let P,L2,tipY;
+  if(cut){const c=[-w/2,hl-200],Z=zig(c,[1,0],[0,1],w/2,d);P=[[0,hl],[w,hl],[w,-hl],[-w,-hl],Z[0],Z[1],Z[2],Z[3]];L2=a.len-w-200-d;tipY=Z[0][1]-80}
+  else{P=[[0,hl],[w,hl],[w,-hl],[-w,-hl],[-w,hl]];L2=a.len-w;tipY=hl-120}
+  F(P);O(P);T(-w,-hl+w,w,-hl+w);T(0,-hl+w,0,hl);
+  const n1=Math.max(1,Math.floor(a.n/2)),n2=Math.max(1,a.n-n1);
+  for(let i=1;i<n1;i++){const y=hl-L1*i/n1;T(0,y,w,y)}for(let i=1;i<n2;i++){const y=-hl+w+L2*i/n2;T(-w,y,0,y)}
+  ARW([[w/2,hl-150],[w/2,-hl+w/2],[-w/2,-hl+w/2]],[-w/2,tipY],[0,1])}
+ else if(sh==="S"){const R=a.w/2,r0=Math.min(220,R*.25),t0=Math.PI/2,sw=Math.PI*2*340/360,dl=sw/a.n,te=t0+sw,rm=R*.65;
+  fl.push(el("circle",{cx:0,cy:0,r:R,fill:"var(--sf)","fill-opacity":.7,stroke:"none"},g));ol.push(el("circle",{cx:0,cy:0,r:R,fill:"none",stroke:ST,"stroke-width":SW},g));
+  el("circle",{cx:0,cy:0,r:r0,fill:"var(--bg)",stroke:"var(--tx)","stroke-width":20},g);
+  for(let i=0;i<a.n;i++){const t=t0+dl*i;T(r0*Math.cos(t),r0*Math.sin(t),R*Math.cos(t),R*Math.sin(t))}
+  if(cut){const mid=(R+r0)/2,Z=zig([mid*Math.cos(te),mid*Math.sin(te)],[Math.cos(te),Math.sin(te)],[-Math.sin(te),Math.cos(te)],(R-r0)/2,d);ol.push(el("polyline",{points:poly(Z),fill:"none",stroke:ST,"stroke-width":25},g))}
+  else ol.push(el("line",{x1:r0*Math.cos(te),y1:r0*Math.sin(te),x2:R*Math.cos(te),y2:R*Math.sin(te),stroke:ST,"stroke-width":25},g));
+  const tt=te-((cut?d:0)+110)/rm,tb=tt-270/rm,body=[];for(let t=t0+dl*.4;t<tb;t+=.1)body.push([rm*Math.cos(t),rm*Math.sin(t)]);
+  ARW(body,[rm*Math.cos(tt),rm*Math.sin(tt)],[-Math.sin(tt),Math.cos(tt)])}
+ if(S.zv&&a.zone){fl.forEach(e=>{e.setAttribute("fill",zc(a.zone));e.setAttribute("fill-opacity",.45)});ol.forEach(e=>e.setAttribute("stroke",zc(a.zone)))}}
+function modeLabel(m){if(m.startsWith("y:"))return symName(m.slice(2))+"を配置(タップ。終了は編集→選択・移動)";if(WIREM.includes(m))return (m==="w0"?"芯数なし":m.slice(1)+"C")+"の配線(記号をタップ→折れ点は空白をタップ→別の記号をタップ。終了は編集→選択・移動)";return m}
+function wireStartPt(){if(!S.wf)return null;if(S.wf.a){const m=S.marks.find(x=>x.id===S.wf.a);return m?symAnchor(m):null}return S.wf.start}
+function wireMake(end,bId){const core=+S.mode.slice(1),a0=wireStartPt();if(!a0){S.wf=null;draw();return}let via=(S.wf.via||[]).map(q=>q.slice());
+ if(bId&&!via.length){const dx=end[0]-a0[0],dy=end[1]-a0[1];if(Math.abs(dx)>150&&Math.abs(dy)>150)via=[Math.abs(dx)>=Math.abs(dy)?[end[0],a0[1]]:[a0[0],end[1]]]}
+ const w={id:S.id++,a:S.wf.a||null,b:bId||null,core,pts:[a0.slice()].concat(via,[end.slice()])};S.wires.push(w);S.wf=null;S.sel={t:"wire",id:w.id};draw();
+ st(`配線を引きました(${core?core+"C":"芯数なし"}・${(wireLen(w)/1000).toFixed(1)}m)。続けて引けます(終了は編集→選択・移動)`)}
+function wireMark(e,m){e.stopPropagation();if(!S.wf){S.wf={a:m.id,via:[],start:null};st("配線の始点を決めました。折れ点は空白をタップ、終点は別の記号をタップしてください(同じ記号をもう一度タップで取り消し)");draw();return}
+ if(S.wf.a===m.id&&!S.wf.via.length){S.wf=null;st("配線を取り消しました");draw();return}wireMake(symAnchor(m),m.id)}
+function wireBlank(p){const q=[sn(p.x),sn(p.y)];if(!S.wf){S.wf={a:null,via:[],start:q};st("配線の始点(空白)を決めました。続けて空白をタップして折れ点を足し、終点は記号をタップするか、メニューの「配線を確定」を選びます")}else S.wf.via.push(q);draw()}
+function wireEnd(){if(!S.wf){st("引いている配線がありません");return}if(!S.wf.via.length){st("終点にする位置を、空白をタップして指定してください");return}const via=S.wf.via,end=via[via.length-1];S.wf.via=via.slice(0,-1);wireMake(end,null)}
+function wireCancel(){S.wf=null;draw();st("配線の始点をリセットしました")}
+cv.addEventListener("pointermove",e=>{if(WIREM.includes(S.mode)&&S.wf){const l=$("wpv"),q=pt(e);if(l){l.setAttribute("x2",q.x);l.setAttribute("y2",q.y)}}});
+function legendData(o){const src=o.all?S.fl.map((f,i)=>i===S.cur?{marks:S.marks,wires:S.wires}:f):[{marks:S.marks,wires:S.wires}],cm={},cw={};
+ src.forEach(f=>{(f.marks||[]).forEach(m=>{cm[m.type]=(cm[m.type]||0)+1});(f.wires||[]).forEach(w=>{const k=w.core||0;cw[k]=cw[k]||{core:k,n:0,L:0};cw[k].n++;cw[k].L+=wireLen(w,f.marks)})});
+ const order=SY.map(d=>d.t).concat(Object.keys(S.usym||{}).map(k=>"u:"+k),["kan","yud","syo","hat","hyd","spk","rcv","bel","spe","smk","esc","cns","out"]);
+ return{rows:order.filter(t=>cm[t]).map(t=>({t,n:cm[t]})),wires:[2,3,4,5,6,0].filter(c=>cw[c]).map(c=>cw[c])}}
+function legendLayout(o){const k=FSK(o),D=legendData(o),items=[],cnt=o.cnt!==false;
+ D.rows.forEach(r=>items.push({kind:"sym",t:r.t,txt:(NM[r.t]||symName(r.t))+(cnt?`  ×${r.n}`:"")}));
+ if(o.wr!==false)D.wires.forEach(w=>items.push({kind:"wire",core:w.core,txt:(w.core?w.core+"C 配線":"配線(芯数なし)")+(cnt?`  ${(w.L/1000).toFixed(1)}m(${w.n}本)`:"")}));
+ if(!items.length)items.push({kind:"none",txt:"(記号・配線がありません)"});
+ const rh=640*k,pad=220*k,icw=1000*k,cwid=t=>[...t].reduce((a,ch)=>a+(ch.charCodeAt(0)>255?300*k:165*k),0),title=o.text||"凡例",tw=Math.max(cwid(title)*1.15,...items.map(i=>cwid(i.txt)));
+ return{k,items,rh,pad,icw,title,W:pad*2+icw+150*k+tw,H:pad*2+520*k+items.length*rh}}
+function drawLegend(o){const LY=legendLayout(o),k=LY.k,s=isSel("note",o.id),g=el("g",{});
+ el("rect",{x:o.x,y:o.y,width:LY.W,height:LY.H,rx:60,fill:"var(--sf)","fill-opacity":.96,stroke:s?"var(--ac)":(o.bd===false?"none":"var(--tx)"),"stroke-width":s?50:25*k},g);
+ el("text",{x:o.x+LY.pad,y:o.y+LY.pad+340*k,"font-size":340*k,"font-weight":"bold",fill:"var(--tx)","pointer-events":"none"},g).textContent=LY.title;
+ LY.items.forEach((it,i)=>{const yc=o.y+LY.pad+520*k+i*LY.rh+LY.rh/2,x0=o.x+LY.pad,cx=x0+LY.icw/2;
+  if(it.kind==="sym"){const d=symDef(it.t);if(d){const si=Math.min(440*k,LY.icw*.95/Math.max(d.w,.4),LY.rh*.82/Math.max(d.h,.4)),gi=el("g",{},g);gi.innerHTML=symSvg({type:it.t},cx,yc,si,Math.max(8,si*.06),null)}
+   else{el("circle",{cx,cy:yc,r:230*k,fill:C[it.t],stroke:"#fff","stroke-width":30},g);el("text",{x:cx,y:yc+100*k,"text-anchor":"middle","font-size":270*k,fill:"#fff","pointer-events":"none"},g).textContent=L[it.t]||""}}
+  else if(it.kind==="wire"){const a=[x0,yc],b=[x0+LY.icw,yc];el("path",{d:`M ${a[0]} ${a[1]} L ${b[0]} ${b[1]}`,fill:"none",stroke:"var(--tx)","stroke-width":26*k,"stroke-linecap":"round"},g);const tk=wireTicks([a,b],it.core,k);if(tk)el("path",{d:tk,fill:"none",stroke:"var(--tx)","stroke-width":26*k,"stroke-linecap":"round"},g)}
+  el("text",{x:x0+LY.icw+150*k,y:yc+100*k,"font-size":300*k,fill:"var(--tx)","pointer-events":"none"},g).textContent=it.txt});
+ el("rect",{x:o.x,y:o.y,width:LY.W,height:LY.H,fill:"transparent"},g);
+ g.onpointerdown=e=>{if(S.mode==="sel"||S.mode==="multi")dragObj(e,"note",o);else pm(e)}}
+function legendPanel(o){const ed=$("edit");
+ ed.innerHTML=`凡例 タイトル <input id="lgt" style="width:10em"> <label><input type="checkbox" id="lgc" ${o.cnt!==false?"checked":""}>個数・長さを表示</label> <label><input type="checkbox" id="lgw" ${o.wr!==false?"checked":""}>配線も表示</label> <label><input type="checkbox" id="lga" ${o.all?"checked":""}>全階の記号をまとめて表示</label> <label><input type="checkbox" id="lgb" ${o.bd!==false?"checked":""}>枠線</label>`+fsRow("凡例","fs",o)+`<div class="mu" style="margin-top:4px">置いた記号・配線から、自動で作られます。ドラッグで移動できます。Excel・PDFの図面にも、そのまま出力されます。</div>`;
+ $("lgt").value=o.text||"";$("lgt").oninput=()=>{o.text=$("lgt").value;draw(true)};$("lgt").onchange=()=>draw();
+ [["lgc","cnt"],["lgw","wr"],["lga","all"],["lgb","bd"]].forEach(([id,k])=>{$(id).onchange=()=>{const v=$(id).checked;if(k==="all"){if(v)o.all=true;else delete o.all}else if(v)delete o[k];else o[k]=false;draw()}});fsBind(o,"fs")}
+function colRow(o,id){return "色: "+SYM_COLORS.map(([v,n,c])=>`<button id="${id}${v?v.slice(1):"0"}" title="${n}" style="background:${c};color:#fff;min-width:2em;${(o.c||"")===v?"outline:3px solid var(--ac)":""}">${(o.c||"")===v?"✓":"　"}</button>`).join("")}
+function colBind(o,id){SYM_COLORS.forEach(([v])=>{const b=$(id+(v?v.slice(1):"0"));if(b)b.onclick=()=>{if(v)o.c=v;else delete o.c;draw()}})}
+function symPanel(o){const ed=$("edit"),t=o.type,opt=[];
+ if(t==="zone"||t==="hk_zone")opt.push(`区域番号${num("sz",o.zn!=null?o.zn:"","")}`);
+ if(t==="hinan"||t==="tsuuro")opt.push("矢印: "+[["","標準"],["l","左"],["r","右"],["w","両側"]].map(([v,n])=>`<button id="sa_${v||"0"}" class="${(o.arw||"")===v?"on":""}">${n}</button>`).join(""));
+ if(t==="sp"||t==="spr"||t==="spw")opt.push(`<label><input type="checkbox" id="sat" ${o.att?"checked":""}>アッテネータ付き</label>`);
+ if(t==="jushin")opt.push(`<label><input type="checkbox" id="sfk" ${o.fuku?"checked":""}>複合(副受信機)</label>`);
+ if(t==="rendou")opt.push(`<label><input type="checkbox" id="sop" ${o.op!==false?"checked":""}>連動表示(斜線3本目)</label>`);
+ ed.innerHTML=`<b>${escX(symName(t))}</b> `+opt.join(" ")+`<div class="row" style="width:100%;margin-top:4px">向き <button id="sr1">↺ 左90°</button><button id="sr2">↻ 右90°</button> 角度${num("sra",Math.round(o.r||0),"")}°</div><div class="row" style="width:100%;margin-top:4px">${colRow(o,"sc")}</div>`+fsRow("図記号の大きさ","fs",o)+`<div class="mu" style="margin-top:4px">配線は、「配線」メニューで、この記号から別の記号へ引けます。 <button id="sed_open">この記号を編集(記号エディタ)</button></div>`;
+ fsBind(o,"fs");colBind(o,"sc");$("sed_open").onclick=()=>openSymEd(t);const rot=v=>{o.r=((Math.round(v)%360)+360)%360;if(!o.r)delete o.r;draw()};
+ $("sr1").onclick=()=>rot((o.r||0)-90);$("sr2").onclick=()=>rot((o.r||0)+90);$("sra").onchange=()=>rot(+$("sra").value||0);
+ if($("sz"))$("sz").onchange=()=>{const v=$("sz").value;if(v==="")delete o.zn;else o.zn=v;draw()};
+ [["","0"],["l","l"],["r","r"],["w","w"]].forEach(([v,id])=>{const b=$("sa_"+id);if(b)b.onclick=()=>{if(v)o.arw=v;else delete o.arw;draw()}});
+ if($("sat"))$("sat").onchange=()=>{o.att=$("sat").checked;draw()};if($("sfk"))$("sfk").onchange=()=>{o.fuku=$("sfk").checked;draw()};if($("sop"))$("sop").onchange=()=>{o.op=$("sop").checked;draw()}}
+function wirePanel(o){const ed=$("edit");
+ ed.innerHTML="配線 芯数: "+[0,2,3,4,5,6].map(c=>`<button id="wc${c}" class="${(o.core||0)===c?"on":""}">${c?c+"C":"なし"}</button>`).join("")+` <label><input type="checkbox" id="wd" ${o.dsh?"checked":""}>点線</label> ラベル <input id="wl" style="width:9em" placeholder="例: HP1.2-2C"> 長さ <b>${(wireLen(o)/1000).toFixed(2)}</b>m<div class="row" style="width:100%;margin-top:4px"><button id="wb">折れ点を追加</button><button id="wh">曲がる向きを切替</button></div><div class="row" style="width:100%;margin-top:4px">${colRow(o,"wk")}</div>`+fsRow("配線の線・斜線・ラベル","fs",o)+`<div class="mu">選択中は折れ点(○)をドラッグで動かせます。記号につないだ端は、記号を動かすと追従します。</div>`;
+ $("wl").value=o.label||"";[0,2,3,4,5,6].forEach(c=>$("wc"+c).onclick=()=>{o.core=c;draw()});$("wd").onchange=()=>{o.dsh=$("wd").checked;draw()};
+ $("wl").onchange=()=>{const v=$("wl").value.trim();if(v)o.label=v;else delete o.label;draw()};
+ $("wb").onclick=()=>{const Pp=wirePts(o);let bi=1,bl=-1;for(let q=1;q<Pp.length;q++){const l=Math.hypot(Pp[q][0]-Pp[q-1][0],Pp[q][1]-Pp[q-1][1]);if(l>bl){bl=l;bi=q}}o.pts=Pp.slice(0,bi).concat([[Math.round((Pp[bi-1][0]+Pp[bi][0])/2),Math.round((Pp[bi-1][1]+Pp[bi][1])/2)]],Pp.slice(bi));draw()};
+ $("wh").onclick=()=>{const Pp=wirePts(o);if(Pp.length!==3){st("曲がる向きの切替は、折れ点が1つの配線で使えます");return}const[a,v,b]=Pp;o.pts=[a,Math.abs(v[0]-b[0])<2?[a[0],b[1]]:[b[0],a[1]],b];draw()};
+ fsBind(o,"fs");colBind(o,"wk")}
+/* ===== 記号エディタ ===== */
+const ED={id:null,nm:"",parts:[],sel:-1,tool:"sel",snap:.05,hist:[],tmp:null,pp:[],drag:null,dirty:false,warn:0,col:"#1d2330"};
+const edClone=o=>JSON.parse(JSON.stringify(o)),edR=v=>Math.round(v*10000)/10000;
+const edSn=v=>ED.snap?edR(Math.round(v/ED.snap)*ED.snap):edR(v);
+function edPt(e){const c=$("se_cv"),p=c.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(c.getScreenCTM().inverse());return[q.x,q.y]}
+function edPush(){ED.hist.push(JSON.stringify(ED.parts));if(ED.hist.length>60)ED.hist.shift();ED.dirty=true}
+function edUndo(){if(!ED.hist.length)return;ED.parts=JSON.parse(ED.hist.pop());if(ED.sel>=ED.parts.length)ED.sel=ED.parts.length-1;ED.pp=[];edRender()}
+const PK={line:"線",rect:"四角",circle:"円",poly:"折れ線",path:"パス",text:"文字"};
+function edTokens(d){return String(d).match(/[A-Za-z]|-?\d*\.?\d+(?:e-?\d+)?/g)||[]}
+function shiftPathD(d,dx,dy){const T=edTokens(d);let out="",cmd="",i=0;const num=()=>+T[i++],f=edR;
+ while(i<T.length){if(/[A-Za-z]/.test(T[i]))cmd=T[i++];else if(!cmd)break;const U=cmd.toUpperCase(),rel=cmd!==U;
+  if(U==="Z"){out+="Z ";continue}
+  if(U==="M"||U==="L"||U==="T"){const x=num(),y=num();out+=`${cmd} ${f(rel?x:x+dx)} ${f(rel?y:y+dy)} `;if(cmd==="M")cmd="L";else if(cmd==="m")cmd="l"}
+  else if(U==="H"){const x=num();out+=`${cmd} ${f(rel?x:x+dx)} `}else if(U==="V"){const y=num();out+=`${cmd} ${f(rel?y:y+dy)} `}
+  else if(U==="C"){out+=`${cmd} `;for(let k=0;k<3;k++){const x=num(),y=num();out+=`${f(rel?x:x+dx)} ${f(rel?y:y+dy)} `}}
+  else if(U==="S"||U==="Q"){out+=`${cmd} `;for(let k=0;k<2;k++){const x=num(),y=num();out+=`${f(rel?x:x+dx)} ${f(rel?y:y+dy)} `}}
+  else if(U==="A"){const rx=num(),ry=num(),rot=num(),la=num(),sw=num(),x=num(),y=num();out+=`${cmd} ${rx} ${ry} ${rot} ${la} ${sw} ${f(rel?x:x+dx)} ${f(rel?y:y+dy)} `}else break}
+ return out.trim()}
+function pathBounds(d){const T=edTokens(d);let cmd="",i=0,cx=0,cy=0,x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;const num=()=>+T[i++],add=(x,y)=>{x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)};
+ while(i<T.length){if(/[A-Za-z]/.test(T[i]))cmd=T[i++];else if(!cmd)break;const U=cmd.toUpperCase(),rel=cmd!==U,ox=rel?cx:0,oy=rel?cy:0;
+  if(U==="Z")continue;
+  if(U==="M"||U==="L"||U==="T"){const x=num()+ox,y=num()+oy;cx=x;cy=y;add(x,y);if(cmd==="M")cmd="L";else if(cmd==="m")cmd="l"}
+  else if(U==="H"){cx=num()+ox;add(cx,cy)}else if(U==="V"){cy=num()+oy;add(cx,cy)}
+  else if(U==="C"||U==="S"||U==="Q"){const n=U==="C"?3:2;let lx=cx,ly=cy;for(let k=0;k<n;k++){const x=num()+ox,y=num()+oy;add(x,y);lx=x;ly=y}cx=lx;cy=ly}
+  else if(U==="A"){num();num();num();num();num();const x=num()+ox,y=num()+oy;cx=x;cy=y;add(x,y)}else break}
+ return x0>x1?[0,0,0,0]:[x0,y0,x1,y1]}
+function edBounds(parts){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;const add=(x,y)=>{x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)};
+ parts.forEach(p=>{if(p.k==="line"||p.k==="rect"){add(p.x1,p.y1);add(p.x2,p.y2)}else if(p.k==="circle"){add(p.x-p.r,p.y-p.r);add(p.x+p.r,p.y+p.r)}else if(p.k==="poly")p.pts.forEach(q=>add(q[0],q[1]));
+  else if(p.k==="text"){const fs=p.fs||.5,hw=String(p.s||"").length*fs*.5;add(p.x-hw,p.y-fs/2);add(p.x+hw,p.y+fs/2)}else if(p.k==="path"){const b=pathBounds(p.d);add(b[0],b[1]);add(b[2],b[3])}});
+ return x0>x1?[-.5,-.5,.5,.5]:[x0,y0,x1,y1]}
+function edCtl(p){if(p.k==="line"||p.k==="rect")return[[p.x1,p.y1],[p.x2,p.y2]];if(p.k==="circle")return[[p.x,p.y],[p.x+p.r,p.y]];if(p.k==="poly")return p.pts;if(p.k==="text")return[[p.x,p.y]];return[]}
+function edSetCtl(p,i,x,y){if(p.k==="line"||p.k==="rect"){if(i===0){p.x1=x;p.y1=y}else{p.x2=x;p.y2=y}}else if(p.k==="circle"){if(i===0){p.x=x;p.y=y}else p.r=Math.max(.02,edR(Math.abs(x-p.x)))}else if(p.k==="poly")p.pts[i]=[x,y];else if(p.k==="text"){p.x=x;p.y=y}}
+function edShift(p,dx,dy){const r=edClone(p);if(r.k==="line"||r.k==="rect"){r.x1=edR(r.x1+dx);r.y1=edR(r.y1+dy);r.x2=edR(r.x2+dx);r.y2=edR(r.y2+dy)}else if(r.k==="circle"||r.k==="text"){r.x=edR(r.x+dx);r.y=edR(r.y+dy)}else if(r.k==="poly")r.pts=r.pts.map(q=>[edR(q[0]+dx),edR(q[1]+dy)]);else if(r.k==="path")r.d=shiftPathD(r.d,dx,dy);return r}
+function edHit(p,i){const a=`data-i="${i}" style="cursor:pointer" fill="transparent" stroke="transparent"`;
+ if(p.k==="line")return`<line ${a} x1="${p.x1}" y1="${p.y1}" x2="${p.x2}" y2="${p.y2}" stroke-width=".14" stroke-linecap="round"/>`;
+ if(p.k==="rect")return`<rect ${a} x="${Math.min(p.x1,p.x2)}" y="${Math.min(p.y1,p.y2)}" width="${Math.abs(p.x2-p.x1)}" height="${Math.abs(p.y2-p.y1)}" stroke-width=".1"/>`;
+ if(p.k==="circle")return`<circle ${a} cx="${p.x}" cy="${p.y}" r="${p.r}" stroke-width=".1"/>`;
+ if(p.k==="poly")return`<path ${a} d="M ${p.pts.map(q=>q.join(" ")).join(" L ")}${p.close?" Z":""}" stroke-width=".12" stroke-linejoin="round"/>`;
+ if(p.k==="path")return`<path ${a} d="${scalePath(p.d,1,0,0)}" stroke-width=".12"/>`;
+ if(p.k==="text"){const fs=p.fs||.5,hw=Math.max(.15,String(p.s||"").length*fs*.5);return`<rect ${a} x="${p.x-hw}" y="${p.y-fs/2}" width="${hw*2}" height="${fs}"/>`}return""}
+function edRender(){const c=$("se_cv");let h="";
+ for(let v=-1.5;v<=1.5001;v+=.25){const z=Math.abs(v)<1e-9;h+=`<line x1="${v}" y1="-1.5" x2="${v}" y2="1.5" stroke="var(--bd)" stroke-width="${z?.014:.005}"/><line x1="-1.5" y1="${v}" x2="1.5" y2="${v}" stroke="var(--bd)" stroke-width="${z?.014:.005}"/>`}
+ h+=`<rect x="-.5" y="-.5" width="1" height="1" fill="none" stroke="var(--mu)" stroke-width=".008" stroke-dasharray=".04 .03"/>`;
+ ED.parts.forEach((p,i)=>{h+=`<g data-i="${i}">${partsSvg([p],0,0,1,.045,ED.col)}</g>`});
+ ED.parts.forEach((p,i)=>{h+=edHit(p,i)});
+ const sp=ED.parts[ED.sel];
+ if(sp){const b=edBounds([sp]);h+=`<rect x="${b[0]-.04}" y="${b[1]-.04}" width="${b[2]-b[0]+.08}" height="${b[3]-b[1]+.08}" fill="none" stroke="var(--ac)" stroke-width=".01" stroke-dasharray=".04 .03" pointer-events="none"/>`;
+  edCtl(sp).forEach(q=>{h+=`<circle cx="${q[0]}" cy="${q[1]}" r=".04" fill="#fff" stroke="var(--ac)" stroke-width=".014" pointer-events="none"/>`})}
+ if(ED.pp.length){h+=`<polyline points="${ED.pp.map(q=>q.join(",")).join(" ")}" fill="none" stroke="var(--ac)" stroke-width=".03" stroke-dasharray=".05 .04" pointer-events="none"/>`+ED.pp.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r=".035" fill="var(--ac)" pointer-events="none"/>`).join("")}
+ if(ED.tmp){const t=ED.tmp,a=t.a,b=t.b,st=`fill="none" stroke="var(--ac)" stroke-width=".03" stroke-dasharray=".05 .04" pointer-events="none"`;
+  h+=t.t==="line"?`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" ${st}/>`:t.t==="rect"?`<rect x="${Math.min(a[0],b[0])}" y="${Math.min(a[1],b[1])}" width="${Math.abs(b[0]-a[0])}" height="${Math.abs(b[1]-a[1])}" ${st}/>`:`<circle cx="${a[0]}" cy="${a[1]}" r="${Math.hypot(b[0]-a[0],b[1]-a[1])}" ${st}/>`}
+ c.innerHTML=h;edProps();edList();
+ [...$("se_tools").children].forEach(b=>b.className=b.dataset.t===ED.tool?"on":"");
+ $("se_fin").hidden=$("se_fin2").hidden=!(ED.tool==="poly"&&ED.pp.length>=2);$("se_undo").disabled=!ED.hist.length}
+function edProps(){const el_=$("se_pr"),p=ED.parts[ED.sel];if(!p){el_.innerHTML='<div class="mu">図形をタップすると、ここで編集できます。</div>';return}
+ const fl=p.f==="none"||p.f==null?"none":p.f==="#fff"?"w":"c",wd=p.w||1,canF=p.k==="rect"||p.k==="circle"||p.k==="path"||(p.k==="poly"&&p.close);
+ let h=`<b>選択中: ${PK[p.k]} (${ED.sel+1}番目)</b> `;
+ if(canF)h+="塗り "+[["w","白"],["c","塗りつぶし"],["none","なし"]].map(([k,n])=>`<button data-f="${k}" class="${fl===k?"on":""}">${n}</button>`).join("")+" ";
+ if(p.k!=="text")h+="線 "+[[.5,"細"],[1,"標準"],[2,"太"]].map(([k,n])=>`<button data-w="${k}" class="${wd===k?"on":""}">${n}</button>`).join("")+" ";
+ if(p.k==="text")h+=`文字 <input id="pe_s" style="width:6em"> 大きさ ${num("pe_fs",p.fs||.5,"")}`;
+ if(p.k==="poly")h+=` <label><input type="checkbox" id="pe_c" ${p.close?"checked":""}>閉じる</label>`;
+ h+=`<div class="row" style="margin-top:4px">微調整 <button data-n="l">←</button><button data-n="u">↑</button><button data-n="d">↓</button><button data-n="r">→</button> <button data-a="dup">複製</button><button data-a="front">前面へ</button><button data-a="back">背面へ</button><button data-a="del">削除</button></div>`;
+ el_.innerHTML=h;if($("pe_s"))$("pe_s").value=p.s||"";
+ const ch=f=>{edPush();f(ED.parts[ED.sel]);edRender()};
+ el_.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>ch(q=>{const v=b.dataset.f;q.f=v==="w"?"#fff":v==="c"?"c":"none"}));
+ el_.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>ch(q=>{q.w=+b.dataset.w;if(q.w===1)delete q.w}));
+ if($("pe_s"))$("pe_s").onchange=()=>ch(q=>{q.s=$("pe_s").value});if($("pe_fs"))$("pe_fs").onchange=()=>ch(q=>{q.fs=Math.min(3,Math.max(.1,+$("pe_fs").value||.5))});
+ if($("pe_c"))$("pe_c").onchange=()=>ch(q=>{q.close=$("pe_c").checked;if(q.close&&!q.f)q.f="#fff"});
+ const u=ED.snap||.05;el_.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{const dx=b.dataset.n==="l"?-u:b.dataset.n==="r"?u:0,dy=b.dataset.n==="u"?-u:b.dataset.n==="d"?u:0;edPush();ED.parts[ED.sel]=edShift(ED.parts[ED.sel],dx,dy);edRender()});
+ el_.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{const a=b.dataset.a;edPush();const P=ED.parts,i=ED.sel;
+  if(a==="dup"){P.splice(i+1,0,edShift(P[i],u*2,u*2));ED.sel=i+1}else if(a==="del"){P.splice(i,1);ED.sel=-1}
+  else if(a==="front"&&i<P.length-1){[P[i],P[i+1]]=[P[i+1],P[i]];ED.sel=i+1}else if(a==="back"&&i>0){[P[i],P[i-1]]=[P[i-1],P[i]];ED.sel=i-1}edRender()})}
+function edList(){const L=$("se_list");L.innerHTML=ED.parts.length?"図形の一覧: "+ED.parts.map((p,i)=>`<button data-i="${i}" class="${i===ED.sel?"on":""}">${i+1} ${PK[p.k]}${p.k==="text"?"「"+escX(String(p.s||"").slice(0,4))+"」":""}</button>`).join(""):'<span class="mu">まだ図形がありません。上の「線」「四角」「円」などを選んで、下の方眼をなぞって描きます。</span>';
+ L.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{ED.sel=+b.dataset.i;ED.tool="sel";edRender()})}
+function edMsg(t){$("se_msg").textContent=t}
+function edFillSrc(){let h="";SYMCAT.forEach(g=>{h+=`<optgroup label="${g}">`+SY.filter(d=>d.g===g).map(d=>`<option value="${d.t}">${escX(d.nm)}</option>`).join("")+"</optgroup>"});const U=Object.entries(S.usym||{});
+ if(U.length)h+='<optgroup label="読み込んだ・自作の記号">'+U.map(([k,u])=>`<option value="u:${k}">${escX(u.nm)}</option>`).join("")+"</optgroup>";$("se_src").innerHTML=h}
+function edLoad(t){const d=symDef(t);if(!d){edMsg("記号を読み出せません");return}const user=typeof t==="string"&&t.startsWith("u:");
+ ED.parts=edClone(d.p(null));ED.id=user?t.slice(2):null;ED.nm=user?d.nm:d.nm+"(編集)";ED.hist=[];ED.sel=-1;ED.pp=[];ED.tool="sel";ED.dirty=false;ED.col=symDefColor(t);
+ $("se_nm").value=ED.nm;edIdLabel();edMsg(user?"保存済みの記号を編集します。「保存(上書き)」で、置いてある同じ記号にも反映されます。":"標準の記号をコピーして編集します。「新しい記号として保存」で、自分用の記号になります(標準の記号は変わりません)。");edRender()}
+function edNew(){ED.parts=[];ED.id=null;ED.nm="";ED.hist=[];ED.sel=-1;ED.pp=[];ED.tool="line";ED.dirty=false;ED.col="#1d2330";$("se_nm").value="";edIdLabel();edMsg("一から描きます。中心(0,0)が、置くときの基準点です。点線の四角が、記号の標準の大きさです。");edRender()}
+function edIdLabel(){$("se_id").textContent=ED.id?"(保存済み: 上書きできます)":"(新規)";$("se_save").disabled=!ED.id;$("se_del").disabled=!ED.id}
+function edDef(){const b=edBounds(ED.parts),q=v=>Math.max(.3,Math.round(2*Math.max(Math.abs(v[0]),Math.abs(v[1]))*100)/100);return{nm:($("se_nm").value.trim()||"自作記号").slice(0,60),w:q([b[0],b[2]]),h:q([b[1],b[3]]),parts:edClone(ED.parts)}}
+function edSave(asNew){if(!ED.parts.length){edMsg("図形がありません。線・四角・円などを描いてください");return}
+ let id=ED.id;if(asNew||!id||!S.usym[id])id="e"+Date.now().toString(36)+Math.floor(Math.random()*36).toString(36);
+ S.usym[id]=edDef();ED.id=id;ED.dirty=false;regUsym();save();bar();draw();edFillSrc();edIdLabel();edMsg(`保存しました: 「${S.usym[id].nm}」。「消防設備」メニューの「読み込んだ記号」から置けます`)}
+function edDelete(){const id=ED.id;if(!id||!S.usym[id])return;sync();let n=0;S.fl.forEach(f=>(f.marks||[]).forEach(m=>{if(m.type==="u:"+id)n++}));
+ if(n){edMsg(`この記号は、スケッチに${n}個置かれているため、削除できません。先に、置いた記号を消してください`);return}
+ delete S.usym[id];delete NM["u:"+id];ED.id=null;save();bar();edFillSrc();edIdLabel();edMsg("削除しました(標準で入っている5個の記号は、次回の起動時に戻ります)")}
+function edExport(){if(!ED.parts.length){edMsg("図形がありません");return}const def=edDef();return saveFile(def.nm.replace(/[\\/:*?"<>|]/g,"_")+".json",new Blob([JSON.stringify({usymDefs:{[ED.id||"my_symbol"]:def}},null,1)],{type:"application/json"}))}
+function exportSyms(){const n=Object.keys(S.usym||{}).length;if(!n){st("書き出す記号がありません");return}return saveFile(baseName()+"_記号.json",new Blob([JSON.stringify({usymDefs:S.usym},null,1)],{type:"application/json"}))}
+function openSymEd(t){edFillSrc();if(t)edLoad(t);else edNew();$("sed").style.display="block"}
+function edClose(){if(ED.dirty&&!ED.warn){ED.warn=1;edMsg("保存していない変更があります。破棄して閉じるときは、もう一度「閉じる」を押してください");setTimeout(()=>{ED.warn=0},6000);return}ED.warn=0;ED.dirty=false;$("sed").style.display="none"}
+function edInit(){const cv=$("se_cv");
+ $("se_tools").innerHTML=[["sel","選択・移動"],["line","線"],["rect","四角"],["circle","円"],["poly","折れ線"],["text","文字"]].map(([k,n])=>`<button data-t="${k}">${n}</button>`).join("");
+ $("se_tools").querySelectorAll("button").forEach(b=>b.onclick=()=>{ED.tool=b.dataset.t;ED.pp=[];ED.tmp=null;edRender()});
+ $("se_snap").onchange=()=>{ED.snap=+$("se_snap").value;edRender()};$("se_undo").onclick=edUndo;$("se_x").onclick=edClose;
+ $("se_nm").oninput=()=>{ED.dirty=true};$("se_load").onclick=()=>edLoad($("se_src").value);$("se_new").onclick=edNew;
+ $("se_save").onclick=()=>edSave(false);$("se_saveas").onclick=()=>edSave(true);$("se_exp").onclick=edExport;$("se_del").onclick=edDelete;
+ $("se_fin").onclick=()=>edFin(false);$("se_fin2").onclick=()=>edFin(true);
+ function edFin(close){if(ED.pp.length<2)return;edPush();ED.parts.push(close?{k:"poly",pts:ED.pp.map(q=>q.slice()),close:true,f:"#fff"}:{k:"poly",pts:ED.pp.map(q=>q.slice())});ED.sel=ED.parts.length-1;ED.pp=[];edRender()}
+ cv.onpointerdown=e=>{e.preventDefault();const q=edPt(e),t=ED.tool;try{cv.setPointerCapture(e.pointerId)}catch(x){}
+  if(t==="sel"){const p=ED.parts[ED.sel];if(p){const cp=edCtl(p);for(let k=0;k<cp.length;k++)if(Math.hypot(cp[k][0]-q[0],cp[k][1]-q[1])<.09){edPush();ED.drag={m:"h",k,base:edClone(p)};return}}
+   const g=e.target.closest&&e.target.closest("[data-i]");if(g){ED.sel=+g.dataset.i;edPush();ED.drag={m:"m",q0:q,base:edClone(ED.parts[ED.sel])};edRender();return}
+   ED.sel=-1;edRender();return}
+  if(t==="poly"){ED.pp.push([edSn(q[0]),edSn(q[1])]);edRender();return}
+  if(t==="text"){edPush();ED.parts.push({k:"text",x:edSn(q[0]),y:edSn(q[1]),s:"A",fs:.5});ED.sel=ED.parts.length-1;ED.tool="sel";edRender();return}
+  ED.tmp={t,a:[edSn(q[0]),edSn(q[1])],b:[edSn(q[0]),edSn(q[1])]};edRender()};
+ cv.onpointermove=e=>{const q=edPt(e);
+  if(ED.drag){const d=ED.drag,i=ED.sel;if(d.m==="m")ED.parts[i]=edShift(d.base,edSn(q[0]-d.q0[0]),edSn(q[1]-d.q0[1]));else{const r=edClone(d.base);edSetCtl(r,d.k,edSn(q[0]),edSn(q[1]));ED.parts[i]=r}edRender();return}
+  if(ED.tmp){ED.tmp.b=[edSn(q[0]),edSn(q[1])];edRender()}};
+ cv.onpointerup=e=>{if(ED.drag){const same=JSON.stringify(ED.parts)===ED.hist[ED.hist.length-1];if(same){ED.hist.pop()}ED.drag=null;edRender();return}
+  if(ED.tmp){const t=ED.tmp,a=t.a,b=t.b,L=Math.hypot(b[0]-a[0],b[1]-a[1]);ED.tmp=null;if(L<.04){edRender();return}edPush();
+   ED.parts.push(t.t==="line"?{k:"line",x1:a[0],y1:a[1],x2:b[0],y2:b[1]}:t.t==="rect"?{k:"rect",x1:a[0],y1:a[1],x2:b[0],y2:b[1],f:"#fff"}:{k:"circle",x:a[0],y:a[1],r:edR(L),f:"#fff"});ED.sel=ED.parts.length-1;edRender()}};
+ $("bse").onclick=()=>openSymEd();$("bsx").onclick=exportSyms}
+
+function fitAll(){const P=[];S.rooms.forEach(r=>r.pts.forEach(q=>P.push(q)));S.cols.forEach(c=>{P.push([c.x-c.w/2,c.y-c.h/2],[c.x+c.w/2,c.y+c.h/2])});
+ S.beams.concat(S.walls).forEach(b=>P.push([b.x1,b.y1],[b.x2,b.y2]));[S.marks,S.ops,S.notes].forEach(a=>a.forEach(o=>P.push([o.x,o.y])));S.notes.forEach(t=>{if(t.lg){const b=legendLayout(t);P.push([t.x+b.W,t.y+b.H])}});S.wires.forEach(w=>wirePts(w).forEach(q=>P.push(q)));
+ S.stairs.forEach(a=>{const bx=stairBox(a),e=Math.max(bx[0]||0,bx[1]||0);P.push([a.x-e,a.y-e],[a.x+e,a.y+e])});S.ops.forEach(o=>{if(o.type==="bay"){const d=(o.d||450)+300;P.push([o.x-d,o.y-d],[o.x+d,o.y+d])}});
+ if(!P.length){S.zoom=1;S.px=0;S.py=0;draw();return}
+ const xs=P.map(q=>q[0]),ys=P.map(q=>q[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),bw=Math.max(x1-x0,1000)*1.1+1000,bh=Math.max(y1-y0,1000)*1.1+1000;
+ S.zoom=Math.min(4,Math.max(.25,Math.floor(Math.min(16000/bw,10000/bh)*100)/100));S.px=(x0+x1)/2-8000/S.zoom;S.py=(y0+y1)/2-5000/S.zoom;draw()}
+function zoomBy(f){const nz=Math.min(Math.max(S.zoom*f,.25),4),cx=S.px+8000/S.zoom,cy=S.py+5000/S.zoom;S.zoom=nz;S.px=cx-8000/nz;S.py=cy-5000/nz;clampView();draw()}
+function panStart(e){const c=cv.getScreenCTM();if(!c||!c.a)return;const k=c.a,x0=e.clientX,y0=e.clientY,px=S.px,py=S.py;let mvd=false;
+ const mv=ev=>{if(!mvd){if(Math.hypot(ev.clientX-x0,ev.clientY-y0)<6)return;mvd=true}S.px=px-(ev.clientX-x0)/k;S.py=py-(ev.clientY-y0)/k;clampView();cv.setAttribute("viewBox",`${S.px} ${S.py} ${16000/S.zoom} ${10000/S.zoom}`)};
+ const up=()=>{removeEventListener("pointermove",mv);removeEventListener("pointerup",up);removeEventListener("pointercancel",up);if(mvd)save()};
+ addEventListener("pointermove",mv);addEventListener("pointerup",up);addEventListener("pointercancel",up)}
+cv.addEventListener("pointerdown",e=>{if(S.mode==="pan"){e.stopImmediatePropagation();e.preventDefault();panStart(e)}},true);
+function el(n,a,p){const x=document.createElementNS(NS,n);for(const k in a)x.setAttribute(k,a[k]);(p||cv).appendChild(x);return x}
+const isSel=(t,id)=>(S.sel&&S.sel.t===t&&S.sel.id===id)||S.multi.some(m=>m.t===t&&m.id===id);
+const find=()=>S.sel&&({room:S.rooms,col:S.cols,beam:S.beams,mark:S.marks,op:S.ops,stair:S.stairs,note:S.notes,wall:S.walls,wire:S.wires}[S.sel.t]).find(o=>o.id===S.sel.id);
+function switchFloor(i){sync();S.cur=i;load();S.sel=null;S.multi=[];S.sp=null;S.wf=null;bar();draw()}
+let openCat=null;
+const ML={legend:"凡例を配置(置きたい位置をタップ)",split:"部屋を分割(分割線の2点を、同じ部屋の頂点か壁の上でタップ。終了は編集→選択・移動)",nroom:"長方形の部屋を配置(ドラッグで大きさ指定・タップで標準サイズ。終了は編集→選択・移動)",nL:"L字の部屋を配置(タップ。終了は編集→選択・移動)",ncol:"柱を配置(タップ。終了は編集→選択・移動)",nbeam:"梁を配置(ドラッグで長さ指定・タップで標準。終了は編集→選択・移動)",nstair:"階段(直線)を配置(タップ。終了は編集→選択・移動)",nstairL:"L字階段を配置(タップ。終了は編集→選択・移動)",nstairU:"U字階段を配置(タップ。終了は編集→選択・移動)",nstairS:"らせん階段を配置(タップ。終了は編集→選択・移動)",sel:"選択・移動",multi:"複数選択(タップで追加/解除・空白ドラッグで範囲選択)",wall:"外壁線を描く(柱の角に吸着)",note:"コメントを配置(終了は編集→選択・移動)",kan:"感知器を配置",yud:"誘導灯を配置",syo:"消火器を配置",hat:"発信機を配置",hyd:"屋内消火栓を配置",spk:"スプリンクラーヘッドを配置",rcv:"自火報受信機を配置",bel:"地区音響装置(ベル)を配置",spe:"非常放送スピーカーを配置",smk:"排煙口を配置",esc:"避難器具を配置",cns:"非常コンセントを配置",out:"連結送水管放水口を配置",door:"片開き戸を配置",dbl:"両開き戸を配置",oya:"親子戸を配置",fold1:"片折れ戸を配置",fold2:"両折れ戸を配置",open:"開口(扉なし)を配置",slide:"片引き戸を配置",hik:"引き違い戸を配置",wake:"引き分け戸を配置",komi:"引き込み戸を配置",win:"窓を配置",bay:"出窓を配置",vadd:"頂点を追加",vdel:"頂点を削除",pan:"画面移動(ドラッグで動かす・終了は「✋移動」をもう一度)"};
+function bar(){const b=$("bar"),m=$("menu");b.innerHTML="";m.innerHTML="";
+ const mk=(t,o)=>{const dx=Math.round(S.px/100)*100,dy=Math.round(S.py/100)*100;if(dx||dy){if(o.pts)o.pts=o.pts.map(p=>[p[0]+dx,p[1]+dy]);if("x"in o){o.x+=dx;o.y+=dy}if("x1"in o){o.x1+=dx;o.x2+=dx;o.y1+=dy;o.y2+=dy}}o.id=S.id++;S[t+"s"].push(o);S.sel={t,id:o.id};S.mode="sel";bar();draw()};
+ const sm=k=>()=>{const c=S.sel;S.mode=k;S.ws=null;S.sp=null;S.wf=null;S.multi=k==="multi"&&c?[{t:c.t,id:c.id}]:[];if(k==="multi"||NEWM.includes(k))S.sel=null;draw()};
+ const cats=[
+  ["階",FN.map((f,i)=>[f,()=>switchFloor(i),"fl"+i])],
+  ["部屋",[["長方形の部屋を配置(ドラッグで大きさ指定)",sm("nroom"),"nroom"],
+           ["L字の部屋を配置",sm("nL"),"nL"],
+           ["部屋を分割(分割線の2点をタップ)",sm("split"),"split"],
+           ["頂点を追加(壁をタップ)",sm("vadd"),"vadd"],["頂点を削除(○をタップ)",sm("vdel"),"vdel"]]],
+  ["躯体",[["柱を配置",sm("ncol"),"ncol"],
+           ["梁を配置(ドラッグで長さ指定)",sm("nbeam"),"nbeam"],
+           ["階段(直線)を配置",sm("nstair"),"nstair"],
+           ["L字階段を配置",sm("nstairL"),"nstairL"],["U字階段を配置",sm("nstairU"),"nstairU"],["らせん階段を配置",sm("nstairS"),"nstairS"],
+           ["外壁線を引く(柱の角に吸着)",sm("wall"),"wall"],["外壁線の始点をリセット",()=>{S.ws=null;draw(true)}]]],
+  ["建具",[["片開き戸を配置",sm("door"),"door"],["両開き戸を配置",sm("dbl"),"dbl"],["親子戸を配置",sm("oya"),"oya"],["片折れ戸を配置",sm("fold1"),"fold1"],["両折れ戸を配置",sm("fold2"),"fold2"],["開口(扉なし)を配置",sm("open"),"open"],["片引き戸を配置",sm("slide"),"slide"],["引き違い戸を配置",sm("hik"),"hik"],["引き分け戸を配置",sm("wake"),"wake"],["引き込み戸を配置",sm("komi"),"komi"],["窓を配置",sm("win"),"win"],["出窓を配置",sm("bay"),"bay"]]],
+  ["消防設備",symMenuItems(sm)],
+  ["配線",[["2C 配線を引く",sm("w2"),"w2"],["3C 配線を引く",sm("w3"),"w3"],["4C 配線を引く",sm("w4"),"w4"],["5C 配線を引く",sm("w5"),"w5"],["6C 配線を引く",sm("w6"),"w6"],["芯数なし(斜線なし)の配線を引く",sm("w0"),"w0"],["配線を確定(終点は空白)",wireEnd],["配線の始点をリセット",wireCancel]]],
+  ["注記",[["コメントを追加(連続配置)",sm("note"),"note"],["凡例を配置(記号・配線の一覧)",sm("legend"),"legend"]]],
+  ["文字",[["50%",()=>setFs(.5),"fs50"],["70%",()=>setFs(.7),"fs70"],["85%",()=>setFs(.85),"fs85"],["100%(標準)",()=>setFs(1),"fs100"],["125%",()=>setFs(1.25),"fs125"],["150%",()=>setFs(1.5),"fs150"],["200%",()=>setFs(2),"fs200"],["300%",()=>setFs(3),"fs300"],["＋10%(細かく大きく)",()=>setFs((S.fs||1)+.1)],["－10%(細かく小さく)",()=>setFs((S.fs||1)-.1)]]],
+  ["編集",[["↩ 戻す(1つ前の操作を取り消す)",doUndo,"ud"],["↪ 進む(取り消した操作をやり直す)",doRedo,"rd"],["選択・移動",sm("sel"),"sel"],["複数選択",sm("multi"),"multi"],
+           ["選択中の項目を複製(この階・Ctrl+D)",dupSel],
+           ["選択中の項目を削除",()=>{if(S.multi.length){delMulti();return}if(!S.sel)return;const k={room:"rooms",col:"cols",beam:"beams",mark:"marks",op:"ops",stair:"stairs",note:"notes",wall:"walls",wire:"wires"}[S.sel.t];S[k]=S[k].filter(o=>o.id!==S.sel.id);S.sel=null;draw()}],
+           ["全体表示(図全体を表示)",fitAll]]]];
+ const btn=(p,t,f,on,c)=>{const x=document.createElement("button");x.textContent=t;x.className=(on?"on ":"")+(c||"");x.onclick=f;p.appendChild(x)};
+ const catBtn=n=>btn(b,(n==="階"?"階: "+FN[S.cur]:n==="文字"?"文字 "+Math.round((S.fs||1)*100)+"%":n)+(openCat===n?" ▲":" ▼"),()=>{openCat=openCat===n?null:n;bar()},openCat===n,n==="階"?"fl":"");catBtn("階");
+ btn(b,"＋",()=>{openCat=null;zoomBy(1.3);bar()},false,"zb");btn(b,"－",()=>{openCat=null;zoomBy(1/1.3);bar()},false,"zb");btn(b,"全体",()=>{openCat=null;fitAll();bar()},false,"zb");
+ catBtn("編集");
+ btn(b,"✋移動",()=>{openCat=null;if(S.mode==="pan")S.mode=S.pm||"sel";else{S.pm=S.mode;S.mode="pan"}bar()},S.mode==="pan","zb");
+ cats.forEach(([n])=>{if(n!=="階"&&n!=="編集")catBtn(n)});
+ {const sl=document.createElement("span");sl.className="mu";sl.style.cssText="align-self:center;white-space:nowrap";sl.textContent="刻み(mm)";b.appendChild(sl);[10,50,100].forEach(v=>btn(b,""+v,()=>{S.snap=v;save();bar()},S.snap===v,"zb"));btn(b,"角吸着",()=>{S.cs=!S.cs;save();bar()},S.cs,"zb");btn(b,"警戒区域",()=>{S.zv=!S.zv;save();bar();draw(true)},S.zv,"zb")}
+ const lb=document.createElement("span");lb.className="mu";lb.style.cssText="align-self:center;white-space:nowrap";lb.textContent="モード: "+(ML[S.mode]||modeLabel(S.mode));b.appendChild(lb);
+ const cur=cats.find(c=>c[0]===openCat);
+ if(cur)cur[1].forEach(([t,f,k])=>{if(k==="hd"){const h=document.createElement("div");h.className="mu";h.style.cssText="font-weight:bold;margin:6px 0 2px;width:100%";h.textContent=t;m.appendChild(h);return}btn(m,t,()=>{openCat=null;f();bar()},k&&k!=="ud"&&k!=="rd"&&(S.mode===k||k==="fl"+S.cur||k==="fs"+Math.round((S.fs||1)*100)));if(k==="ud")m.lastChild.disabled=!UH.length;if(k==="rd")m.lastChild.disabled=!RH.length;if(typeof k==="string"&&k.startsWith("y:"))m.lastChild.insertAdjacentHTML("afterbegin",thumbSvg(k.slice(2)))});
+ m.style.display=cur?"flex":"none"}
+function drag(e,t,id,mv0){e.stopPropagation();const p0=pt(e);S.sel={t,id};
+ let mvd=false;const mv=ev=>{if(!mvd){if(Math.hypot(ev.clientX-e.clientX,ev.clientY-e.clientY)<8)return;mvd=true}const q=pt(ev);mv0(q.x-p0.x,q.y-p0.y);draw(true)};
+ const up=()=>{removeEventListener("pointermove",mv);removeEventListener("pointerup",up);S.hint=null;draw()};
+ addEventListener("pointermove",mv);addEventListener("pointerup",up);draw(true)}
+function nearEdge(p,rooms,th){let best=null,bd=th;rooms.forEach(r=>r.pts.forEach((a,i)=>{const b=r.pts[(i+1)%r.pts.length],dx=b[0]-a[0],dy=b[1]-a[1],l2=dx*dx+dy*dy||1;
+ const u=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/l2)),x=a[0]+u*dx,y=a[1]+u*dy,d=Math.hypot(p[0]-x,p[1]-y);
+ if(d<bd){bd=d;best={x:Math.round(x),y:Math.round(y),ang:Math.atan2(dy,dx),room:r}}}));return best}
+const LST=()=>({room:S.rooms,col:S.cols,beam:S.beams,mark:S.marks,op:S.ops,stair:S.stairs,note:S.notes,wall:S.walls,wire:S.wires});
+const KEY={room:"rooms",col:"cols",beam:"beams",mark:"marks",op:"ops",stair:"stairs",note:"notes",wall:"walls",wire:"wires"};
+function applyMove(t,o,b,dx,dy){if(t==="room")o.pts=b.pts.map(p=>[p[0]+dx,p[1]+dy]);
+ else if(t==="beam"||t==="wall"){o.x1=b.x1+dx;o.y1=b.y1+dy;o.x2=b.x2+dx;o.y2=b.y2+dy}else if(t==="wire"){o.pts=b.pts.map(q=>[q[0]+dx,q[1]+dy])}else{o.x=b.x+dx;o.y=b.y+dy}}
+function center(t,o){if(t==="room")return[o.pts.reduce((a,p)=>a+p[0],0)/o.pts.length,o.pts.reduce((a,p)=>a+p[1],0)/o.pts.length];
+ if(t==="beam"||t==="wall")return[(o.x1+o.x2)/2,(o.y1+o.y2)/2];if(t==="wire"){const Pp=wirePts(o);return[Pp.reduce((a,q)=>a+q[0],0)/Pp.length,Pp.reduce((a,q)=>a+q[1],0)/Pp.length]}return[o.x,o.y]}
+function multiDown(e,t,o){e.stopPropagation();const same=m=>m.t===t&&m.id===o.id,was=S.multi.some(same);
+ if(!was)S.multi.push({t,id:o.id});
+ const L=LST(),items=S.multi.map(m=>({t:m.t,o:L[m.t].find(x=>x.id===m.id)})).filter(x=>x.o),snaps=items.map(x=>JSON.parse(JSON.stringify(x.o))),p0=pt(e);let moved=false;
+ const mv=ev=>{const q=pt(ev);if(Math.hypot(q.x-p0.x,q.y-p0.y)>150)moved=true;const dx=moved?sn(q.x-p0.x):0,dy=moved?sn(q.y-p0.y):0;items.forEach((x,i)=>applyMove(x.t,x.o,snaps[i],dx,dy));draw(true)};
+ const up=()=>{removeEventListener("pointermove",mv);removeEventListener("pointerup",up);if(!moved&&was)S.multi=S.multi.filter(m=>!same(m));draw()};
+ addEventListener("pointermove",mv);addEventListener("pointerup",up);draw(true)}
+function rubber(e){const p0=pt(e),r=el("rect",{x:p0.x,y:p0.y,width:0,height:0,fill:"none",stroke:"var(--ac)","stroke-width":25,"stroke-dasharray":"100 80","pointer-events":"none"});
+ const box=q=>({x:Math.min(p0.x,q.x),y:Math.min(p0.y,q.y),w:Math.abs(q.x-p0.x),h:Math.abs(q.y-p0.y)});
+ const mv=ev=>{const b=box(pt(ev));r.setAttribute("x",b.x);r.setAttribute("y",b.y);r.setAttribute("width",b.w);r.setAttribute("height",b.h)};
+ const up=ev=>{removeEventListener("pointermove",mv);removeEventListener("pointerup",up);const b=box(pt(ev));
+  if(b.w<150&&b.h<150){S.multi=[];draw();return}
+  Object.entries(LST()).forEach(([t,a])=>a.forEach(o=>{const c=center(t,o);
+   if(c[0]>=b.x&&c[0]<=b.x+b.w&&c[1]>=b.y&&c[1]<=b.y+b.h&&!S.multi.some(m=>m.t===t&&m.id===o.id))S.multi.push({t,id:o.id})}));draw()};
+ addEventListener("pointermove",mv);addEventListener("pointerup",up)}
+function delMulti(){Object.keys(KEY).forEach(t=>{const ids=S.multi.filter(m=>m.t===t).map(m=>m.id);if(ids.length)S[KEY[t]]=S[KEY[t]].filter(o=>!ids.includes(o.id))});S.multi=[];draw()}
+function pm(e){if(S.mode==="wall"||S.mode==="note"||S.mode==="split"||S.mode==="legend"||NEWM.includes(S.mode))place(e);else e.stopPropagation()}
+function snapPt(x,y,ex){const th=500/S.zoom;let best=null,bd=th;const t=(a,b)=>{const d=Math.hypot(x-a,y-b);if(d<bd){bd=d;best=[a,b]}};
+ S.cols.forEach(c=>{const h=c.w/2,k=(c.round?c.w:c.h)/2;[[-h,-k],[h,-k],[h,k],[-h,k]].forEach(([dx,dy])=>t(c.x+dx,c.y+dy))});
+ S.walls.forEach(w=>{if(w.id!==ex){t(w.x1,w.y1);t(w.x2,w.y2)}});return best||[sn(x),sn(y)]}
+function dragObj(e,t,o){if(S.mode==="multi")return multiDown(e,t,o);const snap=JSON.parse(JSON.stringify(o));
+ drag(e,t,o.id,(dx,dy)=>{if(t==="room"){const a=snap.pts[0];let mx=sn(a[0]+dx)-a[0],my=sn(a[1]+dy)-a[1];S.hint=null;
+   const f=cornerFind(snap.pts.map(p=>[p[0]+mx,p[1]+my]),o.id);if(f){const b0=snap.pts[f.i];mx=f.q[0]-b0[0];my=f.q[1]-b0[1];S.hint=f.q}
+   o.pts=snap.pts.map(p=>[p[0]+mx,p[1]+my])}
+  else if(t==="op"){const q=nearEdge([snap.x+dx,snap.y+dy],S.rooms,1500);if(q){o.x=q.x;o.y=q.y;o.ang=q.ang}else{o.x=sn(snap.x+dx);o.y=sn(snap.y+dy)}}
+  else if(t==="beam"||t==="wall"){const mx=sn(snap.x1+dx)-snap.x1,my=sn(snap.y1+dy)-snap.y1;o.x1=snap.x1+mx;o.y1=snap.y1+my;o.x2=snap.x2+mx;o.y2=snap.y2+my}
+  else if(t==="wire"){const mx=sn(dx),my=sn(dy);o.pts=snap.pts.map(q=>[q[0]+mx,q[1]+my])}
+  else{o.x=sn(snap.x+dx);o.y=sn(snap.y+dy)}})}
+const placing=()=>NEWM.includes(S.mode)||S.mode==="split"||S.mode==="legend"||S.mode.startsWith("y:")||WIREM.includes(S.mode)||!!D[S.mode]||!!C[S.mode]||S.mode==="wall"||S.mode==="note";
+function addObj(t,o){o.id=S.id++;S[t+"s"].push(o);S.sel={t,id:o.id};draw()}
+function createDrag(e){const m=S.mode,p0=pt(e),sp=q=>{const f=cornerFind([[q.x,q.y]],null);return f?f.q.slice():[sn(q.x),sn(q.y)]},a=sp(p0);
+ const pv=m==="nroom"?el("rect",{x:a[0],y:a[1],width:0,height:0,fill:"none",stroke:"var(--ac)","stroke-width":25,"stroke-dasharray":"100 80","pointer-events":"none"}):el("line",{x1:a[0],y1:a[1],x2:a[0],y2:a[1],stroke:"var(--ac)","stroke-width":40,"stroke-dasharray":"100 80","pointer-events":"none"});
+ const mv=ev=>{const b=sp(pt(ev));if(m==="nroom"){pv.setAttribute("x",Math.min(a[0],b[0]));pv.setAttribute("y",Math.min(a[1],b[1]));pv.setAttribute("width",Math.abs(b[0]-a[0]));pv.setAttribute("height",Math.abs(b[1]-a[1]))}else{pv.setAttribute("x2",b[0]);pv.setAttribute("y2",b[1])}};
+ const up=ev=>{removeEventListener("pointermove",mv);removeEventListener("pointerup",up);const b=sp(pt(ev));
+  if(m==="nroom"){let x0,y0,x1,y1;if(Math.abs(b[0]-a[0])<300||Math.abs(b[1]-a[1])<300){x0=a[0];y0=a[1];x1=x0+4000;y1=y0+3000}else{x0=Math.min(a[0],b[0]);y0=Math.min(a[1],b[1]);x1=Math.max(a[0],b[0]);y1=Math.max(a[1],b[1])}
+   addObj("room",{name:"部屋"+S.id,ceil:2700,pts:[[x0,y0],[x1,y0],[x1,y1],[x0,y1]]})}
+  else{const L=Math.hypot(b[0]-a[0],b[1]-a[1])<300;addObj("beam",{x1:a[0],y1:a[1],x2:L?a[0]+4000:b[0],y2:L?a[1]:b[1],wd:300,drop:400})}};
+ addEventListener("pointermove",mv);addEventListener("pointerup",up)}
+function place(e){e.stopPropagation();const p=pt(e);
+ if(S.mode==="split"){splitTap(p);return}
+ if(S.mode==="legend"){addObj("note",{x:sn(p.x),y:sn(p.y),text:"凡例",lg:true});S.mode="sel";bar();return}
+ if(S.mode==="nroom"||S.mode==="nbeam"){createDrag(e);return}
+ if(S.mode==="nL"){const dx=sn(p.x)-1000,dy=sn(p.y)-1000;addObj("room",{name:"部屋"+S.id,ceil:2700,pts:[[1000,1000],[5000,1000],[5000,3000],[3000,3000],[3000,5000],[1000,5000]].map(q=>[q[0]+dx,q[1]+dy])});return}
+ if(S.mode==="ncol"){addObj("col",{x:sn(p.x),y:sn(p.y),w:120,h:120,round:false});return}
+ if(S.mode==="nstair"){addObj("stair",{x:sn(p.x),y:sn(p.y),w:1200,len:3500,n:15,rise:180,tread:250,rot:0});return}
+ if(S.mode==="nstairL"){addObj("stair",{x:sn(p.x),y:sn(p.y),shape:"L",w:1200,len:3000,len2:2400,n:14,rise:180,tread:250,rot:0});return}
+ if(S.mode==="nstairU"){addObj("stair",{x:sn(p.x),y:sn(p.y),shape:"U",w:1200,len:3500,n:16,rise:180,tread:250,rot:0});return}
+ if(S.mode==="nstairS"){addObj("stair",{x:sn(p.x),y:sn(p.y),shape:"S",w:1600,len:1600,n:12,rise:180,tread:250,rot:0});return}
+ if(S.mode==="vadd"){const r=find();if(!r||S.sel.t!=="room")return;let bi=0,bd=1e9,bp=null;
+  r.pts.forEach((a,i)=>{const b=r.pts[(i+1)%r.pts.length],dx=b[0]-a[0],dy=b[1]-a[1],l2=dx*dx+dy*dy||1;
+   const u=Math.max(0,Math.min(1,((p.x-a[0])*dx+(p.y-a[1])*dy)/l2)),q=[a[0]+u*dx,a[1]+u*dy],d=Math.hypot(p.x-q[0],p.y-q[1]);
+   if(d<bd){bd=d;bi=i;bp=q}});r.pts.splice(bi+1,0,[sn(bp[0]),sn(bp[1])]);draw();return}
+ if(S.mode==="wall"){const q=snapPt(p.x,p.y);if(S.ws&&hy(S.ws,q)>1)S.walls.push({id:S.id++,x1:S.ws[0],y1:S.ws[1],x2:q[0],y2:q[1]});S.ws=q;draw();return}
+ if(S.mode==="note"){const o={id:S.id++,x:sn(p.x),y:sn(p.y),text:"コメント"};S.notes.push(o);S.sel={t:"note",id:o.id};draw();return}
+ if(D[S.mode]){const n=nearEdge([p.x,p.y],S.rooms,1500),o={id:S.id++,type:S.mode,...D[S.mode],flip:false,x:n?n.x:sn(p.x),y:n?n.y:sn(p.y),ang:n?n.ang:0};S.ops.push(o);S.sel={t:"op",id:o.id};draw();return}
+ if(S.mode.startsWith("y:")){const t=S.mode.slice(2);if(symDef(t)){const o={id:S.id++,type:t,x:sn(p.x),y:sn(p.y)};if(t==="hk_zone"||t==="zone")o.zn=1;S.marks.push(o);S.sel={t:"mark",id:o.id};draw()}return}
+ if(WIREM.includes(S.mode)){wireBlank(p);return}
+ if(C[S.mode]){S.marks.push({id:S.id++,type:S.mode,x:sn(p.x),y:sn(p.y)});draw()}}
+// 室名の自動調整: 部屋の中で、記号・寸法・配線と重ならない位置と大きさを選ぶ
+function fitLab(r,lb,cx,cy,k,ln){
+ const split=ln.length===1&&rn(r)?[rn(r),ln[0].slice(ln[0].lastIndexOf(" ")+1)]:null;
+ if(r.lx||r.ly||r.lk)return{cx,cy,k:k*(r.lk||1),ln:r.al&&split?split:ln};
+ const ob=[],box=(x,y,w,h,wt)=>ob.push([x-w/2,y-h/2,x+w/2,y+h/2,wt]);
+ S.marks.forEach(m=>{const km=FSK(m),R=symDef(m.type)?Math.max(...symBoxU(m))*SYM_S*km/2+60:260*km;box(m.x,m.y,R*2,R*2,10)});
+ r.pts.forEach((a,i)=>{const b=r.pts[(i+1)%r.pts.length],d=240*(S.fs||1)*(r.ds||1);box((a[0]+b[0])/2,(a[1]+b[1])/2-d*.35,d*3,d,3)});
+ S.wires.forEach(w=>{const p=wirePts(w);p.slice(1).forEach((q,i)=>{const a=p[i],n=Math.ceil(Math.hypot(q[0]-a[0],q[1]-a[1])/250);for(let t=0;t<=n;t++)box(a[0]+(q[0]-a[0])*t/(n||1),a[1]+(q[1]-a[1])*t/(n||1),100,100,1)})});
+ const xs=r.pts.map(p=>p[0]),ys=r.pts.map(p=>p[1]),x0=Math.min(...xs),y0=Math.min(...ys),W=Math.max(...xs)-x0,H=Math.max(...ys)-y0,z=S.zv&&r.zone;
+ let best=null;
+ for(const f of [1,.85,.7,.6,.5]){for(const L of split?[ln,split]:[ln]){const q=k*f,w=Math.max(...L.map(t=>[...t].reduce((a,c)=>a+(c.charCodeAt(0)>255?330:190)*q,0)))+(z?560*q:0),h=Math.max(L.length*400*q,z?470*q:0);
+   for(let i=1;i<20;i++)for(let j=1;j<20;j++){const x=x0+W*i/20,y=y0+H*j/20,c=[x-w/2,y-h/2,x+w/2,y+h/2];
+    let v=[[c[0],c[1]],[c[2],c[1]],[c[0],c[3]],[c[2],c[3]],[x,y]].filter(p=>!pip(p,r.pts)).length*1e7;
+    for(const o of ob){const dx=Math.min(c[2],o[2])-Math.max(c[0],o[0]),dy=Math.min(c[3],o[3])-Math.max(c[1],o[1]);if(dx>0&&dy>0)v+=dx*dy*o[4]}
+    const score=v+Math.hypot(x-lb[0],y-lb[1])*(1-f*.5)+(1-f)*9e5+(L===split?5e3:0);
+    if(!best||score<best.score)best={score,cx:x+(z?280*q:0),cy:y,k:q,ln:L,f,al:L===split}}}}
+ return best}
+function draw(keep){cv.innerHTML="";clampView();cv.setAttribute("viewBox",`${S.px} ${S.py} ${16000/S.zoom} ${10000/S.zoom}`);
+ const gk=Math.max(1,.5/S.zoom);for(let i=0;i<=WW;i+=1000)el("line",{x1:i,y1:0,x2:i,y2:WH,stroke:"var(--bd)","stroke-width":(i%5000?8:20)*gk});
+ for(let i=0;i<=WH;i+=1000)el("line",{x1:0,y1:i,x2:WW,y2:i,stroke:"var(--bd)","stroke-width":(i%5000?8:20)*gk});
+ if(S.ghost){const o=S.fl[S.cur>0?S.cur-1:1];if(o){const g={fill:"none",stroke:"var(--mu)","stroke-width":25,"stroke-dasharray":"150 150","stroke-opacity":.7,"pointer-events":"none"};
+  o.rooms.forEach(r=>el("polygon",{points:r.pts.map(p=>p.join(",")).join(" "),...g}));
+  o.cols.forEach(c=>c.round?el("circle",{cx:c.x,cy:c.y,r:c.w/2,...g}):el("rect",{x:c.x-c.w/2,y:c.y-c.h/2,width:c.w,height:c.h,...g}));
+  (o.stairs||[]).forEach(a=>{const bx=stairBox(a),q=(a.rot||0)%2,sw=q?bx[1]:bx[0],sh=q?bx[0]:bx[1];el("rect",{x:a.x-sw/2,y:a.y-sh/2,width:sw,height:sh,...g})})}}
+ S.rooms.forEach(r=>{const s=isSel("room",r.id),n=r.pts.length;
+  const g=el("polygon",{points:r.pts.map(p=>p.join(",")).join(" "),fill:s?"var(--rs)":"var(--rm)",stroke:"var(--tx)","stroke-width":s?60:35,"stroke-linejoin":"round","fill-opacity":.9});
+  g.onpointerdown=e=>{if(S.mode==="sel"||S.mode==="multi")dragObj(e,"room",r);else{if(S.mode!=="wall"&&S.mode!=="note")S.sel={t:"room",id:r.id};place(e)}};
+  if(S.zv&&r.zone){g.setAttribute("fill",zc(r.zone));g.setAttribute("fill-opacity",.5);g.setAttribute("stroke",zc(r.zone));g.setAttribute("stroke-width",s?70:55)}
+  let k=FSK(r),kd=(S.fs||1)*(r.ds||1),lb=labelBase(r),cx=lb[0]+(r.lx||0),cy=lb[1]+(r.ly||0),ln=String(r.name||"").split("\n"),ar=area(r).toFixed(2)+"㎡"+(r.ex?"(不算入)":"");ln[ln.length-1]=(ln[ln.length-1]?ln[ln.length-1]+" ":"")+ar;
+  const AF=fitLab(r,lb,cx,cy,k,ln);({cx,cy,k,ln}=AF);
+  if(S.zv&&r.zone){const cw0=t=>[...t].reduce((a,ch)=>a+(ch.charCodeAt(0)>255?330*k:190*k),0),bx=cx-Math.max(...ln.map(cw0))/2-300*k,by=cy-(ln.length-1)*400*k/2-90*k;el("circle",{cx:bx,cy:by,r:230*k,fill:zc(r.zone),stroke:"#fff","stroke-width":30,"pointer-events":"none"});el("text",{x:bx,y:by+95*k,"text-anchor":"middle","font-size":(String(r.zone).length>1?230:290)*k,"font-weight":"bold",fill:"#fff","pointer-events":"none"}).textContent=r.zone}
+  const LH=400*k,ty=cy-(ln.length-1)*LH/2+110*k,tx=el("text",{x:cx,y:ty,"text-anchor":"middle","font-size":330*k,fill:"var(--tx)","pointer-events":"none"});
+  ln.forEach((t,i)=>{const sp=document.createElementNS(NS,"tspan");sp.setAttribute("x",cx);if(i)sp.setAttribute("dy",LH);sp.textContent=t;tx.appendChild(sp)});
+  if(s&&S.sel&&S.mode==="sel"){const cw=t=>[...t].reduce((a,ch)=>a+(ch.charCodeAt(0)>255?330*k:190*k),0),W=Math.max(...ln.map(cw))+300*k,H=ln.length*LH+100*k;
+   const rc=el("rect",{x:cx-W/2,y:cy-(ln.length-1)*LH/2-LH/2-20*k,width:W,height:H,fill:"transparent",stroke:"var(--ac)","stroke-width":14,"stroke-dasharray":"60 40",rx:40});
+   rc.style.cursor="move";rc.onpointerdown=e=>{const b={x:cx-lb[0],y:cy-lb[1]};drag(e,"room",r.id,(dx,dy)=>{if(!dx&&!dy)return;const nx=sn(b.x+dx),ny=sn(b.y+dy);if(pip([lb[0]+nx,lb[1]+ny],r.pts)){r.lx=nx;r.ly=ny;if(AF.f){r.lk=AF.f;r.al=AF.al}}})}}
+  r.pts.forEach((a,i)=>{const b=r.pts[(i+1)%n];el("text",{x:(a[0]+b[0])/2,y:(a[1]+b[1])/2,"text-anchor":"middle","font-size":240*kd,fill:"var(--mu)","pointer-events":"none"}).textContent=Math.round(hy(a,b))})});
+ S.stairs.forEach(a=>{const s=isSel("stair",a.id),g=el("g",{transform:`translate(${a.x} ${a.y}) rotate(${(a.rot||0)*90}) scale(${a.mir?-1:1} 1)`});drawStair(a,g,s);
+  g.onpointerdown=e=>{if(S.mode==="sel"||S.mode==="multi")dragObj(e,"stair",a);else pm(e)};
+  if(S.zv&&a.zone){const kk=S.fs||1;el("circle",{cx:a.x,cy:a.y,r:230*kk,fill:zc(a.zone),stroke:"#fff","stroke-width":30,"pointer-events":"none"});el("text",{x:a.x,y:a.y+95*kk,"text-anchor":"middle","font-size":(String(a.zone).length>1?230:290)*kk,"font-weight":"bold",fill:"#fff","pointer-events":"none"}).textContent=a.zone}});
+ S.walls.forEach(w=>{const kw=FSK(w),s=isSel("wall",w.id),L=Math.round(hy([w.x1,w.y1],[w.x2,w.y2]));
+  el("line",{x1:w.x1,y1:w.y1,x2:w.x2,y2:w.y2,stroke:s?"var(--ac)":"var(--tx)","stroke-width":s?90:60,"stroke-linecap":"round"});
+  el("line",{x1:w.x1,y1:w.y1,x2:w.x2,y2:w.y2,stroke:"transparent","stroke-width":350}).onpointerdown=e=>{if(S.mode==="sel"||S.mode==="multi")dragObj(e,"wall",w);else pm(e)}});
+ S.beams.forEach(b=>{const s=isSel("beam",b.id);
+  const l=el("line",{x1:b.x1,y1:b.y1,x2:b.x2,y2:b.y2,stroke:"var(--bm)","stroke-opacity":s?.8:.55,"stroke-width":Math.max(b.wd,120),"stroke-dasharray":"400 150"});
+  l.onpointerdown=e=>{if(S.mode==="sel"||S.mode==="multi")dragObj(e,"beam",b);else pm(e)}});
+ S.cols.forEach(c=>{const s=isSel("col",c.id),a={fill:"var(--cl)",stroke:s?"var(--ac)":"var(--tx)","stroke-width":s?60:25};
+  const x=c.round?el("circle",{cx:c.x,cy:c.y,r:c.w/2,...a}):el("rect",{x:c.x-c.w/2,y:c.y-c.h/2,width:c.w,height:c.h,...a});
+  const hw=Math.max(c.w,400),hh=Math.max(c.h,400);el("rect",{x:c.x-hw/2,y:c.y-hh/2,width:hw,height:hh,fill:"transparent"}).onpointerdown=e=>{if(S.mode==="sel"||S.mode==="multi")dragObj(e,"col",c);else pm(e)}});
+ S.ops.forEach(o=>{const s=isSel("op",o.id),hw=o.w/2,sc=o.flip?-1:1,g=el("g",{transform:`translate(${o.x} ${o.y}) rotate(${o.ang*180/Math.PI}) scale(${(SL.includes(o.type)?o.flip:o.mir)?-1:1} 1)`});
+  el("rect",{x:-hw,y:-90,width:o.w,height:180,fill:"var(--sf)"},g);
+  if(o.type==="door")el("path",{d:`M ${-hw} 0 L ${-hw} ${-sc*o.w} A ${o.w} ${o.w} 0 0 ${sc>0?1:0} ${hw} 0`,fill:"none",stroke:"var(--tx)","stroke-width":25},g);
+  else if(o.type==="dbl"){const P=d=>el("path",{d,fill:"none",stroke:"var(--tx)","stroke-width":25},g),sw=sc>0?1:0;
+   P(`M ${-hw} 0 L ${-hw} ${-sc*hw} A ${hw} ${hw} 0 0 ${sw} 0 0`);P(`M ${hw} 0 L ${hw} ${-sc*hw} A ${hw} ${hw} 0 0 ${1-sw} 0 0`)}
+  else if(o.type==="oya"){const P=d=>el("path",{d,fill:"none",stroke:"var(--tx)","stroke-width":25},g),sw=sc>0?1:0,b=o.w*2/3,m=o.w/3;
+   P(`M ${-hw} 0 L ${-hw} ${-sc*b} A ${b} ${b} 0 0 ${sw} ${-hw+b} 0`);P(`M ${hw} 0 L ${hw} ${-sc*m} A ${m} ${m} 0 0 ${1-sw} ${hw-m} 0`)}
+  else if(o.type==="fold1"){const p=o.w/2,y=-sc*p*0.866;
+   el("polyline",{points:`${-hw},0 ${-hw+p/2},${y} 0,0`,fill:"none",stroke:"var(--tx)","stroke-width":25,"stroke-linejoin":"round"},g);
+   el("line",{x1:-hw,y1:0,x2:hw,y2:0,stroke:"var(--mu)","stroke-width":15,"stroke-dasharray":"60 60"},g)}
+  else if(o.type==="fold2"){const p=o.w/4,y=-sc*p*0.866,ln={fill:"none",stroke:"var(--tx)","stroke-width":25,"stroke-linejoin":"round"};
+   el("polyline",{points:`${-hw},0 ${-hw+p/2},${y} ${-hw+p},0`,...ln},g);el("polyline",{points:`${hw},0 ${hw-p/2},${y} ${hw-p},0`,...ln},g);
+   el("line",{x1:-hw,y1:0,x2:hw,y2:0,stroke:"var(--mu)","stroke-width":15,"stroke-dasharray":"60 60"},g)}
+  else if(o.type==="bay"){const d=o.d||450,y1=-sc*d;
+   el("polyline",{points:`${-hw},0 ${-hw},${y1} ${hw},${y1} ${hw},0`,fill:"none",stroke:"var(--tx)","stroke-width":25,"stroke-linejoin":"round"},g);
+   [50,140].forEach(k=>el("line",{x1:-hw+50,y1:y1+sc*k,x2:hw-50,y2:y1+sc*k,stroke:"#2e90fa","stroke-width":30},g));
+   el("line",{x1:-hw,y1:0,x2:hw,y2:0,stroke:"#2e90fa","stroke-width":20},g)}
+  else if(o.type==="open"){const ln={stroke:"var(--tx)","stroke-width":25};
+   el("line",{x1:-hw,y1:-130,x2:-hw,y2:130,...ln},g);el("line",{x1:hw,y1:-130,x2:hw,y2:130,...ln},g);
+   el("line",{x1:-hw,y1:0,x2:hw,y2:0,stroke:"var(--mu)","stroke-width":15,"stroke-dasharray":"60 60"},g)}
+  else if(o.type==="slide"){const a={fill:"var(--sf)",stroke:"var(--tx)","stroke-width":20},d={fill:"none",stroke:"var(--mu)","stroke-width":15,"stroke-dasharray":"60 60"};
+   el("rect",{x:-hw,y:-125,width:o.w,height:55,...a},g);el("rect",{x:hw,y:-125,width:o.w,height:55,...d},g)}
+  else if(o.type==="hik"){const a={fill:"var(--sf)",stroke:"var(--tx)","stroke-width":20};el("rect",{x:-hw,y:-70,width:hw+60,height:60,...a},g);el("rect",{x:-60,y:10,width:hw+60,height:60,...a},g)}
+  else if(o.type==="wake"){const a={fill:"var(--sf)",stroke:"var(--tx)","stroke-width":20},d={fill:"none",stroke:"var(--mu)","stroke-width":15,"stroke-dasharray":"60 60"};
+   el("rect",{x:-hw,y:-30,width:hw,height:60,...a},g);el("rect",{x:0,y:-30,width:hw,height:60,...a},g);
+   el("rect",{x:-o.w,y:-125,width:hw,height:55,...d},g);el("rect",{x:hw,y:-125,width:hw,height:55,...d},g)}
+  else if(o.type==="komi"){const a={fill:"var(--sf)",stroke:"var(--tx)","stroke-width":20},d={fill:"none",stroke:"var(--mu)","stroke-width":15,"stroke-dasharray":"60 60"};
+   el("rect",{x:-hw,y:-30,width:o.w,height:60,...a},g);el("rect",{x:hw,y:-60,width:o.w,height:120,...d},g);el("rect",{x:hw,y:-30,width:o.w,height:60,...d},g)}
+  else{[-70,70].forEach(y=>el("line",{x1:-hw,y1:y,x2:hw,y2:y,stroke:"#2e90fa","stroke-width":30},g));el("line",{x1:-hw,y1:0,x2:hw,y2:0,stroke:"#2e90fa","stroke-width":20},g)}
+  if(s){const bd=o.type==="bay"?(o.d||450):0;el("rect",{x:-hw-40,y:sc>0?-130-bd:-130,width:o.w+80,height:260+bd,fill:"none",stroke:"var(--ac)","stroke-width":40},g)}
+  el("rect",{x:-hw,y:(o.type==="bay"&&sc>0)?-300-(o.d||450):-300,width:o.w,height:600+(o.type==="bay"?(o.d||450):0),fill:"transparent"},g).onpointerdown=e=>{if(S.mode==="sel"||S.mode==="multi")dragObj(e,"op",o);else pm(e)}});
+ S.wires.forEach(w=>{const Pp=wirePts(w);if(Pp.length<2)return;const s=isSel("wire",w.id),k=FSK(w),col=w.c||"var(--tx)",g=el("g",{}),d=roundD(Pp,WR);
+  if(s)el("path",{d,fill:"none",stroke:"var(--ac)","stroke-opacity":.28,"stroke-width":150*k,"stroke-linecap":"round","stroke-linejoin":"round"},g);
+  const pl=el("path",{d,fill:"none",stroke:col,"stroke-width":26*k,"stroke-linecap":"round","stroke-linejoin":"round"},g);if(w.dsh)pl.setAttribute("stroke-dasharray",`${150*k} ${90*k}`);
+  const tk=wireTicks(Pp,w.core,k);if(tk)el("path",{d:tk,fill:"none",stroke:col,"stroke-width":26*k,"stroke-linecap":"round"},g);
+  if(w.label){let bi=1,bl=-1;for(let q=1;q<Pp.length;q++){const l=Math.hypot(Pp[q][0]-Pp[q-1][0],Pp[q][1]-Pp[q-1][1]);if(l>bl){bl=l;bi=q}}el("text",{x:(Pp[bi-1][0]+Pp[bi][0])/2,y:(Pp[bi-1][1]+Pp[bi][1])/2-190*k,"text-anchor":"middle","font-size":240*k,fill:col,"pointer-events":"none"},g).textContent=w.label}
+  const hit=el("path",{d,fill:"none",stroke:"transparent","stroke-width":260,"stroke-linecap":"round","stroke-linejoin":"round"},g);
+  hit.onpointerdown=e=>{if(S.mode==="sel"||S.mode==="multi")dragObj(e,"wire",w);else pm(e)};
+  if(s&&S.sel&&S.sel.t==="wire")w.pts.forEach((q,i)=>{if((i===0&&w.a)||(i===w.pts.length-1&&w.b))return;const h=el("circle",{cx:Pp[i][0],cy:Pp[i][1],r:190,fill:"#fff",stroke:"var(--ac)","stroke-width":40});h.style.cursor="move";
+   h.onpointerdown=e=>{if(placing()){place(e);return}drag(e,"wire",w.id,(dx,dy)=>{w.pts[i]=[sn(Pp[i][0]+dx),sn(Pp[i][1]+dy)]})}})});
+ S.marks.forEach(m=>{const km=FSK(m),g=el("g",{}),sd=symDef(m.type),sel=isSel("mark",m.id);
+  if(sd){const s=SYM_S*km,lw=Math.max(10,s*.06),bx=symBoxU(m),Rr=Math.max(bx[0],bx[1])*s/2*1.05+60;
+   const gi=el("g",{transform:`rotate(${m.r||0} ${m.x} ${m.y})`},g);gi.innerHTML=symSvg(m,m.x,m.y,s,lw,m.c);
+   if(m.term&&grp(m.type)==="kan")el("text",{x:m.x+Rr*.7,y:m.y-Rr*.35,"font-size":Math.max(220,Rr*1.1),fill:m.c||"#1c2430","pointer-events":"none"},g).textContent="Ω";
+   if(sel)el("circle",{cx:m.x,cy:m.y,r:Rr,fill:"none",stroke:"var(--ac)","stroke-width":30,"stroke-dasharray":"80 60","pointer-events":"none"},g);
+   el("circle",{cx:m.x,cy:m.y,r:Rr,fill:"transparent"},g)}
+  else{el("circle",{cx:m.x,cy:m.y,r:260*km,fill:C[m.type],stroke:sel?"var(--tx)":"#fff","stroke-width":40},g);
+   el("text",{x:m.x,y:m.y+110*km,"text-anchor":"middle","font-size":300*km,fill:"#fff","pointer-events":"none"},g).textContent=L[m.type]}
+  g.onpointerdown=e=>{if(WIREM.includes(S.mode)){wireMark(e,m);return}if(S.mode==="sel"||S.mode==="multi")dragObj(e,"mark",m);else pm(e)}});
+ S.notes.forEach(t=>{if(t.lg){drawLegend(t);return}const kn=FSK(t),w=([...t.text].reduce((a,ch)=>a+(ch.charCodeAt(0)<256?.55:1)*300,0)+300)*kn,s=isSel("note",t.id),g=el("g",{});
+  el("rect",{x:t.x,y:t.y-330*kn,width:w,height:480*kn,rx:60,fill:"var(--sf)",stroke:s?"var(--ac)":"var(--bm)","stroke-width":s?50:30},g);
+  el("text",{x:t.x+150*kn,y:t.y,"font-size":300*kn,fill:"var(--tx)","pointer-events":"none"},g).textContent=t.text;
+  g.onpointerdown=e=>{if(S.mode==="sel"||S.mode==="multi")dragObj(e,"note",t);else if(S.mode==="note"){e.stopPropagation();S.sel={t:"note",id:t.id};draw()}else pm(e)}});
+ const o=find();
+ if(o&&S.sel.t==="room")o.pts.forEach((p,i)=>{const h=el("circle",{cx:p[0],cy:p[1],r:220,fill:"var(--sf)",stroke:"var(--ac)","stroke-width":50});
+  h.onpointerdown=e=>{if(placing()){place(e);return}if(S.mode==="vdel"){e.stopPropagation();if(o.pts.length>3){o.pts.splice(i,1);draw()}}
+   else{const N=o.pts.length,base=o.pts.map(A=>[A[0],A[1]]),keep=o.k90!==false&&N>=4;
+    drag(e,"room",o.id,(dx,dy)=>{let v=[sn(base[i][0]+dx),sn(base[i][1]+dy)];S.hint=null;{const f=cornerFind([v],o.id);if(f){v=f.q.slice();S.hint=f.q}}
+     if(!keep){o.pts[i]=v;return}
+     const d=[v[0]-base[i][0],v[1]-base[i][1]],ui=(i+N-1)%N,wi=(i+1)%N,np=base.map(A=>[A[0],A[1]]);np[i]=v;
+     const sh=(ai,bi,ci)=>{const ex=base[bi][0]-base[ai][0],ey=base[bi][1]-base[ai][1],L2=ex*ex+ey*ey;if(!L2)return true;
+      const k=(d[0]*ex+d[1]*ey)/L2,px=Math.round(d[0]-k*ex),py=Math.round(d[1]-k*ey);np[ci]=[base[ci][0]+px,base[ci][1]+py];return true};
+     sh(ui,i,ui);sh(i,wi,wi);
+     const a=[base[i][0]-base[ui][0],base[i][1]-base[ui][1]],b=[base[wi][0]-base[i][0],base[wi][1]-base[i][1]];
+     if((np[i][0]-np[ui][0])*a[0]+(np[i][1]-np[ui][1])*a[1]<=0||(np[wi][0]-np[i][0])*b[0]+(np[wi][1]-np[i][1])*b[1]<=0)return;
+     o.pts=np})}}});
+ if(o&&(S.sel.t==="beam"||S.sel.t==="wall"))[["x1","y1"],["x2","y2"]].forEach(([xk,yk])=>{const h=el("circle",{cx:o[xk],cy:o[yk],r:220,fill:"var(--sf)",stroke:"var(--ac)","stroke-width":50});
+  h.onpointerdown=e=>{if(placing()){place(e);return}const a=[o[xk],o[yk]];const tt=S.sel.t;drag(e,tt,o.id,(dx,dy)=>{const q=tt==="wall"?snapPt(a[0]+dx,a[1]+dy,o.id):[sn(a[0]+dx),sn(a[1]+dy)];o[xk]=q[0];o[yk]=q[1]})}});
+ if(S.ws)el("circle",{cx:S.ws[0],cy:S.ws[1],r:160,fill:"var(--ac)","pointer-events":"none"});
+ if(S.wf&&WIREM.includes(S.mode)){const a0=wireStartPt();if(a0){const pp=[a0].concat(S.wf.via),e=pp[pp.length-1];el("polyline",{points:pp.map(q=>q.join(",")).join(" "),fill:"none",stroke:"#e8590c","stroke-width":30,"stroke-dasharray":"100 70","pointer-events":"none"});el("line",{id:"wpv",x1:e[0],y1:e[1],x2:e[0],y2:e[1],stroke:"#e8590c","stroke-width":24,"stroke-dasharray":"60 60","pointer-events":"none"});el("circle",{cx:a0[0],cy:a0[1],r:240,fill:"#e8590c","fill-opacity":.3,stroke:"#e8590c","stroke-width":30,"pointer-events":"none"})}}
+ if(S.sp&&S.mode==="split"){el("line",{id:"spl",x1:S.sp.pt[0],y1:S.sp.pt[1],x2:S.sp.pt[0],y2:S.sp.pt[1],stroke:"#e8590c","stroke-width":40,"stroke-dasharray":"120 80","pointer-events":"none"});el("circle",{cx:S.sp.pt[0],cy:S.sp.pt[1],r:260,fill:"#e8590c","fill-opacity":.35,stroke:"#e8590c","stroke-width":40,"pointer-events":"none"})}
+ if(S.hint)el("circle",{cx:S.hint[0],cy:S.hint[1],r:320,fill:"none",stroke:"#12b76a","stroke-width":50,"pointer-events":"none"});
+ cv.onpointerdown=e=>{if(S.mode==="multi"){rubber(e)}else if(S.mode==="sel"||S.mode==="vdel"){S.sel=null;draw();panStart(e)}else place(e)};
+ if(!keep){panel();save()}}
+function decorate(root){root.querySelectorAll("input").forEach(i=>{if(i.disabled||i.dataset.cx||["checkbox","radio","button"].includes(i.type))return;i.dataset.cx=1;
+ const w=document.createElement("span");w.className="ib";i.parentNode.insertBefore(w,i);w.appendChild(i);
+ const b=document.createElement("button");b.type="button";b.className="cx";b.textContent="×";b.setAttribute("aria-label","入力を消去");
+ b.onclick=()=>{i.value="";i.dispatchEvent(new Event("input",{bubbles:true}));i.focus()};w.appendChild(b)})}
+function num(id,v,u){return `<input type="number" id="${id}" value="${v}">${u||""}`}
+function copyItems(items,fi){sync();const f=S.fl[fi];let n=0;const map={};items.forEach(({t,o})=>{if(t==="mark")map[o.id]=S.id++});
+ items.forEach(({t,o})=>{const c=JSON.parse(JSON.stringify(o));
+  if(t==="wire"){c.pts=wirePts(o).map(q=>q.slice());c.a=o.a&&map[o.a]?map[o.a]:null;c.b=o.b&&map[o.b]?map[o.b]:null;c.id=S.id++}
+  else c.id=t==="mark"?map[o.id]:S.id++;
+  if(t==="room"||t==="stair")delete c.zone;f[KEY[t]].push(c);n++});return n}
+function selItems(){let items=[];if(S.mode==="multi"){const L=LST();items=S.multi.map(m=>({t:m.t,o:L[m.t].find(x=>x.id===m.id)})).filter(x=>x.o)}else if(S.sel){const o=find();if(o)items=[{t:S.sel.t,o}]}return items}
+function dupItems(items,dx,dy,onlyOps){const L=LST(),map={},out=[];items.forEach(({t,o})=>{if(t==="mark")map[o.id]=S.id++});
+ items.forEach(({t,o})=>{const c=JSON.parse(JSON.stringify(o));
+  if(t==="wire"){c.pts=wirePts(o).map(q=>[q[0]+dx,q[1]+dy]);c.a=o.a&&map[o.a]?map[o.a]:null;c.b=o.b&&map[o.b]?map[o.b]:null;c.id=S.id++}
+  else{c.id=t==="mark"?map[o.id]:S.id++;
+   if(t==="room"){c.pts=c.pts.map(q=>[q[0]+dx,q[1]+dy]);delete c.zone;delete c.lx;delete c.ly}
+   else if(t==="beam"||t==="wall"){c.x1+=dx;c.y1+=dy;c.x2+=dx;c.y2+=dy}
+   else if(t==="op"&&onlyOps){const a=o.ang||0,d=o.w+200;c.x=Math.round(o.x+d*Math.cos(a));c.y=Math.round(o.y+d*Math.sin(a))}
+   else{c.x+=dx;c.y+=dy;if(t==="stair")delete c.zone}}
+  L[t].push(c);out.push({t,id:c.id})});return out}
+function dupSel(){const items=selItems();if(!items.length){st("複製する項目を選んでください");return}
+ const out=dupItems(items,600,600,items.every(x=>x.t==="op"));if(S.mode==="multi")S.multi=out;else S.sel=out[0];draw();
+ st(`${out.length}件を同じ階に複製しました(少しずらして置いています。ドラッグで動かせます)`)}
+function copyRow(){let items=[];if(S.mode==="multi"){const L=LST();items=S.multi.map(m=>({t:m.t,o:L[m.t].find(x=>x.id===m.id)})).filter(x=>x.o)}else if(S.sel){const o=find();if(o)items=[{t:S.sel.t,o}]}
+ if(!items.length)return;const d0=document.createElement("div");d0.className="row";d0.style.cssText="width:100%;margin-top:6px";d0.appendChild(document.createTextNode(`選択中の${items.length}件を、この階で複製: `));const b0=document.createElement("button");b0.textContent="複製(少しずらして置く)";b0.onclick=dupSel;d0.appendChild(b0);$("edit").appendChild(d0);
+ const d=document.createElement("div");d.className="row";d.style.width="100%";d.style.marginTop="6px";d.appendChild(document.createTextNode(`選択中の${items.length}件を他の階へ複製: `));
+ FN.forEach((f,i)=>{if(i===S.cur)return;const b=document.createElement("button");b.textContent=f;b.onclick=()=>{const n=copyItems(items,i);draw();st(`${f}に${n}件を複製しました(同じ位置)。元に戻すには「編集」→「戻す」を選んでください`)};d.appendChild(b)});$("edit").appendChild(d)}
+function panel(){panel0();copyRow();fsMulti()}
+function panel0(){const o=find(),ed=$("edit"),t=S.sel&&S.sel.t;
+ if(S.mode==="multi"){ed.innerHTML=`複数選択: ${S.multi.length}件 <button id="m1">選択項目を削除</button> <button id="m2">選択解除</button> <button id="m3">この階をすべて選択</button><div class="mu" style="width:100%">項目をタップで追加/解除 ・ 選択した項目をドラッグでまとめて移動 ・ 空白部分のドラッグで範囲選択</div>`;
+  $("m1").onclick=delMulti;$("m2").onclick=()=>{S.multi=[];draw()};$("m3").onclick=()=>{S.multi=[];Object.entries(LST()).forEach(([t,a])=>a.forEach(x=>S.multi.push({t,id:x.id})));draw()};tbl();return}
+ if(t==="room"){const EH=`<div class="row" style="width:100%;margin:4px 0">`+o.pts.map((p,i)=>`<span>辺${i+1}${num("e"+i,Math.round(hy(p,o.pts[(i+1)%o.pts.length])),"mm")}</span>`).join("")+`</div>`;ed.innerHTML=`<span class="ib"><textarea class="nm" id="a0" rows="1" placeholder="部屋名(Enterで改行)"></textarea><button type="button" class="cx" id="a0x" aria-label="入力を消去">×</button></span> 天井高${num("a1",hc(o)?o.ceil:"","mm")}<span class="mu">(空欄=入力なし。ベランダ等)</span>${EH}<label><input type="checkbox" id="a2" ${o.ex?"checked":""}>延床面積に算入しない(バルコニー等)</label> <label><input type="checkbox" id="a3" ${o.k90===false?"":"checked"}>角度を保つ(直角など)</label>${o.lx||o.ly?' <button id="a4">名前・面積の位置を戻す</button>':""}${zoneRow()}${fsRow("名前・面積","fs",o)}${fsRow("辺の寸法","ds",o)}<div class="row" style="margin-top:6px">回転: <button id="r1">↺ 左90°</button> <button id="r2">↻ 右90°</button> 角度${num("r3","","")}° <button id="r4">回転</button> <label><input type="checkbox" id="r5" ${S.rotc===false?"":"checked"}>中の物(扉・窓・柱・設備など)も一緒に</label></div>`;
+  $("a0").value=o.name;{const g=()=>{const t=$("a0");t.style.height="auto";t.style.height=(t.scrollHeight+2)+"px"};g();$("a0").oninput=g;$("a0x").onclick=()=>{$("a0").value="";g();$("a0").dispatchEvent(new Event("change"))}}$("a0").onchange=()=>{o.name=$("a0").value;draw()};if($("a4"))$("a4").onclick=()=>{delete o.lx;delete o.ly;draw()};$("a1").onchange=()=>{const v=+$("a1").value;o.ceil=v>0?v:null;draw()};$("a2").onchange=()=>{o.ex=$("a2").checked;draw()};$("a3").onchange=()=>{o.k90=$("a3").checked;draw()};zoneBind(o);fsBind(o,"fs");fsBind(o,"ds");
+  $("r5").onchange=()=>{S.rotc=$("r5").checked};
+  $("r1").onclick=()=>{rotRoom(o,-90,$("r5").checked);draw()};$("r2").onclick=()=>{rotRoom(o,90,$("r5").checked);draw()};
+  $("r4").onclick=()=>{const d=+$("r3").value;if(!d||!isFinite(d)){st("回転する角度(度)を入力してください(右回りが+、左回りが−)");return}rotRoom(o,d,$("r5").checked);draw()};
+  o.pts.forEach((p,i)=>{const f=$("e"+i);if(!f)return;f.onchange=()=>{const N=o.pts.length,pp=o.pts[i],qi=(i+1)%N,q=o.pts[qi],Ln=hy(pp,q),n=+f.value;if(!Ln||!n||n<0){draw();return}
+   const dx=Math.round(pp[0]+(q[0]-pp[0])*n/Ln)-q[0],dy=Math.round(pp[1]+(q[1]-pp[1])*n/Ln)-q[1];if(!dx&&!dy)return;
+   const ux=q[0]-pp[0],uy=q[1]-pp[1];let k=qi,found=-1;const keep=o.k90!==false;
+   for(let c=0;keep&&c<N-1;c++){const A=o.pts[k],B=o.pts[(k+1)%N],vx=B[0]-A[0],vy=B[1]-A[1];if(Math.abs(ux*vy-uy*vx)<=0.02*Math.hypot(ux,uy)*Math.hypot(vx,vy)){found=k;break}k=(k+1)%N}
+   const idx=[];if(found<0)idx.push(qi);else for(let m=qi;;m=(m+1)%N){idx.push(m);if(m===found)break}
+   const np=o.pts.map(A=>[A[0],A[1]]);idx.forEach(m=>{np[m]=[np[m][0]+dx,np[m][1]+dy]});
+   if(found>=0){const A=o.pts[found],B=o.pts[(found+1)%N],A2=np[found],B2=np[(found+1)%N];if((B2[0]-A2[0])*(B[0]-A[0])+(B2[1]-A2[1])*(B[1]-A[1])<=0){st("この辺を変えると、隣の辺の長さが0以下になるため変更できません");draw();return}}
+   if(!keep&&hy(np[qi],np[(qi+1)%N])<1){st("この辺を変えると、隣の辺の長さが0になるため変更できません");draw();return}
+   o.pts=np;draw()}})}
+ else if(t==="col"){ed.innerHTML=`柱 幅${num("c1",o.w,"mm")} 奥行${num("c2",o.h,"mm")} <label><input type="checkbox" id="c3" ${o.round?"checked":""}>丸柱</label>`;
+  $("c1").onchange=()=>{o.w=+$("c1").value||o.w;draw()};$("c2").onchange=()=>{o.h=+$("c2").value||o.h;draw()};$("c3").onchange=()=>{o.round=$("c3").checked;draw()}}
+ else if(t==="beam"){const r=roomAt(S.rooms,o),u=r?(hc(r)?`（${rn(r)}の天井高${r.ceil}mm → 梁下 ${r.ceil-o.drop}mm）`:`（${rn(r)}は天井高が未入力のため、梁下高は表示しません）`):"（部屋の内側に置くと梁下高を表示）";
+  ed.innerHTML=`梁 長さ${Math.round(hy([o.x1,o.y1],[o.x2,o.y2]))}mm 幅${num("b1",o.wd,"mm")} 下がり${num("b2",o.drop,"mm")} <span class="mu">${u}</span>`;
+  $("b1").onchange=()=>{o.wd=+$("b1").value||o.wd;draw()};$("b2").onchange=()=>{o.drop=+$("b2").value||0;draw()}}
+ else if(t==="op"){ed.innerHTML=`${NMO[o.type]} 幅${num("o1",o.w,"mm")} 高さ${num("o2",o.h,"mm")}`+(WN.includes(o.type)?` 下端高${num("o3",o.sill,"mm")}`:"")+(o.type==="bay"?` 奥行${num("o10",o.d||450,"mm")}`:"")+([...SW,"slide","komi","bay"].includes(o.type)?` <button id="o4">${o.type==="bay"?"出っ張る向きを反転":SW.includes(o.type)?"開き方向を反転":"引く方向を反転"}</button>`:"")+(["door","oya","fold1"].includes(o.type)?` <button id="o9">左右を反転(吊元)</button>`:"")+`<div class="row" style="width:100%"><label><input type="checkbox" id="o5">外壁(屋外)に面する</label><label><input type="checkbox" id="o6">道・幅1m以上の通路等の空地に面する</label><label><input type="checkbox" id="o7">格子等がなく開放・破壊で出入可</label></div><div class="mu" id="o8"></div>`;
+  $("o1").onchange=()=>{o.w=+$("o1").value||o.w;draw()};$("o2").onchange=()=>{o.h=+$("o2").value||o.h;draw()};
+  if($("o3"))$("o3").onchange=()=>{o.sill=+$("o3").value||0;draw()};if($("o10"))$("o10").onchange=()=>{const v=+$("o10").value;o.d=v>0?v:450;draw()};if($("o4"))$("o4").onclick=()=>{o.flip=!o.flip;draw()};if($("o9"))$("o9").onclick=()=>{o.mir=!o.mir;draw()};
+  [["o5","ext"],["o6","spc"],["o7","brk"]].forEach(([i,k])=>{$(i).checked=opFlag(o,k);$(i).onchange=()=>{o[k]=$(i).checked;draw()}});
+  const c=opCheck(o);$("o8").textContent=`開口面積 ${c.area.toFixed(2)}㎡ / `+(c.ok?"有効開口部として算入"+(c.large?"(大型開口部)":""):"不算入: "+c.reasons.join("・"))}
+ else if(t==="stair"){const sh=o.shape||"s";
+  ed.innerHTML=`階段 形: ${[["s","直線"],["L","L字"],["U","U字"],["S","らせん"]].map(([k,n])=>`<button id="sh_${k}" class="${sh===k?"on":""}">${n}</button>`).join("")} <span class="mu">矢印の先は切断線で表示</span><br>`+
+   (sh==="S"?`外径${num("s1",o.w,"mm")}`:`幅${num("s1",o.w,"mm")} ${sh==="L"?"縦の長さ(踊り場含む)":sh==="U"?"長さ(踊り場含む)":"長さ"}${num("s2",o.len,"mm")}`+(sh==="L"?` 横の長さ${num("s7",o.len2||2000,"mm")}`:""))+
+   ` 段数${num("s3",o.n,"段")} 蹴上${num("s4",o.rise,"mm")} 踏面${num("s5",o.tread,"mm")} 上り方向:${DIR[(o.rot||0)%4]} <button id="s6">90°回転</button> <label><input type="checkbox" id="s9" ${o.nocut?"":"checked"}>切断線を表示</label>`+(sh==="s"?"":` <button id="s8">左右反転(曲がる向き)</button>`)+zoneRow();zoneBind(o);
+  [["s","直線"],["L","L字"],["U","U字"],["S","らせん"]].forEach(([k])=>$("sh_"+k).onclick=()=>{const was=o.shape||"s";o.shape=k==="s"?undefined:k;
+   if(k==="S"){if(o.w<1400){o.w=1600}o.len=o.w}else{if(was==="S"&&o.w>1400){o.w=1200}if(was==="S"||o.len<o.w+1000)o.len=Math.max(3000,o.w+1800);if(k==="L"&&!o.len2)o.len2=2400}draw()});
+  [["s1","w"],["s2","len"],["s3","n"],["s4","rise"],["s5","tread"],["s7","len2"]].forEach(([i,k])=>{if($(i))$(i).onchange=()=>{o[k]=+$(i).value||o[k];if(sh==="S")o.len=o.w;draw()}});$("s6").onclick=()=>{o.rot=((o.rot||0)+1)%4;draw()};$("s9").onchange=()=>{if($("s9").checked)delete o.nocut;else o.nocut=true;draw()};if($("s8"))$("s8").onclick=()=>{o.mir=!o.mir;draw()}}
+ else if(t==="wall"){const Ln=Math.round(hy([o.x1,o.y1],[o.x2,o.y2]));ed.innerHTML=`外壁線 長さ${num("w1",Ln,"mm")} <span class="mu">端点(○)をドラッグすると柱の角などに吸着します</span>`;
+  $("w1").onchange=()=>{const n=+$("w1").value,L=hy([o.x1,o.y1],[o.x2,o.y2]);if(!n||!L)return;o.x2=Math.round(o.x1+(o.x2-o.x1)*n/L);o.y2=Math.round(o.y1+(o.y2-o.y1)*n/L);draw()}}
+ else if(t==="note"&&o.lg){legendPanel(o)}
+ else if(t==="note"){ed.innerHTML=`コメント <input id="n1" style="width:min(22em,90%)">${fsRow("コメント","fs",o)}`;fsBind(o,"fs");$("n1").value=o.text;$("n1").oninput=()=>{o.text=$("n1").value;draw(true)};$("n1").onchange=()=>draw()}
+ else if(t==="wire"){wirePanel(o)}
+ else if(t==="mark"){if(symDef(o.type)){symPanel(o);if(grp(o.type)==="kan"){const l=document.createElement("label"),c=document.createElement("input");c.type="checkbox";c.checked=!!o.term;c.onchange=()=>{if(c.checked)o.term=true;else delete o.term;draw()};l.append(c,"終端（Ω）");ed.appendChild(l)}}else{ed.innerHTML=`${NM[o.type]} ${fsRow("アイコン","fs",o)}`;fsBind(o,"fs")}}
+ else ed.innerHTML='<span class="mu">部屋・柱・梁・階段・扉・窓・外壁線・コメントをタップすると編集できます</span>';
+ decorate($("edit"));tbl()}
+const roomAt=(rooms,b)=>rooms.find(r=>pip([(b.x1+b.x2)/2,(b.y1+b.y2)/2],r.pts));
+const opFlag=(o,k)=>o[k]===undefined?(k==="ext"&&WN.includes(o.type)):o[k];
+function opCheck(o){const w=o.w,h=o.h,R=[];
+ if(!opFlag(o,"ext"))R.push("外壁に面していない");
+ if((o.sill||0)>1200)R.push("下端高が1.2m超");
+ if(Math.min(w,h)<500)R.push("径50cmの円が内接しない");
+ if(!opFlag(o,"spc"))R.push("空地に面する旨が未確認");
+ if(!opFlag(o,"brk"))R.push("開放・破壊の容易さが未確認");
+ return{area:w*h/1e6,large:Math.min(w,h)>=1000||(w>=750&&h>=1200),ok:!R.length,reasons:R}}
+function judge(f){const fa=totA(f),req=fa/30;let sum=0,nl=0;
+ const det=(f.ops||[]).map(o=>{const c=opCheck(o);if(c.ok){sum+=c.area;if(c.large)nl++}return{o,c}}).filter(d=>WN.includes(d.o.type)||opFlag(d.o,"ext"));
+ const ok=fa>0&&sum>req&&nl>=2;
+ return{fa,req,sum,nl,ok,det,ex:(f.rooms||[]).reduce((a,r)=>a+(r.ex?area(r):0),0),label:fa<=0?"床面積が未入力":ok?"有窓階(無窓階に該当しない)":"無窓階に該当する可能性あり"}}
+const detTxt=d=>`${NMO[d.o.type]} ${d.o.w}×${d.o.h} 下端${d.o.sill||0}mm 面積${d.c.area.toFixed(2)}㎡ → `+(d.c.ok?"算入"+(d.c.large?"(大型)":""):"不算入: "+d.c.reasons.join("・"));
+const totLive=()=>S.fl.reduce((a,f,i)=>a+totA(i===S.cur?{rooms:S.rooms}:f),0);
+function tbl(){$("tb").innerHTML=S.rooms.map(r=>`<tr><td>${rn(r)}${r.ex?" (延床不算入)":""}</td><td>${area(r).toFixed(2)}㎡</td><td>${hc(r)?r.ceil+"mm":"－"}</td></tr>`).join("");
+ const c=k=>S.marks.filter(m=>grp(m.type)===k).length;
+ const j=judge({rooms:S.rooms,ops:S.ops});zoneTbl();
+ $("jd").innerHTML=`<b>無窓階判定(目安・${FN[S.cur]}・10階以下)</b>: ${j.label}<br>有効開口部 ${j.sum.toFixed(2)}㎡ / 必要 ${j.req.toFixed(2)}㎡超(床面積 ${j.fa.toFixed(2)}㎡${j.ex>0?"・不算入"+j.ex.toFixed(2)+"㎡を除く":""}の1/30) ・ 大型開口部 ${j.nl}か所(2以上必要)`+
+  (j.det.length?`<details><summary>開口部ごとの内訳</summary>${j.det.map(d=>"・"+detTxt(d)).join("<br>")}</details>`:"")+`<div class="mu">※目安です。条件や取扱いは所轄消防本部の運用基準で確認してください。</div>`;
+ $("sum").textContent=`延床面積(全階) ${totLive().toFixed(2)}㎡ / ${FN[S.cur]}: 合計 ${totA({rooms:S.rooms}).toFixed(2)}㎡ / 柱${S.cols.length} 梁${S.beams.length} / 感知器${c("kan")} 誘導灯${c("yud")} 消火器${c("syo")} 発信機${c("hat")} その他設備${S.marks.length-c("kan")-c("yud")-c("syo")-c("hat")} / 扉・開口${S.ops.filter(o=>SW.includes(o.type)).length} 引き戸${S.ops.filter(o=>SL.includes(o.type)).length} 窓(出窓含む)${S.ops.filter(o=>WN.includes(o.type)).length} 階段${S.stairs.length}`}
+
+/* ===== 出力 ===== */
+const st=t=>{$("st").textContent=t};
+const dl=(window.claude&&claude.use)?claude.use("downloads").catch(()=>null):Promise.resolve(null);
+const today=()=>{const d=new Date(),p=n=>String(n).padStart(2,"0");return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())};
+const baseName=()=>(S.name||"現地調査").replace(/[\\\/:*?"<>|]/g,"_")+"_"+today().replace(/-/g,"");
+async function saveFile(name,blob){const d=await dl;
+ if(d){try{await d.save({filename:name,data:blob});st("保存しました")}catch(e){st(e&&e.code==="declined"?"キャンセルしました":"保存できませんでした("+(e&&e.code||"error")+")")}}
+ else if(window.claude){st("この画面では保存できません。Claudeアプリ/ブラウザで開いてください")}
+ else{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);st("ダウンロードしました")}}
+function extent(f){const x=[],y=[],p=(a,b)=>{x.push(a);y.push(b)};
+ (f.rooms||[]).forEach(r=>r.pts.forEach(q=>p(q[0],q[1])));(f.cols||[]).forEach(c=>{p(c.x-c.w/2,c.y-c.h/2);p(c.x+c.w/2,c.y+c.h/2)});
+ (f.walls||[]).forEach(w=>{p(w.x1,w.y1);p(w.x2,w.y2)});(f.marks||[]).forEach(m=>p(m.x,m.y));
+ return x.length?[Math.min(...x),Math.min(...y),Math.max(...x),Math.max(...y)]:[0,0,16000,10000]}
+async function sheetCanvas(fi){sync();const f=S.fl[fi],e=extent(f),bw=e[2]-e[0]+600,bh=e[3]-e[1]+600;
+ const opts=[{o:"portrait",W:287,H:410,pw:279,ph:292},{o:"landscape",W:410,H:287,pw:272,ph:269}];
+ opts.forEach(a=>a.sc=[50,100,150,200,250,300,400,500,1000].find(n=>bw/n<=a.pw&&bh/n<=a.ph)||2000);
+ const L=bh>bw?opts[0]:opts[1],U=8;
+ const out=t=>t.lg||t.x>e[2]+300||t.x<e[0]-2500;
+ const plan=await floorCanvas(fi,L.pw*U,L.ph*U,{notes:(f.notes||[]).filter(t=>!out(t)),vw:L.pw*L.sc,vh:L.ph*L.sc,cx:(e[0]+e[2])/2,cy:(e[1]+e[3])/2});
+ const c=document.createElement("canvas");c.width=L.W*U;c.height=L.H*U;const g=c.getContext("2d");
+ g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(plan,4*U,14*U,L.pw*U,L.ph*U);
+ const box=(x,y,w,h,fill)=>{if(fill){g.fillStyle=fill;g.fillRect(x*U,y*U,w*U,h*U)}g.strokeStyle="#000";g.lineWidth=.2*U;g.strokeRect(x*U,y*U,w*U,h*U)};
+ const text=(t,x,y,mm,w,b)=>{g.fillStyle="#000";g.textBaseline="middle";g.font=`${b?"bold ":""}${mm*U}px "${FONT}",Meiryo,sans-serif`;g.fillText(String(t),x*U,y*U,w?w*U:undefined)};
+ const table=(x,y,ws,rows,rh,colors)=>{rows.forEach((r,i)=>{let cx=x;r.forEach((v,j)=>{box(cx,y+i*rh,ws[j],rh,i?null:"#d9e1f2");let tx=cx+1.5;
+   if(colors&&i&&j===0){g.fillStyle=colors[i-1];g.globalAlpha=.5;g.fillRect((cx+1)*U,(y+i*rh+.8)*U,6*U,(rh-1.6)*U);g.globalAlpha=1;tx=cx+9}
+   text(v,tx,y+i*rh+rh/2,Math.min(2.9,rh*.62),ws[j]-(tx-cx)-1);cx+=ws[j]})});return y+rows.length*rh};
+ box(1,1,L.W-2,L.H-2);text(`${S.name||"現地調査"}　${zDn(fi)}　S=1/${L.sc}（A3${L.o==="portrait"?"縦":"横"}）`,5,8,5,L.W-10,true);
+ const port=L.o==="portrait",lx=port?5:279,lw=port?92:126,ly=port?312:18;
+ const cnt={},cores=new Set();(f.marks||[]).forEach(m=>{cnt[m.type]=cnt[m.type]||{n:0,m};cnt[m.type].n++});(f.wires||[]).forEach(w=>cores.add(w.core||0));
+ const items=Object.keys(cnt).map(t=>({t,txt:NM[t]||symName(t),n:cnt[t].n,m:cnt[t].m})).concat([...cores].sort().map(k=>({core:k,txt:k?`配線 ${k}C`:"配線",n:"－"})));
+ text("凡例",lx,ly,3.6,0,true);const rh=Math.min(6.4,(port?84:100)/Math.max(items.length,1));
+ for(let i=0;i<items.length;i++){const it=items[i],y=ly+3+i*rh;box(lx,y,14,rh);box(lx+14,y,lw-26,rh);box(lx+lw-12,y,12,rh);
+  if(it.t){const svg=`<svg xmlns="${NS}" viewBox="-1.1 -1.1 2.2 2.2" width="200" height="200" font-family="sans-serif">${symSvg(it.m,0,0,1,.07)}</svg>`.replace(/var\(--(\w+)\)/g,(a,n)=>LIGHT[n]||"#000");
+   const im=new Image();await new Promise(ok=>{im.onload=im.onerror=ok;im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)});const d=rh*1.15;try{g.drawImage(im,(lx+7-d/2)*U,(y+rh/2-d/2)*U,d*U,d*U)}catch(_){}}
+  else{const m=y+rh/2;g.strokeStyle="#000";g.lineWidth=.25*U;g.beginPath();g.moveTo((lx+2)*U,m*U);g.lineTo((lx+12)*U,m*U);for(let k=0;k<it.core;k++){const a=lx+7+(k-(it.core-1)/2)*1.2;g.moveTo((a-.8)*U,(m+1.2)*U);g.lineTo((a+.8)*U,(m-1.2)*U)}g.stroke()}
+  text(it.txt,lx+16,y+rh/2,2.8,lw-30);text(it.n,lx+lw-10,y+rh/2,2.8,9)}
+ const tx_=port?101:279,tw=port?181:126,k=tw/181;let y=port?312:ly+items.length*rh+11;
+ const ar=r=>Math.abs(r.pts.reduce((a,p,i)=>{const q=r.pts[(i+1)%r.pts.length];return a+p[0]*q[1]-q[0]*p[1]},0))/2e6,nm=r=>String(r.name||"").replace(/\s*\n\s*/g," ").trim();
+ const rooms=f.rooms||[],Z=zoneData().filter(z=>rooms.concat(f.stairs||[]).some(o=>o.zone===z.no));
+ const rr=[["室名","面積(㎡)","天井高(m)","感知器数"]].concat(rooms.map(r=>[(n=>n?(n<=20?String.fromCharCode(9311+ +n):"("+n+")")+" ":"")(r.zone||(f.stairs||[]).find(a=>a.zone&&pip([a.x,a.y],r.pts))?.zone)+nm(r)+(r.ex?"（不算入）":""),ar(r).toFixed(2),r.ceil>0?(r.ceil/1000).toFixed(2):"－",(f.marks||[]).filter(m=>grp(m.type)==="kan"&&pip([m.x,m.y],r.pts)).length]));
+ const kans=(f.marks||[]).filter(m=>grp(m.type)==="kan"),outK=kans.filter(m=>!rooms.some(r=>pip([m.x,m.y],r.pts))).length;if(outK)rr.push(["室外（位置要確認）","－","－",outK]);
+ rr.push(["合計（不算入を除く）",rooms.reduce((a,r)=>a+(r.ex?0:ar(r)),0).toFixed(2),"－",(f.marks||[]).filter(m=>grp(m.type)==="kan").length]);
+ const notes=(f.notes||[]).filter(t=>out(t)&&!t.lg).map(t=>String(t.text).replace(/\n/g," "));
+ const lim=port?378:255,ops=(f.ops||[]).map(o=>{const q=nearEdge([o.x,o.y],rooms,1500);return[NMO[o.type]||o.type,q?rn(q.room)||"－":"－",o.w+"×"+o.h,(o.w*o.h/1e6).toFixed(2)]});
+ const keepFor=(av,base)=>!ops.length?0:av/(base+ops.length+2)>=3.4?ops.length:Math.max(0,Math.floor(av/3.4)-base-3);
+ const baseRows=rr.length+1,yL=ly+3+items.length*rh+7,availS=406-yL-3;
+ const keepR=keepFor(lim-y-21,baseRows),keepS=port?keepFor(availS,0):-1,side=port&&keepS>=keepR,keep=side?keepS:keepR;
+ const opRows=ops.length?[["種別","接する室","幅×高(mm)","面積(㎡)"]].concat(ops.slice(0,keep),keep<ops.length?[["他"+(ops.length-keep)+"件","「開口部」シート参照","",""]]:[],[["合計",ops.length+"か所","",(f.ops||[]).reduce((a,o)=>a+o.w*o.h/1e6,0).toFixed(2)]]):[];
+ const th=Math.min(5.2,(lim-y-(side||!ops.length?14:21))/(baseRows+(side?0:opRows.length))),thO=side?Math.min(5.2,availS/opRows.length):th;
+ text("室一覧",tx_,y,3.6,0,true);y=table(tx_,y+3,[95,30,28,28].map(v=>v*k),rr,th)+5;
+ if(opRows.length){if(side){text("開口一覧",lx,yL,3.6,0,true);table(lx,yL+3,[22,30,22,18],opRows,thO)}else{text("開口一覧",tx_,y,3.6,0,true);y=table(tx_,y+3,[46,59,40,36].map(v=>v*k),opRows,th)+5}}
+ if(notes.length)text("備考: "+notes.join("／"),tx_,y,2.8,tw);
+ const tc=(port?[26,77,26,52]:[20,46,20,40]),ty=L.H-28;
+ zRows(fi).forEach((r,n)=>{let cx=tx_;r.forEach((v,j)=>{box(cx,ty+n*8,tc[j],8,j%2?null:"#d9e1f2");text(v,cx+1.5,ty+n*8+4,3,tc[j]-3,j%2===0);cx+=tc[j]})});
+ return{c,L}}
+async function floorCanvas(fi,W,H,opt){
+ const zvOld=S.zv;if(zoneItems().length)S.zv=true;const k={zv:zvOld,cur:S.cur,sel:S.sel,zoom:S.zoom,px:S.px,py:S.py,ghost:S.ghost,multi:S.multi};
+ sync();const allN=S.fl[fi].notes;if(opt)S.fl[fi].notes=opt.notes;S.cur=fi;load();S.sel=null;S.multi=[];S.ghost=false;S.zoom=1;draw(true);
+ const xs=[],ys=[];
+ S.rooms.forEach(r=>r.pts.forEach(p=>{xs.push(p[0]);ys.push(p[1])}));
+ S.cols.forEach(c=>{xs.push(c.x-c.w/2,c.x+c.w/2);ys.push(c.y-c.h/2,c.y+c.h/2)});
+ S.beams.forEach(b=>{xs.push(b.x1,b.x2);ys.push(b.y1,b.y2)});
+ S.marks.forEach(m=>{xs.push(m.x);ys.push(m.y)});
+ S.walls.forEach(w=>{xs.push(w.x1,w.x2);ys.push(w.y1,w.y2)});S.notes.forEach(t=>{if(t.lg){const b=legendLayout(t);xs.push(t.x,t.x+b.W);ys.push(t.y,t.y+b.H)}else{xs.push(t.x,t.x+2500);ys.push(t.y-300,t.y+200)}});S.wires.forEach(w=>wirePts(w).forEach(q=>{xs.push(q[0]);ys.push(q[1])}));
+ S.ops.forEach(o=>{xs.push(o.x-o.w,o.x+o.w);ys.push(o.y-o.w,o.y+o.w)});
+ S.stairs.forEach(a=>{const bx=stairBox(a),m=Math.max(bx[0],bx[1])/2;xs.push(a.x-m,a.x+m);ys.push(a.y-m,a.y+m)});
+ let x0=0,y0=0,w=16000,h=10000;
+ if(xs.length){x0=Math.min(...xs)-1200;y0=Math.min(...ys)-1200;w=Math.max(...xs)+1200-x0;h=Math.max(...ys)+1200-y0}
+ if(opt){w=opt.vw;h=opt.vh;x0=opt.cx-w/2;y0=opt.cy-h/2}
+ w=Math.max(w,4000);h=Math.max(h,3000);const ar=W/H;
+ if(w/h<ar){const nw=h*ar;x0-=(nw-w)/2;w=nw}else{const nh=w/ar;y0-=(nh-h)/2;h=nh}
+ const c=cv.cloneNode(true);c.setAttribute("viewBox",`${x0} ${y0} ${w} ${h}`);c.setAttribute("width",W);c.setAttribute("height",H);
+ c.setAttribute("xmlns",NS);if(opt)c.querySelectorAll('line[stroke="var(--bd)"]').forEach(n=>n.remove());c.setAttribute("font-family",FONT+", Meiryo, sans-serif");c.removeAttribute("style");
+ const s=new XMLSerializer().serializeToString(c).replace(/var\(--(\w+)\)/g,(m,n)=>LIGHT[n]||"#000");
+ sync();S.fl[fi].notes=allN;S.cur=k.cur;load();S.sel=k.sel;S.multi=k.multi;S.zoom=k.zoom;S.px=k.px;S.py=k.py;S.ghost=k.ghost;S.zv=k.zv;draw(true);
+ const img=new Image();await new Promise((ok,ng)=>{img.onload=ok;img.onerror=ng;img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s)});
+ const cn=document.createElement("canvas");cn.width=W;cn.height=H;const g=cn.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,W,H);g.drawImage(img,0,0,W,H);return cn}
+const hasData=f=>f.rooms.length||f.cols.length||f.beams.length||f.marks.length||(f.ops&&f.ops.length)||(f.stairs&&f.stairs.length)||(f.notes&&f.notes.some(t=>!t.lg))||(f.walls&&f.walls.length)||(f.wires&&f.wires.length);
+const cntO=(f,k)=>(f.ops||[]).filter(o=>o.type===k).length;
+const cnt=(f,k)=>f.marks.filter(m=>grp(m.type)===k).length;
+const totA=f=>f.rooms.reduce((a,r)=>a+(r.ex?0:area(r)),0);
+function tableRows(){sync();const R=[];
+ FN.forEach((n,i)=>{const f=S.fl[i];
+  f.rooms.forEach(r=>R.push([n,"部屋",rn(r),area(r).toFixed(2)+"㎡",(r.zone?"警戒区域"+r.zone+" / ":"")+(r.ex?"【延床不算入】":"")+(hc(r)?"天井高 "+r.ceil+"mm / ":"")+"辺 "+r.pts.map((p,j)=>Math.round(hy(p,r.pts[(j+1)%r.pts.length]))).join("・")]));
+  f.beams.forEach(b=>{const r=roomAt(f.rooms,b);R.push([n,"梁","梁","長さ"+Math.round(hy([b.x1,b.y1],[b.x2,b.y2]))+" 幅"+b.wd,"下がり "+b.drop+"mm"+(r?(hc(r)?" / 梁下 "+(r.ceil-b.drop)+"mm":" / 梁下 －")+" ("+rn(r)+")":"")])});
+  (f.ops||[]).forEach(o=>{const q=nearEdge([o.x,o.y],f.rooms,1500);R.push([n,"開口",NMO[o.type]+(q?"("+rn(q.room)+")":""),"幅"+o.w+" 高"+o.h,WN.includes(o.type)?"下端高 "+o.sill+"mm"+(o.type==="bay"?" 奥行 "+(o.d||450)+"mm":""):""])});
+  Object.keys(NM).forEach(k=>{const c=f.marks.filter(m=>m.type===k).length;if(c)R.push([n,"設備",NM[k],c+"個",""])});
+  (f.wires||[]).forEach(w=>{const L=wireLen(w,f.marks);R.push([n,"配線",(w.core?w.core+"C":"芯数なし")+(w.label?" "+w.label:""),(L/1000).toFixed(1)+"m",(w.dsh?"点線":"")])})});
+ return R}
+async function exportPdf(){try{st("PDF作成中…");sync();
+ const pdf=new window.jspdf.jsPDF({orientation:"landscape",unit:"mm",format:"a4"});const PW=1754,PH=1240,F=`"${FONT}", Meiryo, sans-serif`;let first=true;
+ const blank=()=>{const c=document.createElement("canvas");c.width=PW;c.height=PH;const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,PW,PH);g.fillStyle="#1d2330";return[c,g]};
+ const PG=[],add=c=>PG.push(c);
+ const d=today(),nm=S.name||"現地調査";
+ for(let i=0;i<FN.length;i++){const f=S.fl[i];if(i>0&&!hasData(f))continue;
+  const[c,g]=blank();g.font=`bold 38px ${F}`;g.fillText(`${nm}  ${zDn(i)}`,60,70);
+  g.font=`22px ${F}`;g.fillStyle="#667085";
+  g.fillText(`作成日 ${zGet("作成日")||d}   床面積合計 ${totA(f).toFixed(2)}㎡   延床面積(全階) ${S.fl.reduce((a,x)=>a+totA(x),0).toFixed(2)}㎡   梁${f.beams.length}   感知器${cnt(f,"kan")} 誘導灯${cnt(f,"yud")} 消火器${cnt(f,"syo")} 発信機${cnt(f,"hat")} その他設備${f.marks.length-cnt(f,"kan")-cnt(f,"yud")-cnt(f,"syo")-cnt(f,"hat")}`,60,112);
+  g.drawImage(await floorCanvas(i,1634,940),60,150);g.strokeStyle="#d0d5dd";g.lineWidth=2;g.strokeRect(60,150,1634,940);
+  g.fillText("単位: mm(辺の数字は壁の長さ) / ○感:感知器 誘:誘導灯 消:消火器 発:発信機",60,1130);g.fillText("栓:屋内消火栓 ス:スプリンクラー 受:受信機 音:地区音響装置 放:非常放送 排:排煙口 避:避難器具 コ:非常コンセント 送:放水口",60,1160);{const zl=zoneLine(i);if(zl)g.fillText(zl,60,1200,1634)}add(zAppend(c,i))}
+ const R=tableRows(),X=[60,170,330,760,1000],per=32;
+ for(let p=0;p<Math.max(1,Math.ceil(R.length/per));p++){const[c,g]=blank();g.font=`bold 34px ${F}`;g.fillText(`${nm}  調査一覧  延床面積 ${S.fl.reduce((a,x)=>a+totA(x),0).toFixed(2)}㎡`,60,70);
+  g.font=`bold 22px ${F}`;["階","種別","名称","寸法・面積","備考"].forEach((h,j)=>g.fillText(h,X[j],130));
+  g.strokeStyle="#98a2b3";g.beginPath();g.moveTo(60,142);g.lineTo(1694,142);g.stroke();g.font=`22px ${F}`;
+  R.slice(p*per,(p+1)*per).forEach((r,k)=>r.forEach((v,j)=>g.fillText(v,X[j],178+k*32,j==4?690:(X[j+1]-X[j]-10))));add(c)}
+ {const[c,g]=blank();g.font=`bold 34px ${F}`;g.fillText(`${nm}  無窓階判定(目安)`,60,70);let y=130;
+  FN.forEach((n,i)=>{if(i>0&&!hasData(S.fl[i]))return;const j=judge(S.fl[i]);g.fillStyle="#1d2330";g.font=`bold 26px ${F}`;g.fillText(`${n}: ${j.label}`,60,y);y+=36;
+   g.font=`22px ${F}`;g.fillStyle="#667085";g.fillText(`床面積${j.ex>0?"(不算入除く)":""} ${j.fa.toFixed(2)}㎡ / 必要(1/30超) ${j.req.toFixed(2)}㎡ / 有効開口部 ${j.sum.toFixed(2)}㎡ / 大型開口部 ${j.nl}か所(2以上)`,60,y);y+=34;
+   j.det.forEach(d=>{if(y<1140){g.fillText(detTxt(d),90,y,1600);y+=30}});y+=20});
+  g.fillText("※目安です。条件や取扱いは所轄消防本部の運用基準で確認してください。",60,1190);add(c)}
+ {const Z=zoneData();if(Z.length){const[c,g]=blank();g.font=`bold 34px ${F}`;g.fillText(`${nm}  警戒区域一覧(目安)`,60,70);const X2=[60,150,260,780,930,1060,1170];
+  g.font=`bold 22px ${F}`;["区域","階","部屋","面積","最長辺","感知器","判定"].forEach((h,k)=>g.fillText(h,X2[k],130));g.strokeStyle="#98a2b3";g.beginPath();g.moveTo(60,142);g.lineTo(1694,142);g.stroke();g.font=`22px ${F}`;
+  Z.slice(0,26).forEach((z,k)=>{const y=178+k*38;g.fillStyle=zc(z.no);g.beginPath();g.arc(80,y-8,15,0,7);g.fill();g.fillStyle="#fff";g.font=`bold 20px ${F}`;g.textAlign="center";g.fillText(String(z.no),80,y-1);g.textAlign="left";g.font=`22px ${F}`;g.fillStyle="#1d2330";
+   g.fillText(z.floors,X2[1],y,100);g.fillText(z.rooms,X2[2],y,510);g.fillText(z.area.toFixed(1)+"㎡",X2[3],y);g.fillText(z.side.toFixed(1)+"m",X2[4],y);g.fillText(String(z.kan),X2[5],y);g.fillStyle=z.ok?"#1d2330":"#b42318";g.fillText(z.ok?"OK":"要確認: "+z.reasons.join(" / "),X2[6],y,520);g.fillStyle="#1d2330"});
+  g.fillStyle="#667085";g.fillText("※目安です。面積・長さの算定方法や例外は、所轄消防本部の運用基準で確認してください。",60,1190);add(c)}}
+ {const K=kCanvas();if(K)PG.push(K);
+  const thumb=c=>{const t=document.createElement("canvas");t.width=240;t.height=Math.round(240*c.height/c.width);t.getContext("2d").drawImage(c,0,0,t.width,t.height);return t.toDataURL("image/jpeg",.8)};
+  const on=await kPick("PDFに出力するページ",PG.map((c,i)=>({nm:c===K?"系統図":(i+1)+"ページ",img:thumb(c)})));if(!on){st("出力を中止しました");return}
+  PG.filter((c,i)=>on[i]).forEach((c,i)=>{if(i)pdf.addPage();const k=Math.min(297/c.width,210/c.height),w=c.width*k,h=c.height*k;pdf.addImage(c.toDataURL("image/jpeg",.92),"JPEG",(297-w)/2,(210-h)/2,w,h)})}
+  await kSave(baseName()+".pdf",pdf.output("blob"))}catch(e){st("PDF作成に失敗しました: "+(e&&e.message||e))}}
+async function exportXlsx(){try{st("Excel作成中…");sync();
+ const wb=new ExcelJS.Workbook(),w0=wb.addWorksheet("概要"),R=tableRows();
+ w0.addRows([["物件名",S.name||""],["調査日",today()],["延床面積(㎡)",+S.fl.reduce((a,f)=>a+totA(f),0).toFixed(2)],[],["階","部屋数","床面積合計(㎡)","梁","感知器","誘導灯","消火器","発信機","その他設備","扉・開口(計)","引き戸(計)","窓(出窓含む)"]]);
+ FN.forEach((n,i)=>{const f=S.fl[i];if(i>0&&!hasData(f))return;w0.addRow([n,f.rooms.length,+totA(f).toFixed(2),f.beams.length,...["kan","yud","syo","hat"].map(k=>cnt(f,k)),f.marks.filter(m=>!["kan","yud","syo","hat"].includes(grp(m.type))).length,(f.ops||[]).filter(o=>SW.includes(o.type)).length,(f.ops||[]).filter(o=>SL.includes(o.type)).length,(f.ops||[]).filter(o=>WN.includes(o.type)).length])});
+ w0.columns=[14,16,16,14,14,14,14,14,14,12,12,12,12,12].map(width=>({width}));
+ const mk=(name,head,rows,widths)=>{const w=wb.addWorksheet(name);w.addRow(head);rows.forEach(r=>w.addRow(r));w.columns=widths.map(width=>({width}));return w};
+ const wr=mk("部屋一覧",["階","部屋名","面積(㎡)","天井高(mm)","頂点数","辺の長さ(mm)","延床面積への算入","警戒区域"],[],[8,18,12,12,10,50,16,12]);
+ const wo=mk("開口部",["階","種別","接する部屋","幅(mm)","高さ(mm)","下端高(mm)","X(mm)","Y(mm)","奥行(mm)(出窓)"],[],[8,12,18,10,10,12,10,10,14]);
+ const BM=[];
+ const we=mk("設備",["階","種別","部屋","X(mm)","Y(mm)"],[],[8,26,18,10,10]);
+ const ww=mk("配線",["階","芯数","ラベル","始点","終点","長さ(m)","線種"],[],[8,10,16,26,26,10,8]);
+ FN.forEach((n,i)=>{const f=S.fl[i];
+  f.rooms.forEach(r=>wr.addRow([n,rn(r),+area(r).toFixed(2),hc(r)?r.ceil:"",r.pts.length,r.pts.map((p,j)=>Math.round(hy(p,r.pts[(j+1)%r.pts.length]))).join(" / "),r.ex?"×(不算入)":"○",r.zone||""]));
+  f.beams.forEach(b=>{const r=roomAt(f.rooms,b);BM.push([n,Math.round(hy([b.x1,b.y1],[b.x2,b.y2])),b.wd,b.drop,hc(r)?r.ceil-b.drop:"",r?rn(r):""])});
+  (f.ops||[]).forEach(o=>{const q=nearEdge([o.x,o.y],f.rooms,1500);wo.addRow([n,NMO[o.type],q?rn(q.room):"",o.w,o.h,WN.includes(o.type)?o.sill:"",o.x,o.y,o.type==="bay"?(o.d||450):""])});
+  f.marks.forEach(m=>{const r=f.rooms.find(r=>pip([m.x,m.y],r.pts));we.addRow([n,NM[m.type]||symName(m.type),r?rn(r):"部屋外(廊下等)",m.x,m.y])});
+  (f.wires||[]).forEach(w=>{const a=w.a&&f.marks.find(m=>m.id===w.a),b=w.b&&f.marks.find(m=>m.id===w.b);ww.addRow([n,w.core?w.core+"C":"芯数なし",w.label||"",a?symName(a.type):"(空白)",b?symName(b.type):"(空白)",+(wireLen(w,f.marks)/1000).toFixed(2),w.dsh?"点線":"実線"])})});
+ for(let i=0;i<FN.length;i++){if(i>0&&!hasData(S.fl[i]))continue;const ws=wb.addWorksheet("平面図_"+FN[i]);
+  const{c:cn,L}=await sheetCanvas(i),nc=Math.floor(L.W/25.4*96/20),nr=Math.floor(L.H/25.4*96/20);
+  for(let n=1;n<=nc;n++)ws.getColumn(n).width=20/7;for(let n=1;n<=nr;n++)ws.getRow(n).height=15;
+  ws.addImage(wb.addImage({base64:cn.toDataURL("image/png"),extension:"png"}),{tl:{col:0,row:0},br:{col:nc,row:nr},editAs:"oneCell"});
+  ws.views=[{showGridLines:false}];ws.pageSetup={paperSize:8,orientation:L.o,fitToPage:true,fitToWidth:1,fitToHeight:1,printArea:`A1:${ws.getColumn(nc).letter}${nr}`,margins:{left:.15,right:.15,top:.15,bottom:.15,header:0,footer:0}}}
+ const hrows=[],tl=[],mg=[],hts={};
+ const sec=t=>{w0.addRow([]);tl.push(w0.addRow([t]).number)};
+ const hdr=a=>{const r=w0.addRow(a);hrows.push(r.number);return r.number};
+ const uw=t=>[...String(t)].reduce((a,c)=>a+(c.charCodeAt(0)>255?2:1),0);
+ if(BM.length){sec("梁");hdr(["階","長さ(mm)","幅(mm)","下がり(mm)","梁下高(mm)","部屋"]);BM.forEach(a=>w0.addRow(a))}
+ sec("無窓階判定(目安)");
+ {const h=hdr(["階","床面積(不算入を除く)(㎡)","必要面積 1/30(㎡)","有効開口部面積(㎡)","大型開口部数","判定"]);mg.push(`F${h}:M${h}`)}
+ FN.forEach((n,i)=>{if(i>0&&!hasData(S.fl[i]))return;const j=judge(S.fl[i]),r=w0.addRow([n,+j.fa.toFixed(2),+j.req.toFixed(2),+j.sum.toFixed(2),j.nl,j.label]);mg.push(`F${r.number}:M${r.number}`)});
+ w0.addRow([]);{const h=hdr(["階","種別","幅(mm)","高さ(mm)","下端高(mm)","面積(㎡)","外壁に面する","空地に面する","開放・破壊可","算入","理由"]);mg.push(`K${h}:M${h}`)}
+ FN.forEach((n,i)=>judge(S.fl[i]).det.forEach(d=>{const t=d.c.reasons.join("・"),r=w0.addRow([n,NMO[d.o.type],d.o.w,d.o.h,d.o.sill||0,+d.c.area.toFixed(2),opFlag(d.o,"ext")?"○":"×",opFlag(d.o,"spc")?"○":"×",opFlag(d.o,"brk")?"○":"×",d.c.ok?(d.c.large?"○(大型)":"○"):"×",t]);mg.push(`K${r.number}:M${r.number}`);hts[r.number]=Math.max(1,Math.ceil(uw(t)/30))}));
+ w0.addRow([]);w0.addRow(["※目安です。条件や取扱いは所轄消防本部の運用基準で確認してください。"]);
+ {const Z=zoneData();if(Z.length){sec("警戒区域(目安)");{const h=hdr(["区域","階","部屋","","","面積(㎡)","最長辺(m)","感知器数","判定(目安)"]);mg.push(`C${h}:E${h}`,`I${h}:M${h}`)}
+  Z.forEach(z=>{const t=z.ok?"OK":"要確認: "+z.reasons.join(" / "),r=w0.addRow([z.no,z.floors,z.rooms,"","",+z.area.toFixed(1),+z.side.toFixed(1),z.kan,t]);mg.push(`C${r.number}:E${r.number}`,`I${r.number}:M${r.number}`);hts[r.number]=Math.max(1,Math.ceil(uw(z.rooms)/40),Math.ceil(uw(t)/55))});
+  w0.addRow(["※警戒区域の面積・長さは目安です。算定方法や例外は、所轄消防本部の運用基準で確認してください。"])}}
+ {const WS={};FN.forEach((n,i)=>{const f=S.fl[i];(f.wires||[]).forEach(w=>{const k=w.core?w.core+"C":"芯数なし";WS[k]=WS[k]||{n:0,L:0};WS[k].n++;WS[k].L+=wireLen(w,f.marks)})});
+  const ks=Object.keys(WS).sort();if(ks.length){sec("配線集計(スケッチ上の経路の長さ)");hdr(["芯数","本数","合計長さ(m)"]);ks.forEach(k=>w0.addRow([k,WS[k].n,+(WS[k].L/1000).toFixed(1)]));w0.addRow(["※スケッチ上の経路の長さです。実際の施工では、立上り・余長・曲がりなどを見込んでください。"])}}
+ mg.forEach(m=>w0.mergeCells(m));
+ wb.eachSheet(ws=>ws.eachRow(row=>row.eachCell(c=>{c.font={name:FONT,size:10}})));
+ const hd=(ws,n)=>ws.getRow(n).eachCell(c=>{c.font={name:FONT,size:10,bold:true};c.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FFD9E2F3"}}});
+ hd(w0,5);hd(wr,1);hd(we,1);hd(wo,1);hd(ww,1);hrows.forEach(n=>{hd(w0,n);w0.getRow(n).height=36;w0.getRow(n).eachCell(c=>c.alignment={vertical:"middle",wrapText:true})});tl.forEach(n=>{w0.getRow(n).getCell(1).font={name:FONT,size:11,bold:true}});Object.keys(hts).forEach(n=>{const r=w0.getRow(+n);if(hts[n]>1)r.height=hts[n]*17+3;r.eachCell(c=>c.alignment={vertical:"top",wrapText:true})});["A1","A2","A3"].forEach(k=>w0.getCell(k).font={name:FONT,size:10,bold:true});
+ kSheet(wb);
+  {const ws=[...wb.worksheets],on=await kPick("Excelに出力するシート",ws.map(w=>({nm:w.name})));if(!on){st("出力を中止しました");return}ws.forEach((w,i)=>{if(!on[i])wb.removeWorksheet(w.id)})}
+  const buf=await wb.xlsx.writeBuffer();await kSave(baseName()+".xlsx",new Blob([buf]))}catch(e){st("Excel作成に失敗しました: "+(e&&e.message||e))}}
+$("pn").value=S.name;decorate($("pn").parentNode);$("pn").oninput=()=>{S.name=$("pn").value;save()};
+const dlg=$("dlg");
+function areaTbl(){sync();let h='<table><thead><tr><th>階</th><th>床面積(算入)</th><th>不算入</th></tr></thead><tbody>';
+ FN.forEach((n,i)=>{if(i>0&&!hasData(S.fl[i]))return;const f=S.fl[i],ex=f.rooms.reduce((a,r)=>a+(r.ex?area(r):0),0);h+=`<tr><td>${n}</td><td>${totA(f).toFixed(2)}㎡</td><td>${ex.toFixed(2)}㎡</td></tr>`});
+ return h+`</tbody></table><div style="margin-top:6px"><b>延床面積(全階): ${S.fl.reduce((a,f)=>a+totA(f),0).toFixed(2)}㎡</b></div>`}
+$("info").onclick=()=>{$("areaBox").innerHTML=areaTbl();dlg.style.display="block"};
+$("dx").onclick=()=>{dlg.style.display="none"};
+dlg.onclick=e=>{if(e.target===dlg)dlg.style.display="none"};
+$("bx").onclick=exportXlsx;$("bp").onclick=exportPdf;
+function exportJson(){sync();const o={app:"間取り採寸ノート",format:1,savedAt:new Date().toISOString(),fs:S.fs,usym:S.usym,name:S.name,cur:S.cur,id:S.id,fl:S.fl};
+ return saveFile(baseName()+".json",new Blob([JSON.stringify(o)],{type:"application/json"}))}
+function importJson(txt,fname){try{let j;try{j=JSON.parse(txt)}catch(x){throw new Error("ファイルの形式が違うか、壊れています(このアプリで保存した.jsonを選んでください)")}if(!j||!Array.isArray(j.fl))throw new Error("このアプリの保存データ(.json)ではありません");
+ const KS=["rooms","cols","beams","marks","ops","stairs","notes","walls","wires"],fin=(o,ks)=>o&&typeof o==="object"&&ks.every(k=>isFinite(o[k])&&o[k]!==null);
+ const nf=f=>{const o={};KS.forEach(k=>{o[k]=Array.isArray(f&&f[k])?f[k]:[]});if(f&&f.kt)o.kt=f.kt;return o};
+ if(j.fl.slice(FN.length).some(f=>hasData(nf(f))))throw new Error(`${FN.length}階を超える階のデータは読み込めません`);
+ let drop=0;const fl=FN.map((_,i)=>{const f=nf(j.fl[i]);
+  f.rooms.forEach(r=>{if(!r||!Array.isArray(r.pts)||r.pts.length<3||r.pts.some(q=>!Array.isArray(q)||!isFinite(q[0])||!isFinite(q[1])||q[0]===null||q[1]===null))throw new Error("部屋の形のデータが壊れています")});
+  const keep=(a,ks)=>a.filter(o=>{const ok=fin(o,ks);if(!ok)drop++;return ok});
+  f.cols=keep(f.cols,["x","y"]);f.marks=keep(f.marks,["x","y"]);f.ops=keep(f.ops,["x","y"]);f.stairs=keep(f.stairs,["x","y"]);f.notes=keep(f.notes,["x","y"]);f.beams=keep(f.beams,["x1","y1","x2","y2"]);f.walls=keep(f.walls,["x1","y1","x2","y2"]);f.wires=f.wires.filter(w=>{const ok=w&&Array.isArray(w.pts)&&w.pts.length>=2&&w.pts.every(q=>Array.isArray(q)&&isFinite(q[0])&&isFinite(q[1])&&q[0]!==null&&q[1]!==null);if(!ok)drop++;return ok});return f});
+ let mx=0;fl.forEach(f=>KS.forEach(k=>f[k].forEach(o=>{if(isFinite(o.id)&&o.id>mx)mx=o.id})));
+ const seen=new Set();fl.forEach(f=>KS.forEach(k=>f[k].forEach(o=>{if(!isFinite(o.id)||seen.has(o.id)){o.id=++mx}seen.add(o.id)})));
+ sync();S.fl=fl;S.cur=Math.min(Math.max(+j.cur||0,0),FN.length-1);S.id=Math.max(+j.id||1,mx+1,S.id);S.name=typeof j.name==="string"?j.name:"";if(isFinite(j.fs)&&j.fs>0)S.fs=Math.min(5,Math.max(.3,+j.fs));if(j.usym&&typeof j.usym==="object")S.usym=Object.assign({},USYM0,cleanUsym(j.usym));$("pn").value=S.name;
+ $("zk").open=false;load();S.sel=null;S.multi=[];S.ws=null;bar();draw();
+ st(`読み込みました(${fname}): 部屋${fl.reduce((a,f)=>a+f.rooms.length,0)}室`+(drop?` / 読み込めなかった項目${drop}件`:"")+"。元に戻すには「編集」→「戻す」を選んでください")}
+ catch(e){st("読み込めませんでした: "+(e&&e.message||e))}}
+{let armed=0,tm=null;const bn=$("bn");bn.onclick=()=>{if(!armed){armed=1;bn.textContent="もう一度押すと全データを消去";tm=setTimeout(()=>{armed=0;bn.textContent="新規作成"},4000);return}
+ clearTimeout(tm);armed=0;bn.textContent="新規作成";sync();S.fl=FN.map(()=>E());S.cur=0;S.name="";$("pn").value="";$("zk").open=false;load();S.sel=null;S.multi=[];S.ws=null;S.mode="sel";S.zoom=1;S.px=0;S.py=0;bar();draw();
+ st("新規作成しました。元に戻すには「編集」→「戻す」を選んでください(物件名は戻りません)。保存していないデータにご注意ください")}}
+function importSyms(txt,fname){try{let j;try{j=JSON.parse(txt)}catch(x){throw new Error("ファイルの形式が違うか、壊れています")}
+ const src=j&&(j.usymDefs||j.usym);if(!src||typeof src!=="object")throw new Error("記号の定義(usymDefs)が見つかりません");
+ let skip=0;Object.values(src).forEach(u=>{if(u&&Array.isArray(u.parts))u.parts.forEach(q=>{if(!q||!["line","rect","circle","poly","path","text"].includes(q.k))skip++})});
+ const add=cleanUsym(src),keys=Object.keys(add);if(!keys.length)throw new Error("取り込める記号がありませんでした");Object.assign(S.usym,add);regUsym();save();bar();
+ st(`記号を${keys.length}個読み込みました(${keys.map(k=>add[k].nm).slice(0,4).join("、")}${keys.length>4?" など":""})。「消防設備」メニューの「読み込んだ記号」から置けます`+(skip?`。未対応の図形${skip}個は読み飛ばしました`:""))}
+ catch(e){st("読み込めませんでした: "+(e&&e.message||e))}}
+$("bu").onclick=()=>$("uf").click();$("uf").onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;let t;try{t=await f.text()}catch(x){st("ファイルを読み込めませんでした");return}importSyms(t,f.name)};
+edInit();
+$("bj").onclick=exportJson;$("bl").onclick=()=>$("jf").click();
+$("jf").onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;let t;try{t=await f.text()}catch(x){st("ファイルを読み込めませんでした");return}importJson(t,f.name)};
+$("fdo").onclick=()=>document.querySelectorAll(".dbox li.fd details").forEach(d=>d.open=true);$("fdc").onclick=()=>document.querySelectorAll(".dbox li.fd details").forEach(d=>d.open=false);
+addEventListener("keydown",e=>{if(!(e.ctrlKey||e.metaKey)||/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||""))return;
+ if(e.key==="z"&&!e.shiftKey){e.preventDefault();doUndo()}else if(e.key==="y"||(e.key==="z"&&e.shiftKey)){e.preventDefault();doRedo()}else if(e.key==="d"){e.preventDefault();dupSel()}});
+bar();draw();
+</script><style>#kd{box-sizing:border-box;width:96vw;max-width:96vw;max-height:94vh;border:1px solid #98a2b3;border-radius:8px}#kv{height:62vh;overflow:auto;border:1px solid #d0d5dd;background:#fff}#kd canvas{display:block;margin:0 auto;height:auto;background:#fff}#kd p{margin:6px 0}#kd button{padding:5px 10px;min-height:0}#kd label{display:inline-block;margin:3px 10px 3px 0}#kd input[type=number]{width:4.5em}</style>
+<dialog id="kd"></dialog>
+<script>
+const KD=$("kd");
+const kKind=t=>/^smoke/.test(t)?"S":/^teion/.test(t)?"T":/^sadou/.test(t)?"D":"?";
+function kData(){sync();const F=[];S.fl.forEach((f,i)=>{const G={},M=f.marks||[],isR=m=>m.type==="jushin"||grp(m.type)==="rcv",isB=m=>m.type==="sougou"||m.type==="hk_ittai";
+ const by=new Map(M.map(m=>[m.id,m])),feed=new Map();
+ M.filter(m=>isR(m)||isB(m)).forEach(root=>{const q=[[root.id,0]];while(q.length){const[u,d]=q.shift();(f.wires||[]).forEach(w=>{const v=w.a===u?w.b:w.b===u?w.a:null,m=by.get(v);
+  if(!m||isR(m)||isB(m)||feed.has(v))return;feed.set(v,{to:isR(root)?"R":root.id,core:+w.core||2,d:d+1});q.push([v,d+1])})}});
+ let P=false,B=false,R=false;const boxes=M.filter(isB).sort((a,b)=>a.x-b.x).map(m=>m.id);
+ M.forEach(m=>{const g=grp(m.type);if(isB(m))P=B=true;if(g==="hat")P=true;if(g==="bel")B=true;if(isR(m))R=true;if(g!=="kan")return;
+  const r=(f.rooms||[]).find(r=>r.zone&&pip([m.x,m.y],r.pts)),a=r?null:stz(f,m);
+  const z=String((r||a||{}).zone||"未設定"),fd=feed.get(m.id)||{to:boxes[0]||"box",core:2,d:999},k=z+"|"+m.type+"|"+fd.to+"|"+fd.core,o=G[k]=G[k]||{z,t:m.type,to:fd.to,core:fd.core,d:fd.d,st:!!a,ms:[]};o.d=Math.min(o.d,fd.d);o.ms.push(m)});
+ const L=Object.values(G).sort((a,b)=>a.z.localeCompare(b.z,"ja",{numeric:true})||a.d-b.d),seen={};
+ L.forEach(o=>{const k=o.z+"|"+o.t;o.id=i+"|"+k+(seen[k]?"|"+o.to+"|"+o.core:"");seen[k]=1});
+ if(!boxes.length&&(P||B||L.some(o=>o.to==="box")))boxes.push("box");
+ if(L.length||boxes.length||R)F.push({i,f,L,P,B,R,boxes})});
+ F.forEach(x=>{const Z={};x.L.forEach(g=>(Z[g.z]=Z[g.z]||[]).push(g));Object.values(Z).forEach(a=>{a.forEach(g=>g.om=g.ms.some(m=>m.term))})});return F}
+const kEd=()=>{const f=S.fl[0];f.kt=f.kt||{};return f.kt.ed=f.kt.ed||{o:{},x:[]}};
+let kSel=null,kHit=[],kView={x:0,y:0},kUn=[],kZoom=1,kFreeze=null;
+const KSY=[["S","光電式"],["T","定温式"],["D","差動式"],["P","発信機"],["B","音響装置"],["L","表示灯"],["X","収容箱"],["R","受信機"],["O","終端抵抗"]];
+const zInfo=()=>{const i=(S.fl[0].kt||{}).info;if(i)return i;try{return JSON.parse(localStorage.getItem("ktInfo"))||{}}catch(e){return{}}};
+const zGet=k=>zInfo()[k]||(k==="作成"?zInfo()["担当者"]:"")||"";
+const zDn=k=>zGet("dn"+k)||(k==="kt"?"系統図":FN[k]+" 平面図");
+const zNo=k=>zGet("no"+k)||(k==="kt"?"SD-01":"FP-"+String(k+1).padStart(2,"0"));
+const zRows=k=>[["工事名",zGet("工事名"),"図面番号",zNo(k)],["社名",zGet("社名"),"作成",zGet("作成")],["図面名",zDn(k),"作成日",zGet("作成日")||today()]];
+function zDraw(g,x,y,k){const W=[110,380,110,200];g.save();g.fillStyle="#000";g.strokeStyle="#000";g.lineWidth=1.5;g.font=`18px "${FONT}",Meiryo,sans-serif`;g.textAlign="left";g.textBaseline="middle";
+ zRows(k).forEach((r,n)=>{let cx=x;r.forEach((v,m)=>{g.strokeRect(cx,y+n*40,W[m],40);g.fillText(v,cx+10,y+n*40+20,W[m]-16);cx+=W[m]})});g.restore()}
+function zAppend(c,k){const n=document.createElement("canvas");n.width=c.width;n.height=c.height+150;const g=n.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,n.width,n.height);g.drawImage(c,0,0);zDraw(g,n.width-860,c.height+10,k);return n}
+function kMode(){const i=zInfo(),n=S.fl.filter(f=>(f.rooms||[]).length).length;let a=0;
+ S.fl.forEach(f=>(f.rooms||[]).forEach(r=>{if(r.ex)return;const p=r.pts;let v=0;p.forEach((q,k)=>{const t=p[(k+1)%p.length];v+=q[0]*t[1]-t[0]*q[1]});a+=Math.abs(v)/2e6}));
+ return i.bm==="s"||i.bm==="k"?i.bm:(n>=5&&a>3000?"k":"s")}
+// 幹線: F は上の階から順。j の区間には、その階以上の区域の線が通る
+function kTrunk(F,j){const up=F.slice(0,j+1),Z=new Set();up.forEach(x=>x.L.forEach(o=>{if(o.to!=="R"&&o.z!=="未設定")Z.add(o.z)}));
+ const L=Z.size,C=Math.ceil(L/7),sk=!!zInfo().sk,bell=kMode()==="k"?up.filter(x=>x.B).length+1:2;
+ return{a:L+C+2+(sk?0:2),b:bell+(sk?2:0)}}
+function kCanvas(sel){const F=kData().reverse();if(!F.length)return null;
+ const ed=(S.fl[0].kt||{}).ed||{o:{},x:[]},ov=k=>ed.o[k]||{},BH=300,items=[],wires=[];
+ const c=document.createElement("canvas"),g=c.getContext("2d");
+ const line=(...p)=>{g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()};
+ const tx=(s,x,y,sz=18,al="center")=>{g.fillStyle="#000";g.font=`${sz}px "${FONT}",Meiryo,sans-serif`;g.textAlign=al;g.textBaseline="middle";g.fillText(s,x,y)};
+ const circ=(x,y,r)=>{g.beginPath();g.arc(x,y,r,0,7);g.stroke()};
+ const sym=(k,x,y)=>{g.strokeStyle=g.fillStyle="#000";
+  if(k==="S"){g.strokeRect(x-16,y-16,32,32);line(x-16,y-9,x+16,y-9);tx("S",x,y+4)}
+  else if(k==="T"||k==="D"){g.beginPath();g.moveTo(x-16,y-8);g.lineTo(x+16,y-8);g.arc(x,y-8,16,0,Math.PI);g.stroke();k==="T"?line(x,y-8,x,y+8):line(x-15,y-2,x+15,y-2)}
+  else if(k==="P"||k==="B"){circ(x,y,13);tx(k,x,y,17)}
+  else if(k==="L"){circ(x,y,11);g.beginPath();g.arc(x,y,11,Math.PI/2,Math.PI*1.5);g.fill()}
+  else if(k==="N"){circ(x,y,13);tx("No",x,y,13)}
+  else if(k==="X")g.strokeRect(x-18,y-9,36,18);
+  else if(k==="R"){g.strokeRect(x-32,y-12,64,24);line(x-32,y-12,x+32,y+12);line(x-32,y+12,x+32,y-12);line(x,y-12,x,y+12)}
+  else if(k==="O")tx("Ω",x,y,22);
+  else{circ(x,y,15);tx("感",x,y,16)}};
+ const add=(k,x,y,w,h,draw,o={})=>{const a=ov(k),p=o.p?ov(o.p):{},it={k,w,h,draw,x:x+(a.dx||0)+(p.dx||0),y:y+(a.dy||0)+(p.dy||0),tk:o.tk||(o.def!=null?k:null),def:o.def};
+  it.txt=it.tk?ov(it.tk).tx??it.def:"";it.del=a.del||p.del;if(!it.del)items.push(it);return it};
+ const text=(k,x,y,def,w=60,p,sz=18,al="center")=>add(k,x,y,w,26,it=>tx(it.txt,al==="left"?it.x-w/2:it.x,it.y,sz,al),{def,p});
+ F.forEach(x=>{const nb=x.boxes.length;x.side=x.boxes.map(()=>[[],[]]);x.dir=x.L.filter(o=>o.to==="R");
+  const G={};x.L.filter(o=>o.to!=="R").forEach(o=>(G[o.to+"|"+o.z]=G[o.to+"|"+o.z]||[]).push(o));
+  Object.values(G).forEach(a=>{const k=Math.max(0,x.boxes.indexOf(a[0].to)),sd=x.side[k];if(!sd)return;if(a.every(o=>o.core<4))a.sort((p,q)=>p.om-q.om);sd[nb>1?(k?1:0):(sd[0].length<=sd[1].length?0:1)].push(...a)})});
+ let ri=-1;F.forEach((x,j)=>{if(x.R)ri=j});const noR=ri<0;if(noR)ri=F.length-1;
+ const nl=Math.max(1,...F.map(x=>(x.side[0]?x.side[0][0].length:0)+x.dir.length)),cx=Math.max(500,nl*140+300);
+ let right=cx*2-20;F.forEach(x=>{let px=cx;x.bx=x.side.map((sd,k)=>{if(k)px+=Math.max(1,x.side[k-1][1].length)*140+170;right=Math.max(right,px+sd[1].length*140+250);return px})});
+ const rcY=ri*BH+40+255,riser=[];
+ const dev=(x,o,sx,y,prev,lv=0)=>{const k="s"+o.id,it=add(k,sx,y+90,34,34,m=>sym(kKind(o.t),m.x,m.y));
+  if(!it.del){const to={x:it.x,y:it.y-16};wires.push({a:prev,b:to,core:o.ms.find(m=>m.kc)?.kc||o.core||2,lv});prev=to}
+  if(o.ms.length>1)text("c"+o.id,sx+42,y+100,"×"+o.ms.length,44,k);
+  if(o.om)add("o"+o.id,sx+32,y+72,22,24,m=>sym("O",m.x,m.y),{p:k});
+  const zk="z"+x.i+"|"+o.z;if(!x.zd.has(zk)){x.zd.add(zk);add(zk,sx,y+145,54,54,m=>{circ(m.x,m.y,o.st?27:18);if(o.st){tx("階段",m.x,m.y-10,14);tx(m.txt,m.x,m.y+10,16)}else tx(m.txt,m.x,m.y,m.txt.length>2?12:18)},{p:k,def:o.z})}return prev};
+ const boxes=F.map((x,j)=>{const y=j*BH+40,i=x.i;x.zd=new Set();
+  const bs=x.boxes.map((id,k)=>{const box=add("box"+i+(k?"_"+k:""),x.bx[k],y+96,150,42,it=>{g.strokeRect(it.x-75,it.y-21,150,42);if(x.P)sym("P",it.x-45,it.y);if(x.P||x.B)sym("L",it.x,it.y);if(x.B)sym("B",it.x+45,it.y)});
+   x.side[k].forEach((a,s)=>{const d=s?1:-1;let prev={x:box.x+d*60,y:box.y-21};let lv=-1,z=null;a.forEach((o,q)=>{if(o.z!==z){z=o.z;lv++;prev={x:box.x+d*Math.max(10,60-lv*16),y:box.y-21}}prev=dev(x,o,x.bx[k]+d*(190+q*140),y,prev,lv)})});return box});
+  if(x.dir.length){const base=x.side[0]?x.side[0][0].length:0,rx=110+riser.length*24;let prev={x:rx,y:rcY};riser.push(rx);
+   [...x.dir].reverse().forEach((o,q)=>prev=dev(x,o,cx-190-(base+x.dir.length-1-q)*140,y,prev))}
+  text("f"+i,50,y+215,FN[i],60,null,20,"left");
+  add("h"+i,(20+right)/2,y+BH-22,right-20,8,it=>line(it.x-it.w/2,it.y,it.x+it.w/2,it.y));
+  return bs});
+ let up=null;
+ F.forEach((x,j)=>{const b=boxes[j][0],y=j*BH+40,i=x.i,v=x.f.kt||{},au=kTrunk(F,j);
+  if(b){if(up)wires.push({v:1,a:{x:up.x,y:up.y+21},b:{x:b.x,y:b.y-21}});up=b;
+   boxes[j].slice(1).forEach(e=>wires.push({p:[e.x,e.y+21,e.x,y+180,b.x,y+180]}));
+   if(j<=ri){const r=add("red"+i,cx-140,y+215,180,56,m=>{g.strokeStyle="#d33";g.strokeRect(m.x-90,m.y-28,180,56);const e=b.x-4;line(m.x+90,m.y,e,m.y,e-10,m.y-5);line(e,m.y,e-10,m.y+5);g.strokeStyle="#000"});
+    if(!r.del){const o=ov("red"+i);text("ra"+i,r.x-(o.dx||0),r.y-13-(o.dy||0),`1.2×（${v.a||au.a}）`,170,"red"+i,17);text("rb"+i,r.x-(o.dx||0),r.y+13-(o.dy||0),`HIV1.2×（${v.b||au.b}）`,170,"red"+i,17)}}}
+  if(j===ri){const rc=add("rcv",cx,y+255,64,24,m=>sym("R",m.x,m.y));
+   if(!rc.del){if(up)wires.push({v:1,a:{x:up.x,y:up.y+21},b:{x:rc.x,y:rc.y-12}});riser.forEach(rx=>wires.push({p:[rx,rcY,rx,rc.y,rc.x-32,rc.y]}))}
+   const ac=text("ac",cx+215,y+255,"AC100V",90);if(!rc.del&&!ac.del)wires.push({ac:1,a:{x:rc.x+32,y:rc.y},b:{x:ac.x-48,y:ac.y}})}});
+ const ly=F.length*BH+60,types=[...new Set(F.flatMap(x=>x.L.map(o=>o.t)))];
+ [["t",null,"凡例"+(noR?"（受信機が未配置のため最下階に表示）":"")],...types.map(t=>[t,kKind(t),symDef(t).ds||symDef(t).nm]),["P","P","P型発信機"],["B","B","地区音響装置"],["L","L","表示灯"],["N","N","警戒区域番号"],["X","X","機器収容箱"],["R","R","受信機"],["O","O","終端抵抗器"]].forEach(([id,k,nm],q)=>{
+  const it=add("leg",290,ly+q*30,520,30,m=>{if(k){g.strokeRect(m.x-260,m.y-15,520,30);line(m.x-180,m.y-15,m.x-180,m.y+15);g.save();g.translate(m.x-220,m.y);g.scale(.75,.75);sym(k,0,0);g.restore()}tx(m.txt,m.x-(k?168:260),m.y,k?17:20,"left")},{tk:"l"+id,def:nm})});
+ ed.x.forEach(e=>{const k="x"+e.id;if(e.type==="line"){items.push({k,x:(e.x+e.x2)/2,y:(e.y+e.y2)/2,w:Math.max(16,Math.abs(e.x2-e.x)),h:Math.max(16,Math.abs(e.y2-e.y)),e,draw:()=>line(e.x,e.y,e.x2,e.y2)})}
+  else items.push({k,e,x:e.x,y:e.y,w:e.type==="text"?Math.max(40,e.txt.length*18):36,h:32,tk:e.type==="text"?k:null,txt:e.txt,draw:m=>e.type==="text"?tx(m.txt,m.x,m.y):sym(e.sym,m.x,m.y)})});
+ {const bx=items.flatMap(i=>[i.x-i.w/2,i.x+i.w/2]),by=items.flatMap(i=>[i.y-i.h/2,i.y+i.h/2]).concat(wires.filter(w=>w.core).map(w=>Math.min(w.a.y,w.b.y)-52-(w.lv||0)*20));
+  const x0=Math.min(...bx),x1=Math.max(...bx),y0=Math.min(...by),y1=Math.max(...by);
+  add("ttl",x0+320,y0-40,640,50,it=>{g.font=`bold 38px "${FONT}",Meiryo,sans-serif`;g.textAlign="left";g.textBaseline="middle";g.fillStyle="#000";g.fillText(it.txt,it.x-320,it.y,640)},{def:`${S.name||"現地調査"}  ${zDn("kt")}`});
+  add("cb",Math.max(x1-400,1020),y1-60,800,120,it=>zDraw(g,it.x-400,it.y-60,"kt"))}
+ const xs=items.flatMap(i=>[i.x-i.w/2,i.x+i.w/2]),ys=items.flatMap(i=>[i.y-i.h/2,i.y+i.h/2]).concat(wires.filter(w=>w.core).map(w=>Math.min(w.a.y,w.b.y)-52-(w.lv||0)*20));
+ const V=kFreeze||{x:Math.min(...xs)-20,y:Math.min(...ys)-20,w:Math.max(...xs)-Math.min(...xs)+40,h:Math.max(...ys)-Math.min(...ys)+40};
+ c.width=V.w;c.height=V.h;g.fillStyle="#fff";g.fillRect(0,0,V.w,V.h);g.translate(-V.x,-V.y);g.lineWidth=1.5;g.strokeStyle="#000";
+ wires.forEach(({a,b,core,v,ac,p,lv=0})=>{if(p){line(...p);return}if(ac){const m=(a.x+b.x)/2;line(a.x,a.y,m-10,a.y,m+5,a.y-10,m+10,b.y,b.x,b.y);return}
+  if(v){const m=(a.y+b.y)/2;line(a.x,a.y,a.x,m,b.x,m,b.x,b.y);return}
+  const t=Math.min(a.y,b.y)-40-lv*20,m=(a.x+b.x)/2;line(a.x,a.y,a.x,t,b.x,t,b.x,b.y);for(let q=0;q<core;q++){const z=m+(q-(core-1)/2)*7;line(z-4,t+8,z+4,t-8)}});
+ items.forEach(it=>{g.strokeStyle=g.fillStyle="#000";it.draw(it)});
+ if(sel){kHit=items;kView=V;const s=items.find(i=>i.k===sel.k&&i.tk===sel.tk);if(s){g.strokeStyle="#06c";g.setLineDash([5,4]);g.strokeRect(s.x-s.w/2-4,s.y-s.h/2-4,s.w+8,s.h+8);g.setLineDash([]);
+   if(s.e&&s.e.type==="line"){g.fillStyle="#06c";[[s.e.x,s.e.y],[s.e.x2,s.e.y2]].forEach(p=>g.fillRect(p[0]-7,p[1]-7,14,14))}}}
+ return c}
+const kKeep=s=>{kUn.push(s);if(kUn.length>50)kUn.shift()};
+function kShow(){const F=kData().reverse(),old=$("kv"),sx=old?old.scrollLeft:0,st0=old?old.scrollTop:0,sy=KD.scrollTop;
+ KD.innerHTML=`<p><b>系統図</b> <button id="kx">閉じる</button> <button id="ku">元に戻す</button> <button id="kr">自動配置に戻す</button> <button id="km">－ 縮小</button> <button id="kq">＋ 拡大</button> <button id="kf">全体表示</button> <span id="kpc"></span></p><p><button data-a="text">文字を追加</button> <button data-a="line">線を追加</button> <select id="ks">${KSY.map(a=>`<option value="${a[0]}">${a[1]}</option>`).join("")}</select> <button data-a="sym">記号を追加</button></p><p id="kp">図の部品はドラッグで移動、タップで文字の変更と削除ができます。</p><div id="kv" style="overflow:auto"></div><div id="ke"></div>`;
+ $("kx").onclick=()=>{kSel=null;KD.close()};if(!KD.open)KD.showModal();
+ let cv=kCanvas(kSel||{});if(!cv){$("kv").textContent="感知器などの消防設備を平面図に配置してください。";return}
+ const commit=before=>{kKeep(before);save();kShow()},snap=()=>JSON.stringify(kEd());
+ $("ku").onclick=()=>{if(!kUn.length)return;S.fl[0].kt.ed=JSON.parse(kUn.pop());kSel=null;save();kShow()};
+ $("kr").onclick=()=>{const b=snap();S.fl[0].kt.ed={o:{},x:[]};kSel=null;commit(b)};
+
+ const size=()=>{const v=$("kv"),fit=Math.min((v.clientWidth-4)/cv.width,(v.clientHeight-4)/cv.height);cv.style.width=Math.floor(cv.width*fit*kZoom)+"px";$("kpc").textContent=Math.round(kZoom*100)+"%"};
+ const zoom=z=>{const v=$("kv"),w=cv.offsetWidth,mx=v.scrollLeft+v.clientWidth/2,my=v.scrollTop+v.clientHeight/2;kZoom=Math.max(.5,Math.min(8,z));size();const r=cv.offsetWidth/w;v.scrollLeft=mx*r-v.clientWidth/2;v.scrollTop=my*r-v.clientHeight/2};
+ $("km").onclick=()=>zoom(kZoom/1.25);$("kq").onclick=()=>zoom(kZoom*1.25);$("kf").onclick=()=>zoom(1);
+ window.onresize=()=>{if(KD.open&&cv.isConnected)size()};
+ $("kv").onwheel=e=>{if(!e.ctrlKey)return;e.preventDefault();zoom(kZoom*(e.deltaY<0?1.1:1/1.1))};
+ let cancel=null,pinch=null;const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+ KD.querySelectorAll("[data-a]").forEach(btn=>btn.onclick=()=>{const b=snap(),t=btn.dataset.a,id=Date.now(),x=kView.x+100,y=kView.y+40;
+  kEd().x.push({id,type:t,x,y,x2:x+120,y2:y,txt:"文字",sym:$("ks").value});kSel={k:"x"+id,tk:t==="text"?"x"+id:null};commit(b)});
+ const s=kSel&&kHit.find(i=>i.k===kSel.k&&i.tk===kSel.tk);
+ if(s){const P=$("kp");P.textContent="選択中：";
+  if(s.tk){const i=document.createElement("input");i.value=s.txt;i.onchange=()=>{const b=snap();if(s.e)kEd().x.find(e=>e.id===s.e.id).txt=i.value;else(kEd().o[s.tk]=kEd().o[s.tk]||{}).tx=i.value;commit(b)};P.appendChild(i)}
+  const d=document.createElement("button");d.id="kdel";d.textContent=s.k==="leg"?"凡例全体を削除":"削除";d.onclick=()=>{const b=snap(),E=kEd();if(s.e)E.x=E.x.filter(e=>e.id!==s.e.id);else(E.o[s.k]=E.o[s.k]||{}).del=1;kSel=null;commit(b)};P.appendChild(d)}
+ const place=()=>{$("kv").replaceChildren(cv);size();bind()};
+ const at=e=>{const r=cv.getBoundingClientRect(),k=cv.width/r.width;return{x:(e.clientX-r.left)*k+kView.x,y:(e.clientY-r.top)*k+kView.y}};
+ const find=p=>[...kHit].reverse().find(i=>Math.abs(p.x-i.x)<=i.w/2+5&&Math.abs(p.y-i.y)<=i.h/2+5);
+ function bind(){const v=$("kv");
+  v.ontouchstart=e=>{if(e.touches.length===2){e.preventDefault();if(cancel)cancel();pinch={d:dist(e.touches),z:kZoom}}else if(find(at(e.touches[0])))e.preventDefault()};
+  v.ontouchmove=e=>{if(pinch&&e.touches.length===2){e.preventDefault();zoom(pinch.z*dist(e.touches)/pinch.d)}};
+  v.ontouchend=e=>{if(e.touches.length<2)pinch=null};
+  cv.onpointerdown=e=>{const p=at(e),it=find(p);if(!it){kSel=null;kShow();return}
+   e.preventDefault();const before=snap(),E=kEd(),ex=it.e&&E.x.find(q=>q.id===it.e.id),base={...(ex||E.o[it.k])},end=ex&&ex.type==="line"?[["x","y"],["x2","y2"]].find(([a,b])=>Math.hypot(p.x-ex[a],p.y-ex[b])<20):null;
+   let moved=false;kSel={k:it.k,tk:it.tk};kFreeze={...kView};
+   const mv=ev=>{const q=at(ev),dx=q.x-p.x,dy=q.y-p.y;if(!moved&&Math.hypot(dx,dy)<5)return;moved=true;
+    if(end){ex[end[0]]=base[end[0]]+dx;ex[end[1]]=base[end[1]]+dy}else if(ex){ex.x=base.x+dx;ex.y=base.y+dy;ex.x2=base.x2+dx;ex.y2=base.y2+dy}
+    else E.o[it.k]={...base,dx:(base.dx||0)+dx,dy:(base.dy||0)+dy};
+    const n=kCanvas(kSel);cv.getContext("2d").drawImage(n,0,0)};
+   const off=()=>{removeEventListener("pointermove",mv);removeEventListener("pointerup",up);removeEventListener("pointercancel",up);kFreeze=null;cancel=null};
+   const up=()=>{off();if(moved){kKeep(before);save()}kShow()};
+   cancel=()=>{off();S.fl[0].kt.ed=JSON.parse(before);cv.getContext("2d").drawImage(kCanvas(kSel),0,0)};
+   addEventListener("pointermove",mv);addEventListener("pointerup",up);addEventListener("pointercancel",up)}}
+ place();$("kv").scrollLeft=sx;$("kv").scrollTop=st0;KD.scrollTop=sy;
+ {const h=document.createElement("h4");h.textContent="幹線の自動計算（P型1級）";const l=document.createElement("label"),m=document.createElement("select"),l2=document.createElement("label"),c=document.createElement("input");
+  m.innerHTML=`<option value="">自動判定（今は${kMode()==="k"?"区分":"一斉"}鳴動）</option><option value="s">一斉鳴動</option><option value="k">区分鳴動</option>`;m.value=zInfo().bm||"";c.type="checkbox";c.checked=!!zInfo().sk;
+  const set=(k,v)=>{const before=JSON.stringify(kEd());S.fl[0].kt={...S.fl[0].kt,info:{...zInfo(),[k]:v}};kKeep(before);save();kShow()};m.onchange=()=>set("bm",m.value);c.onchange=()=>set("sk",c.checked);
+  l.append("鳴動方式 ",m);l2.append(c,"屋内消火栓と連動（表示灯線をHIVにする）");$("ke").append(h,l,l2)}
+ const E=$("ke"),inp=(label,val,fn,type="number")=>{const l=document.createElement("label"),i=document.createElement("input");i.type=type;if(type==="checkbox")i.checked=val;else{i.value=val;if(type==="text")i.size=4}
+  i.onchange=()=>{fn(type==="checkbox"?i.checked:i.value);save();const n=kCanvas(kSel||{});if(!n)return;cv.width=n.width;cv.height=n.height;cv.getContext("2d").drawImage(n,0,0);size()};l.append(label,i);E.appendChild(l)};
+ F.forEach(x=>{const h=document.createElement("h4");h.textContent=FN[x.i];E.appendChild(h);const v=x.f.kt||{};
+  inp("幹線 1.2×（空欄は自動）",v.a||"",n=>x.f.kt={...x.f.kt,a:n},"text");inp("HIV1.2×（空欄は自動）",v.b||"",n=>x.f.kt={...x.f.kt,b:n},"text");
+  x.L.forEach(o=>{const nm=`区域${o.z} ${symDef(o.t).nm}`;inp(nm+(o.to==="R"?"（受信機直結）":"")+" 本数",o.ms.find(m=>m.kc)?.kc||o.core||2,n=>o.ms.forEach(m=>m.kc=Math.max(1,Math.min(20,+n||2))));})});KD.scrollTop=sy}
+function kSheet(wb){const c=kCanvas();if(!c)return;const ws=wb.addWorksheet("系統図",{pageSetup:{paperSize:9,orientation:c.width>c.height?"landscape":"portrait",fitToPage:true,fitToWidth:1,fitToHeight:1}});
+ const w=Math.min(900,c.width);ws.addImage(wb.addImage({base64:c.toDataURL("image/png"),extension:"png"}),{tl:{col:0,row:0},ext:{width:w,height:c.height*w/c.width}})}
+function kPage(pdf){const c=kCanvas();if(!c)return;const k=Math.min(281/c.width,194/c.height),w=c.width*k,h=c.height*k;pdf.addImage(c.toDataURL("image/jpeg",.92),"JPEG",(297-w)/2,(210-h)/2,w,h)}
+function zForm(){const F=$("zf"),info={...zInfo()};F.innerHTML="";
+ const set=(k,v)=>{const n={...zInfo(),[k]:v};S.fl[0].kt={...S.fl[0].kt,info:n};try{localStorage.setItem("ktInfo",JSON.stringify({"社名":n["社名"]||"","作成":n["作成"]||""}))}catch(e){}save()};
+ const inp=(box,k,label,ph)=>{const l=document.createElement("label"),i=document.createElement("input");i.value=zGet(k);i.placeholder=ph||"";i.style.cssText="width:100%;box-sizing:border-box";i.onchange=()=>set(k,i.value);l.style.cssText="display:block;flex:1;margin:3px";l.append(label,i);box.appendChild(l)};
+ ["工事名","社名","作成"].forEach(k=>inp(F,k,k));inp(F,"作成日","作成日",today()+"（空欄は出力日）");
+ [...FN.map((n,i)=>i),"kt"].forEach(k=>{const d=document.createElement("div");d.style.display="flex";const t=k==="kt"?"系統図":FN[k]+" 平面図";inp(d,"dn"+k,t+"の図面名",t);inp(d,"no"+k,"図面番号",zNo(k));F.appendChild(d)})}
+$("zk").ontoggle=()=>{if($("zk").open)zForm()};
+addEventListener("keydown",e=>{if((e.key!=="Delete"&&e.key!=="Backspace")||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;
+ const a=document.activeElement;if(a&&(a.isContentEditable||/TEXTAREA|SELECT/.test(a.tagName)||(a.tagName==="INPUT"&&!/^(checkbox|radio|button)$/.test(a.type))))return;
+ if(KD.open){const d=$("kdel");if(d){e.preventDefault();d.click()}return}
+ if(document.querySelector("dialog[open]")||[...document.querySelectorAll(".dlg")].some(x=>getComputedStyle(x).display!=="none"))return;
+ if(S.multi.length){e.preventDefault();delMulti();return}
+ const k=S.sel&&{room:"rooms",col:"cols",beam:"beams",mark:"marks",op:"ops",stair:"stairs",note:"notes",wall:"walls",wire:"wires"}[S.sel.t];
+ if(k){e.preventDefault();S[k]=S[k].filter(o=>o.id!==S.sel.id);S.sel=null;draw()}});
+const kOff=new Set();
+let kDest=null;
+async function kSave(name,blob){const h=kDest;kDest=null;if(!h)return saveFile(name,blob);const w=await h.createWritable();await w.write(blob);await w.close();st("保存しました: "+h.name)}
+function kPick(title,list){return new Promise(res=>{KD.innerHTML=`<p><b>${title}</b></p><p><button id="ka">すべて選択</button> <button id="kn">すべて外す</button></p><div id="kl" style="display:flex;flex-wrap:wrap;gap:10px"></div><p><button id="kg">出力する</button> <button id="kx">やめる</button></p>`;
+ const boxes=list.map(it=>{const l=document.createElement("label"),b=document.createElement("input");b.type="checkbox";b.checked=!kOff.has(title+it.nm);l.append(b," "+it.nm);
+  if(it.img){const m=new Image();m.src=it.img;m.alt=it.nm;m.style.cssText="display:block;width:180px;border:1px solid #98a2b3";l.appendChild(m)}$("kl").appendChild(l);return b});
+ const sync_=()=>$("kg").disabled=!boxes.some(b=>b.checked);boxes.forEach(b=>b.onchange=sync_);sync_();
+ $("ka").onclick=()=>{boxes.forEach(b=>b.checked=true);sync_()};$("kn").onclick=()=>{boxes.forEach(b=>b.checked=false);sync_()};
+ let done=null;KD.onclose=()=>{KD.onclose=null;res(done)};
+ $("kx").onclick=()=>KD.close();
+ $("kg").onclick=async()=>{kDest=null;
+  if(window.showSaveFilePicker){const pdf=title.startsWith("PDF"),ext=pdf?".pdf":".xlsx",mime=pdf?"application/pdf":"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+   try{kDest=await window.showSaveFilePicker({startIn:"downloads",suggestedName:baseName()+ext,types:[{accept:{[mime]:[ext]}}]})}catch(e){if(e.name==="AbortError")return}}
+  done=boxes.map(b=>b.checked);list.forEach((it,i)=>done[i]?kOff.delete(title+it.nm):kOff.add(title+it.nm));KD.close()};
+ if(!KD.open)KD.showModal()})}
+$("bx").onclick=exportXlsx;$("bp").onclick=exportPdf;
+{const b=document.createElement("button");b.id="bk";b.textContent="系統図";b.onclick=kShow;$("bx").before(b)}
+</script>
+</body></html>
